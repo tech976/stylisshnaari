@@ -4527,7 +4527,7 @@
       "name": "Kajal",
       "nameMeaning": "kohl",
       "descriptor": "Black silk with lion motifs",
-      "description": "Kajal is black katan silk with woven lions and a floral border in gold and silver, a buti blouse piece and a gold zari pallu.",
+      "description": "Pure katan silk plain base with designer alfi lion motifs, floral border weave.",
       "descriptionStatus": "draft",
       "colourLine": "Black silk, lit with gold and silver.",
       "colourLineStatus": "draft",
@@ -4768,7 +4768,7 @@
       "name": "Kishmish",
       "nameMeaning": "raisin",
       "descriptor": "Plum silk with lion motifs",
-      "description": "Kishmish is plum katan silk with woven lions and a floral border in gold and silver, a buti blouse piece and a gold zari pallu.",
+      "description": "Pure katan silk plain base with designer alfi lion motifs, floral border weave.",
       "descriptionStatus": "draft",
       "colourLine": "Deep plum silk, lit with gold and silver.",
       "colourLineStatus": "draft",
@@ -5010,7 +5010,7 @@
       "name": "Gulmohar",
       "nameMeaning": "the flame tree in bloom",
       "descriptor": "Rani pink silk with lion motifs",
-      "description": "Gulmohar is rani pink katan silk with woven lions and a floral border in gold and silver, a buti blouse piece and a gold zari pallu.",
+      "description": "Pure katan silk plain base with designer alfi lion motifs, floral border weave.",
       "descriptionStatus": "draft",
       "colourLine": "Rani pink silk, lit with gold and silver.",
       "colourLineStatus": "draft",
@@ -5252,7 +5252,7 @@
       "name": "Panna",
       "nameMeaning": "emerald",
       "descriptor": "Emerald silk with floral jaal",
-      "description": "Panna is emerald silk covered in a floral jaal, with a gold zari border and a paisley pallu.",
+      "description": "Pure katan silk handwoven all over silver zari brocade tanchoi base with multicolour resham meenakari designer skirt border weave.",
       "descriptionStatus": "draft",
       "colourLine": "Deep emerald, threaded with gold.",
       "colourLineStatus": "draft",
@@ -5501,7 +5501,7 @@
       "name": "Phalsa",
       "nameMeaning": "a purple summer berry",
       "descriptor": "Plum silk with elephant motifs",
-      "description": "Phalsa is plum silk woven with elephants and flowering vines, finished with a gold floral border.",
+      "description": "Pure katan silk handwoven all over silver and gold zari shikargah motifs weave.",
       "descriptionStatus": "draft",
       "colourLine": "Plum silk, crossed by gold vines.",
       "colourLineStatus": "draft",
@@ -5753,7 +5753,7 @@
       "name": "Moonga",
       "nameMeaning": "coral",
       "descriptor": "Coral silk with botanical pallu",
-      "description": "Moonga is coral silk with a gold border and a botanical pallu of flowering branches and birds.",
+      "description": "Pure katan silk with tissue tanchoi brocade base and multicolor shikargah motifs skirt paithani weave.",
       "descriptionStatus": "draft",
       "colourLine": "Coral silk, flowering at the pallu.",
       "colourLineStatus": "draft",
@@ -6029,7 +6029,7 @@
       "name": "Chameli",
       "nameMeaning": "jasmine",
       "descriptor": "Ivory with rose floral embroidery",
-      "description": "Chameli is ivory, embroidered with trailing roses and tone-on-tone lacework.",
+      "description": "Pure kora with multicolor resham meenakari floral jungla pattern embroidery Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Ivory, scattered with roses.",
       "colourLineStatus": "draft",
@@ -6300,7 +6300,7 @@
       "name": "Kasni",
       "nameMeaning": "the colour of chicory flowers",
       "descriptor": "Lavender brocade with pink border",
-      "description": "Kasni is lavender brocade with a pink-striped border and floral panels on the pallu.",
+      "description": "Pure katan silk handwoven all over silver zari brocade tanchoi base with multicolour resham meenakari designer skirt border weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Lavender, edged in pink.",
       "colourLineStatus": "draft",
@@ -6559,7 +6559,7 @@
       "name": "Basanti",
       "nameMeaning": "the yellow of spring",
       "descriptor": "Mustard brocade with pink border",
-      "description": "Basanti is mustard katan silk brocade woven all over with silver zari florals, with a pink-striped border and pallu panels of multicolour meenakari flowers framed in green.",
+      "description": "Pure katan silk handwoven all over silver zari brocade tanchoi base with multicolour resham meenakari designer skirt border weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Mustard, edged in pink.",
       "colourLineStatus": "draft",
@@ -6805,7 +6805,7 @@
       "name": "Surkh",
       "nameMeaning": "deep red",
       "descriptor": "Red brocade with gold border",
-      "description": "Surkh is red katan silk brocade woven all over with silver zari florals, with a gold-striped border and pallu panels of multicolour meenakari flowers on rani pink.",
+      "description": "Pure katan silk handwoven all over silver zari brocade tanchoi base with multicolour resham meenakari designer skirt border weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Red, edged in gold.",
       "colourLineStatus": "draft",
@@ -7062,7 +7062,7 @@
       "name": "Mehendi",
       "nameMeaning": "henna",
       "descriptor": "Olive floral with pink-edged border",
-      "description": "Mehendi is olive with a pale floral jaal and a gold border edged in pink.",
+      "description": "Pure ektara weave cotton jamdani.",
       "descriptionStatus": "draft",
       "colourLine": "Olive, softened by a pink edge.",
       "colourLineStatus": "draft",
@@ -7320,7 +7320,7 @@
       "name": "Kamal",
       "nameMeaning": "lotus",
       "descriptor": "Pink with white embroidery",
-      "description": "Kamal is sheer pink with a white embroidered border and scattered flower motifs.",
+      "description": "Pure kora with embroidery work, scalloped border.",
       "descriptionStatus": "draft",
       "colourLine": "Pink, traced in white.",
       "colourLineStatus": "draft",
@@ -7980,15 +7980,17 @@
       },
       "images": [
         {
-          "src": "/assets/images/chunari-model.jpg",
-          "width": 1154,
-          "height": 1538,
-          "alt": "Chunari — a magenta Bandhani saree with white dots, a Madhubani-painted border and a gold tissue hem, worn standing against a warm beige wall",
+          "src": "/assets/images/chunari-ai.jpg",
+          "width": 1024,
+          "height": 1536,
+          "pos": "45% 35%",
+          "alt": "Chunari — a magenta Bandhani saree with white dots and a Madhubani-painted border, worn on stone steps with the pallu spread",
+          "source": "model photography/AI model images (27 Nov 2026)/chunari-ai.png",
           "frame": {
             "x": 0,
-            "y": 0,
+            "y": 0.0556,
             "w": 1,
-            "h": 1.0004
+            "h": 0.8889
           }
         }
       ],
@@ -7998,52 +8000,47 @@
         },
         "colour": {
           "img": 0,
-          "s": 1.5,
-          "ox": "78%",
-          "oy": "50%",
-          "op": "50% 81%"
+          "s": 1.4,
+          "ox": "50%",
+          "oy": "55%"
         },
         "border": {
           "img": 0,
-          "s": 2.4,
-          "ox": "69%",
-          "oy": "93%",
-          "op": "50% 100%"
+          "s": 2,
+          "ox": "60%",
+          "oy": "80%"
         },
         "swatch": {
           "img": 0,
-          "s": 2.4,
-          "ox": "85%",
-          "oy": "38%",
-          "op": "50% 0%"
+          "s": 2,
+          "ox": "40%",
+          "oy": "40%"
         },
         "pallu": {
           "img": 0,
-          "s": 1.6,
-          "ox": "100%",
-          "oy": "50%",
-          "op": "50% 5%"
+          "s": 1.5,
+          "ox": "65%",
+          "oy": "45%"
         },
         "motif": {
           "img": 0,
-          "s": 2.6,
-          "ox": "81%",
-          "oy": "78%",
-          "op": "50% 100%"
+          "s": 2.2,
+          "ox": "60%",
+          "oy": "75%"
         },
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "44%",
-          "oy": "3%",
-          "op": "50% 0%"
+          "ox": "45%",
+          "oy": "25%",
+          "op": "45% 15%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "45% 60%",
-        "posMobile": "45% 60%"
+        "pos": "45% 40%",
+        "posMobile": "45% 40%"
       },
       "closer": {
         "heading": "Red, dotted by hand.",
@@ -8066,8 +8063,8 @@
       "detailCircles": {
         "styled": {
           "src": "/assets/images/detail/chunari-styled.jpg",
-          "from": "/assets/images/chunari-model.jpg|1.3|44%|3%|50% 0%",
-          "px": 888
+          "from": "/assets/images/chunari-ai.jpg|1.3|45%|25%|45% 15%",
+          "px": 788
         }
       },
       "slideCuts": {
@@ -8846,17 +8843,17 @@
       },
       "images": [
         {
-          "src": "/assets/images/lavanya.jpg",
-          "width": 1101,
-          "height": 1429,
-          "pos": "55% 45%",
-          "alt": "Lavanya — a lavender Bandhani saree with multicolour paisleys and a silver zari border, worn seated on a wooden bench",
-          "source": "model photography/Lavender Paisley Saree Portrait 1.png",
+          "src": "/assets/images/lavanya-ai.jpg",
+          "width": 1068,
+          "height": 1472,
+          "pos": "50% 30%",
+          "alt": "Lavanya — a lavender Bandhani saree with multicolour meenakari paisleys and a silver zari border, worn standing against a mustard wall",
+          "source": "model photography/AI model images (27 Nov 2026)/lavanya-ai.png",
           "frame": {
-            "x": 0.0266,
-            "y": 0,
-            "w": 0.9734,
-            "h": 1
+            "x": 0,
+            "y": 0.02,
+            "w": 1,
+            "h": 0.9674
           }
         },
         {
@@ -8878,8 +8875,8 @@
         "colour": {
           "img": 0,
           "s": 1.4,
-          "ox": "50%",
-          "oy": "60%"
+          "ox": "45%",
+          "oy": "55%"
         },
         "border": {
           "img": 1,
@@ -8895,29 +8892,29 @@
         },
         "pallu": {
           "img": 0,
-          "s": 1.8,
-          "ox": "78%",
-          "oy": "78%"
+          "s": 1.5,
+          "ox": "55%",
+          "oy": "70%"
         },
         "motif": {
           "img": 0,
-          "s": 2.6,
-          "ox": "75%",
-          "oy": "78%"
+          "s": 2,
+          "ox": "50%",
+          "oy": "65%"
         },
         "styling": {
           "img": 0,
           "s": 1.3,
           "ox": "50%",
-          "oy": "20%",
+          "oy": "25%",
           "op": "50% 15%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "55% 45%",
-        "posMobile": "55% 45%"
+        "pos": "50% 35%",
+        "posMobile": "50% 35%"
       },
       "closer": {
         "heading": "Lavender, scattered with colour.",
@@ -8978,8 +8975,8 @@
         },
         "styled": {
           "src": "/assets/images/detail/lavanya-styled.jpg",
-          "from": "/assets/images/lavanya.jpg|1.3|50%|20%|50% 15%",
-          "px": 847
+          "from": "/assets/images/lavanya-ai.jpg|1.3|50%|25%|50% 15%",
+          "px": 822
         }
       },
       "slideCuts": {
@@ -10058,17 +10055,17 @@
       },
       "images": [
         {
-          "src": "/assets/images/darbar.jpg",
-          "width": 1055,
-          "height": 1491,
-          "pos": "50% 60%",
-          "alt": "Darbar — a black Kalamkari saree with painted animals and a magenta border, worn seated in a room hung with a painted tapestry",
-          "source": "model photography/Contemplative Woman in a Bespoke Sari.png",
+          "src": "/assets/images/darbar-ai.jpg",
+          "width": 1024,
+          "height": 1536,
+          "pos": "50% 35%",
+          "alt": "Darbar — a black Kalamkari saree with painted animal processions and a magenta zari border, worn showing the colourful peacock pallu",
+          "source": "model photography/AI model images (27 Nov 2026)/darbar-ai.png",
           "frame": {
             "x": 0,
-            "y": 0.0566,
+            "y": 0.0556,
             "w": 1,
-            "h": 0.9434
+            "h": 0.8889
           }
         },
         {
@@ -10089,8 +10086,8 @@
         "colour": {
           "img": 0,
           "s": 1.4,
-          "ox": "50%",
-          "oy": "60%"
+          "ox": "45%",
+          "oy": "55%"
         },
         "border": {
           "img": 1,
@@ -10106,29 +10103,29 @@
         },
         "pallu": {
           "img": 0,
-          "s": 1.8,
-          "ox": "80%",
-          "oy": "80%"
+          "s": 1.5,
+          "ox": "60%",
+          "oy": "60%"
         },
         "motif": {
           "img": 0,
-          "s": 2.6,
-          "ox": "80%",
-          "oy": "78%"
+          "s": 2,
+          "ox": "55%",
+          "oy": "55%"
         },
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "40%",
-          "oy": "30%",
-          "op": "40% 20%"
+          "ox": "50%",
+          "oy": "28%",
+          "op": "50% 18%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "50% 60%",
-        "posMobile": "50% 60%"
+        "pos": "50% 40%",
+        "posMobile": "50% 40%"
       },
       "closer": {
         "heading": "A court of painted animals.",
@@ -10189,8 +10186,8 @@
         },
         "styled": {
           "src": "/assets/images/detail/darbar-styled.jpg",
-          "from": "/assets/images/darbar.jpg|1.3|40%|30%|40% 20%",
-          "px": 812
+          "from": "/assets/images/darbar-ai.jpg|1.3|50%|28%|50% 18%",
+          "px": 788
         }
       },
       "slideCuts": {
@@ -10460,17 +10457,17 @@
       },
       "images": [
         {
-          "src": "/assets/images/gajraj.jpg",
-          "width": 1079,
-          "height": 1457,
-          "pos": "40% 70%",
-          "alt": "Gajraj — a black Kalamkari saree with a saffron border and a magenta elephant pallu, worn seated against a red and blush backdrop",
-          "source": "model photography/Seated in a Vivid Elephant-Print Sari.png",
+          "src": "/assets/images/gajraj-ai.jpg",
+          "width": 1024,
+          "height": 1536,
+          "pos": "50% 35%",
+          "alt": "Gajraj — a black Kalamkari saree with a saffron border and a magenta elephant pallu, worn on stone steps with the pallu spread",
+          "source": "model photography/AI model images (27 Nov 2026)/gajraj-ai.png",
           "frame": {
             "x": 0,
-            "y": 0.18,
-            "w": 0.83,
-            "h": 0.8196
+            "y": 0.0556,
+            "w": 1,
+            "h": 0.8889
           }
         },
         {
@@ -10491,8 +10488,8 @@
         "colour": {
           "img": 0,
           "s": 1.4,
-          "ox": "50%",
-          "oy": "60%"
+          "ox": "40%",
+          "oy": "55%"
         },
         "border": {
           "img": 1,
@@ -10508,29 +10505,29 @@
         },
         "pallu": {
           "img": 0,
-          "s": 1.8,
-          "ox": "20%",
-          "oy": "85%"
+          "s": 1.5,
+          "ox": "70%",
+          "oy": "40%"
         },
         "motif": {
           "img": 0,
-          "s": 2.6,
-          "ox": "25%",
-          "oy": "82%"
+          "s": 2,
+          "ox": "65%",
+          "oy": "35%"
         },
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "65%",
-          "oy": "45%",
-          "op": "60% 40%"
+          "ox": "45%",
+          "oy": "30%",
+          "op": "45% 20%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "40% 70%",
-        "posMobile": "40% 70%"
+        "pos": "45% 40%",
+        "posMobile": "45% 40%"
       },
       "closer": {
         "heading": "Black, carried by elephants.",
@@ -10591,8 +10588,8 @@
         },
         "styled": {
           "src": "/assets/images/detail/gajraj-styled.jpg",
-          "from": "/assets/images/gajraj.jpg|1.3|65%|45%|60% 40%",
-          "px": 830
+          "from": "/assets/images/gajraj-ai.jpg|1.3|45%|30%|45% 20%",
+          "px": 788
         }
       },
       "slideCuts": {
@@ -13020,7 +13017,7 @@
       "name": "Kattha",
       "nameMeaning": "catechu, the deep brown of paan",
       "descriptor": "Brown with gold floral sprays",
-      "description": "Kattha is a deep brown with a fine woven texture, finished with a narrow copper border and gold floral sprays along the pallu and hem.",
+      "description": "Pure katan silk all over gold zari booties with rich border weave.",
       "descriptionStatus": "draft",
       "colourLine": "Deep brown, flowering in gold.",
       "colourLineStatus": "draft",
@@ -13245,7 +13242,7 @@
       "name": "Sosan",
       "nameMeaning": "the iris",
       "descriptor": "Purple with orange peonies",
-      "description": "Sosan is deep purple woven with large orange and lilac peonies on trailing stems, edged with a broad lilac zari border and a fine olive-green selvedge.",
+      "description": "Pure kora silk handwoven chauthera meenakari floral trimmed jamdani.",
       "descriptionStatus": "draft",
       "colourLine": "Purple, in full bloom.",
       "colourLineStatus": "draft",
@@ -13485,7 +13482,7 @@
       "name": "Khus",
       "nameMeaning": "vetiver, the cool green grass",
       "descriptor": "Sage tissue with rosette medallions",
-      "description": "Khus is a sheer sage-green tissue scattered with small gold buta, its pallu set with rosette and diamond medallions in teal, pink and lilac, edged in gold and violet.",
+      "description": "Pure tissue handwoven, fully kadwa, all over silver and gold zari booties with silver, gold zari and multicolor resham meenakari designer chauthera border & contrast piping and pallu weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Sage, cool as vetiver.",
       "colourLineStatus": "draft",
@@ -13725,7 +13722,7 @@
       "name": "Haldi",
       "nameMeaning": "turmeric",
       "descriptor": "Mustard with a forest of birds and animals",
-      "description": "Haldi is mustard woven with small zari birds, its pallu a landscape of trees, parrots, deer, elephants and a lion in silver and colour, above a broad gold zari border edged in rose.",
+      "description": "Pure katan silk handwoven all over gold zari bird booties with designer multicolor resham meenakari floral jaal and different kinds of bird motifs, skirt border and pallu weave. Very much exclusive piece of Banarasi paithani saree. Pauri weave paithani.",
       "descriptionStatus": "draft",
       "colourLine": "Mustard, alive with a forest.",
       "colourLineStatus": "draft",
@@ -13959,7 +13956,7 @@
       "name": "Rani",
       "nameMeaning": "a queen, and the pink named for her",
       "descriptor": "Rani pink with a floral pallu",
-      "description": "Rani is rani pink silk with small gold coin buti, a temple-edged gold border and a pallu of red, orange, violet and green flowers on curling vines.",
+      "description": "Pure katan silk Banarasi paithani saree.",
       "descriptionStatus": "draft",
       "colourLine": "Rani pink, crowned in gold.",
       "colourLineStatus": "draft",
@@ -14195,7 +14192,7 @@
       "name": "Sawari",
       "nameMeaning": "a royal procession",
       "descriptor": "Royal blue with elephants and camels",
-      "description": "Sawari is royal blue silk woven with elephants and camels in gold and silver among small geometric florets, framed by a broad rose-gold zari border with a temple edge and a magenta selvedge.",
+      "description": "Pure katan silk designer Banarasi animal motifs weave, Banarasi patola saree.",
       "descriptionStatus": "draft",
       "colourLine": "Royal blue, on parade.",
       "colourLineStatus": "draft",
@@ -14436,7 +14433,7 @@
       "name": "Taal",
       "nameMeaning": "a lake",
       "descriptor": "Wine with a lotus-pond pallu",
-      "description": "Taal is wine silk woven with red lotus buds, opening lotuses and lily pads in red, gold and grey, framed by a gold lattice border and a red edge.",
+      "description": "This luxurious pink Banarasi kora saree features intricate woven motifs of a mother and baby cow, symbolising love and tenderness. Accented with exquisite Pichwai-style resham florals along the border, it’s a perfect blend of tradition, artistry and grace — crafted to make every moment special.",
       "descriptionStatus": "draft",
       "colourLine": "Wine, in a lotus pond.",
       "colourLineStatus": "draft",
@@ -14677,7 +14674,7 @@
       "name": "Mor",
       "nameMeaning": "a peacock",
       "descriptor": "Emerald with a peacock-garden pallu",
-      "description": "Mor is emerald silk with a fine woven leaf texture and gold leaf buti, edged in mustard, its pallu a garden of peacocks, deer, birds and bright flowers above a checked zari band.",
+      "description": "Kora silk with peacock skirt paithani, exclusive piece.",
       "descriptionStatus": "draft",
       "colourLine": "Emerald, where the peacocks walk.",
       "colourLineStatus": "draft",
@@ -14919,7 +14916,7 @@
       "name": "Palash",
       "nameMeaning": "the flame-of-the-forest flower",
       "descriptor": "Orange with a violet and green border",
-      "description": "Palash is sheer orange with small flowering stems, framed by a wide border of ivory zari leaves and a band of violet, green and multicolour diamond squares, edged in gold.",
+      "description": "Pure kora handwoven, fully kadwa, all over silver and gold zari booties with designer gold zari and multicolour rangkat border, rich pallu weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Orange, ablaze.",
       "colourLineStatus": "draft",
@@ -15155,7 +15152,7 @@
       "name": "Mehfil",
       "nameMeaning": "an evening of music and poetry",
       "descriptor": "Magenta with a zari medallion border",
-      "description": "Mehfil is magenta silk with a wide gold zari border of medallions and flowering vines, and an embroidered flower in lilac and gold on the drape.",
+      "description": "Pure kora with light gold and pastel shade resham, alfi bootas weave.",
       "descriptionStatus": "draft",
       "colourLine": "Magenta, ringed in gold.",
       "colourLineStatus": "draft",
@@ -15392,7 +15389,7 @@
       "name": "Mishri",
       "nameMeaning": "rock sugar",
       "descriptor": "Peach tissue with a violet bird pallu",
-      "description": "Mishri is a shimmering peach tissue with gold and silver buta, a violet zari lattice border and a violet pallu of flowering branches and parrots in red, green, blue and white.",
+      "description": "Pure tissue handwoven all over silver and gold zari booties with designer multicolor resham meenakari peacock & parrot motifs contrast border and pallu weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Peach, sugared with gold.",
       "colourLineStatus": "draft",
@@ -15623,7 +15620,7 @@
       "name": "Ambi",
       "nameMeaning": "the paisley, a little mango",
       "descriptor": "Orchid with gold paisleys",
-      "description": "Ambi is orchid-purple silk scattered with gold floral buta, finished with a broad zari lattice border and a pallu of large paisleys in gold.",
+      "description": "Pure katan silk all over gold zari booties with rich skirt border weave.",
       "descriptionStatus": "draft",
       "colourLine": "Orchid, sprigged in gold.",
       "colourLineStatus": "draft",
@@ -15859,7 +15856,7 @@
       "name": "Bahaar",
       "nameMeaning": "spring",
       "descriptor": "Purple with a floral jaal",
-      "description": "Bahaar is deep purple woven all over with a jaal of small flowers in pink, red, orange and gold, framed by a gold floral border edged in purple.",
+      "description": "Pure katan silk handwoven, pauri cutwork, all over gold zari and multicolour resham meenakari designer jaal motifs with gold zari and multicolour meenakari alfi border and pallu weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Purple, in full spring.",
       "colourLineStatus": "draft",
@@ -16099,7 +16096,7 @@
       "name": "Shagun",
       "nameMeaning": "an auspicious gift",
       "descriptor": "Rose-pink tissue with a magenta floral pallu",
-      "description": "Shagun is rose-pink tissue with a soft gold shimmer and small gold and silver buta, a zari border of wavy lines and a magenta pallu of flowering vines in red, blue, gold and green.",
+      "description": "Pure tissue handwoven, fully kadhwa, all over silver and gold zari booties with designer multicolor resham tilfi meenakari border and pallu weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Rose pink, gilded.",
       "colourLineStatus": "draft",
@@ -16330,7 +16327,7 @@
       "name": "Mangal",
       "nameMeaning": "auspicious",
       "descriptor": "Red with gold floral buti",
-      "description": "Mangal is red silk woven all over with gold floral buti, with a broad gold zari border and a pallu of zari bands.",
+      "description": "Pure katan silk all over gold zari jungla motifs with rich border weave.",
       "descriptionStatus": "draft",
       "colourLine": "Red, for every celebration.",
       "colourLineStatus": "draft",
@@ -16566,7 +16563,7 @@
       "name": "Aasmaan",
       "nameMeaning": "the sky",
       "descriptor": "Powder blue with an embroidered flower border",
-      "description": "Aasmaan is powder blue woven with fine silver stripes, its border and pallu embroidered with a garden of pink, yellow, red and blue flowers on green vines.",
+      "description": "Pure kora with light gold zari strips and multicolor embroidery work on border and pallu.",
       "descriptionStatus": "draft",
       "colourLine": "Powder blue, as an open sky.",
       "colourLineStatus": "draft",
@@ -16610,17 +16607,17 @@
       "galleryListed": true,
       "images": [
         {
-          "src": "/assets/images/aasmaan.jpg",
-          "width": 1088,
-          "height": 1445,
-          "pos": "42% 50%",
-          "alt": "Aasmaan — a powder-blue striped saree with an embroidered flower border, the pallu swept up in an arc before a painted landscape",
-          "source": "Elegant Saree in a Painted Landscape 1.png",
+          "src": "/assets/images/aasmaan-ai.jpg",
+          "width": 1078,
+          "height": 1460,
+          "pos": "55% 30%",
+          "alt": "Aasmaan — a powder-blue striped saree with an embroidered flower border, the pallu swept in an arc before a painted landscape",
+          "source": "model photography/AI model images (27 Nov 2026)/aasmaan-ai.png",
           "frame": {
             "x": 0,
-            "y": 0.15,
-            "w": 0.8467,
-            "h": 0.85
+            "y": 0.02,
+            "w": 1,
+            "h": 0.9655
           }
         },
         {
@@ -16664,14 +16661,14 @@
         "fall": {
           "img": 0,
           "s": 1.5,
-          "ox": "55%",
-          "oy": "90%"
+          "ox": "50%",
+          "oy": "85%"
         },
         "pallu": {
           "img": 0,
           "s": 1.5,
           "ox": "30%",
-          "oy": "50%"
+          "oy": "55%"
         },
         "border": {
           "img": 2,
@@ -16700,8 +16697,8 @@
         "colour": {
           "img": 0,
           "s": 1.4,
-          "ox": "45%",
-          "oy": "50%"
+          "ox": "55%",
+          "oy": "45%"
         },
         "swatch": {
           "img": 3,
@@ -16712,16 +16709,16 @@
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "58%",
-          "oy": "42%",
-          "op": "58% 30%"
+          "ox": "55%",
+          "oy": "30%",
+          "op": "55% 20%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "30% 50%",
-        "posMobile": "30% 50%"
+        "pos": "55% 40%",
+        "posMobile": "55% 40%"
       },
       "closer": {
         "heading": "Powder blue, as an open sky.",
@@ -16780,8 +16777,8 @@
         },
         "styled": {
           "src": "/assets/images/detail/aasmaan-styled.jpg",
-          "from": "/assets/images/aasmaan.jpg|1.3|58%|42%|58% 30%",
-          "px": 837
+          "from": "/assets/images/aasmaan-ai.jpg|1.3|55%|30%|55% 20%",
+          "px": 829
         }
       }
     },
@@ -16790,7 +16787,7 @@
       "name": "Airavat",
       "nameMeaning": "the white elephant of the heavens",
       "descriptor": "Ivory with elephant buta",
-      "description": "Airavat is ivory with a soft sheen, scattered with small woven rosettes in peach and silver, its pallu walked by elephants in peach and grey, finished with a fine silver border.",
+      "description": "Pure katan silk, fully kadhwa weave, dyeable Banarasi saree — a versatile canvas that can be custom-dyed to any colour and combination of your choice.",
       "descriptionStatus": "draft",
       "colourLine": "Ivory, with elephants on the pallu.",
       "colourLineStatus": "draft",
@@ -17024,7 +17021,7 @@
       "name": "Shringaar",
       "nameMeaning": "adornment",
       "descriptor": "Ivory with a red embroidered pallu",
-      "description": "Shringaar is crinkled ivory with small gold buta and a red edge, and a red pallu embroidered with large flowers and leaves in orange, pink, teal and green above a band of gold checks.",
+      "description": "Pure kora handwoven, fully kadwa, all over silver and gold zari alfi booties with designer gold zari & multicolour resham pachmeena kadhiyal contrast skirt border and designer rich pallu weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Ivory, finished in red.",
       "colourLineStatus": "draft",
@@ -17260,7 +17257,7 @@
       "name": "Firoza",
       "nameMeaning": "turquoise",
       "descriptor": "Teal tissue with a gold zari pallu",
-      "description": "Firoza is teal tissue with a soft shimmer and gold leaf buta, a gold border of flowering scrolls and a pallu of gold ogee lattice.",
+      "description": "Pure tissue kadhua weaved saree.",
       "descriptionStatus": "draft",
       "colourLine": "Teal, lit with gold.",
       "colourLineStatus": "draft",
@@ -17486,7 +17483,7 @@
       "name": "Gulistan",
       "nameMeaning": "a rose garden",
       "descriptor": "Ivory with embroidered roses",
-      "description": "Gulistan is ivory with a fine slub texture, embroidered all over with trailing rose sprays in pink, wine and sage, gathered into a dense floral border along the pallu.",
+      "description": "Pure kora with multicolor resham meenakari floral jungla pattern embroidery Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Ivory, in a rose garden.",
       "colourLineStatus": "draft",
@@ -17719,7 +17716,7 @@
       "name": "Basant",
       "nameMeaning": "the spring festival of yellow",
       "descriptor": "Mustard brocade with colour squares",
-      "description": "Basant is mustard woven all over with gold zari flowers over soft blocks of pink, orange, green and teal, with a dense zari border and a fringed pallu.",
+      "description": "Pure katan silk cutwork rangkat Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Mustard, the colour of spring.",
       "colourLineStatus": "draft",
@@ -17953,7 +17950,7 @@
       "name": "Moti",
       "nameMeaning": "a pearl",
       "descriptor": "Ivory net with white floral embroidery",
-      "description": "Moti is ivory net over fine stripes, embroidered all over with white flowers and leaves, finished with a scalloped embroidered border.",
+      "description": "Pure kora and tissue strips weave on base with white resham floral embroidery work, scalloped design.",
       "descriptionStatus": "draft",
       "colourLine": "Ivory, like a string of pearls.",
       "colourLineStatus": "draft",
@@ -18178,7 +18175,7 @@
       "name": "Megh",
       "nameMeaning": "a rain cloud",
       "descriptor": "Lavender tissue with a floral pallu",
-      "description": "Megh is lavender-blue tissue with a gold shimmer and gold buta, a zari border edged in red and pink, and a pallu of flowers and leaves in green, pink, yellow and white.",
+      "description": "Pure tissue handwoven, fully kadhwa, all over gold and silver zari bootas with gold zari, designer multicolour resham meenakari chauthera pauri cutwork border and pallu with paisley motifs weave. Very much exclusive piece of Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Lavender, like a gathering cloud.",
       "colourLineStatus": "draft",
@@ -22164,7 +22161,7 @@
       "name": "Surmai",
       "nameMeaning": "the grey of kohl",
       "descriptor": "Grey with a gold zari pallu",
-      "description": "Surmai is a soft grey woven with fine zari stripes, set against a broad gold pallu and border patterned with rosettes and a row of paisley medallions.",
+      "description": "Art kora silk Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Kohl grey, edged in gold.",
       "colourLineStatus": "draft",
@@ -22398,7 +22395,7 @@
       "name": "Zamurrad",
       "nameMeaning": "emerald",
       "descriptor": "Emerald with a gold lattice",
-      "description": "Zamurrad is a deep emerald woven all over with a gold lattice and small florets, framed by a wide gold border with a magenta edge.",
+      "description": "Semi silk sona rupa jamdani style design weave Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Emerald, latticed in gold.",
       "colourLineStatus": "draft",
@@ -22638,7 +22635,7 @@
       "name": "Shahtoot",
       "nameMeaning": "the mulberry",
       "descriptor": "Mulberry with appliqué flowers",
-      "description": "Shahtoot is a deep mulberry kora with large flowers and leaves laid on in a brighter magenta, finished with a broad silver-pink border and a tasselled pallu.",
+      "description": "Semi Banarasi kora silk applique work saree.",
       "descriptionStatus": "draft",
       "colourLine": "Mulberry, in bloom.",
       "colourLineStatus": "draft",
@@ -22864,7 +22861,7 @@
       "name": "Khubani",
       "nameMeaning": "the apricot",
       "descriptor": "Peach with pastel jamdani flowers",
-      "description": "Khubani is a light peach woven with pastel flowers in pink, lilac and sky blue, edged with a broad gold border and a fine red selvedge.",
+      "description": "Art silk kora jamdani Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Apricot, with a red edge.",
       "colourLineStatus": "draft",
@@ -22917,17 +22914,17 @@
       "galleryListed": true,
       "images": [
         {
-          "src": "/assets/images/khubani.jpg",
-          "width": 1086,
-          "height": 1448,
-          "pos": "52% 50%",
-          "alt": "Khubani — a peach saree with pastel woven flowers and a red edge, worn standing beneath hanging marigolds",
-          "source": "model photography/premium silk ai photography/Elegant Peach Floral Saree Portrait 1.png",
+          "src": "/assets/images/khubani-ai.jpg",
+          "width": 1024,
+          "height": 1536,
+          "pos": "55% 30%",
+          "alt": "Khubani — a peach saree with pastel woven flowers and a red edge, worn seated beside antique brass vessels",
+          "source": "model photography/AI model images (27 Nov 2026)/khubani-ai.png",
           "frame": {
-            "x": 0.135,
-            "y": 0.22,
-            "w": 0.77,
-            "h": 0.77
+            "x": 0,
+            "y": 0.1111,
+            "w": 1,
+            "h": 0.8889
           }
         },
         {
@@ -22978,14 +22975,14 @@
         "fall": {
           "img": 0,
           "s": 1.5,
-          "ox": "50%",
-          "oy": "92%"
+          "ox": "45%",
+          "oy": "80%"
         },
         "pallu": {
           "img": 0,
           "s": 1.5,
-          "ox": "60%",
-          "oy": "55%"
+          "ox": "40%",
+          "oy": "50%"
         },
         "border": {
           "img": 3,
@@ -23015,7 +23012,7 @@
           "img": 0,
           "s": 1.4,
           "ox": "50%",
-          "oy": "65%"
+          "oy": "55%"
         },
         "swatch": {
           "img": 2,
@@ -23026,16 +23023,16 @@
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "50%",
-          "oy": "42%",
-          "op": "50% 30%"
+          "ox": "55%",
+          "oy": "30%",
+          "op": "55% 20%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "60% 55%",
-        "posMobile": "60% 55%"
+        "pos": "55% 40%",
+        "posMobile": "55% 40%"
       },
       "closer": {
         "heading": "Apricot, with a red edge.",
@@ -23090,8 +23087,8 @@
         },
         "styled": {
           "src": "/assets/images/detail/khubani-styled.jpg",
-          "from": "/assets/images/khubani.jpg|1.3|50%|42%|50% 30%",
-          "px": 835
+          "from": "/assets/images/khubani-ai.jpg|1.3|55%|30%|55% 20%",
+          "px": 788
         }
       }
     },
@@ -23100,7 +23097,7 @@
       "name": "Kachnar",
       "nameMeaning": "the orchid tree in flower",
       "descriptor": "Pink with ivory leaves and a lime border",
-      "description": "Kachnar is a soft pink patterned with large ivory leaves and a yellow flower, bordered in lime green woven with an ivory diamond lattice and a temple edge.",
+      "description": "Viscose chiniya silk semi Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Pink, leafed in lime.",
       "colourLineStatus": "draft",
@@ -23322,7 +23319,7 @@
       "name": "Jharokha",
       "nameMeaning": "a latticed window",
       "descriptor": "Red with a gold lattice and meenakari",
-      "description": "Jharokha is a bright red woven with a gold trellis set with small flowers in blue, green and pink, and a pallu of gold paisleys in the same colours.",
+      "description": "Semi georgette Banarasi silk saree.",
       "descriptionStatus": "draft",
       "colourLine": "Red, through a gold lattice.",
       "colourLineStatus": "draft",
@@ -23558,7 +23555,7 @@
       "name": "Gunja",
       "nameMeaning": "the red seed with a black eye",
       "descriptor": "Red with a black floral border",
-      "description": "Gunja is a deep red scattered with small gold buti, framed by a broad black border of gold flowers on a winding vine, with a black pallu worked all over in gold.",
+      "description": "Semi georgette Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Red, bordered in black.",
       "colourLineStatus": "draft",
@@ -23795,7 +23792,7 @@
       "name": "Gulbahar",
       "nameMeaning": "spring in flower",
       "descriptor": "Red with multicolour flowers and a fringed pallu",
-      "description": "Gulbahar is a bright red worked with scattered flowers in orange, blue and ivory, its border and pallu woven with paisleys in gold and colour, ending in a fringe.",
+      "description": "Art silk Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Red, in full spring.",
       "colourLineStatus": "draft",
@@ -24031,7 +24028,7 @@
       "name": "Jaswand",
       "nameMeaning": "the hibiscus",
       "descriptor": "Rani pink with a purple zari border",
-      "description": "Jaswand is a vivid rani pink woven with large gold floral buti, framed by a broad purple border and pallu patterned in pink and gold diamonds.",
+      "description": "Art silk all over gold zari bootas with contrast kanchi border weave Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Hibiscus pink, bordered in purple.",
       "colourLineStatus": "draft",
@@ -24259,7 +24256,7 @@
       "name": "Tulsi",
       "nameMeaning": "holy basil",
       "descriptor": "Bottle green with silver buti",
-      "description": "Tulsi is a deep bottle green scattered with silver floral buti, finished with a broad silver border of rosettes and a temple edge, and a silver-worked pallu.",
+      "description": "Semi mashru Banarasi silk saree.",
       "descriptionStatus": "draft",
       "colourLine": "Basil green, in silver.",
       "colourLineStatus": "draft",
@@ -24491,13 +24488,13 @@
       "name": "Tesu",
       "nameMeaning": "the saffron flame of the forest",
       "descriptor": "Marigold orange with red buti",
-      "description": "Tesu is a warm marigold orange with a tone-on-tone floral weave, scattered with small red flowers inside pale rosettes.",
+      "description": "Semi Banarasi katan silk tilfi boota saree.",
       "descriptionStatus": "draft",
       "colourLine": "Saffron orange, flecked with red.",
       "colourLineStatus": "draft",
       "styling": "Shown with a matching sleeveless blouse, a layered antique-gold bib necklace, a wide beaded cuff, a cocktail ring and long loose hair.",
       "stylingStatus": "draft",
-      "price": 4500,
+      "price": 17500,
       "priceIsPlaceholder": false,
       "isNew": true,
       "edits": [
@@ -24505,11 +24502,11 @@
       ],
       "categories": [
         "banarasi",
-        "banarasi-premium-semi-silk"
+        "banarasi-premium-silk"
       ],
       "categoryEvidence": {
-        "banarasi": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-078, Banarasi – Semi-Premium",
-        "banarasi-premium-semi-silk": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-078, Banarasi – Semi-Premium"
+        "banarasi": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-078, Banarasi – Semi-Premium (reclassified to Premium Silk: pure kora banarasi kadua weaved, client 27 Nov 2026)",
+        "banarasi-premium-silk": "Client 27 Nov 2026: pure kora banarasi kadua weaved, moved from semi-premium to premium silk"
       },
       "colours": [
         {
@@ -24524,16 +24521,16 @@
         }
       ],
       "attributes": {
-        "fabric": "Semi katan silk",
+        "fabric": "Pure kora banarasi kadua weaved",
         "colourway": "Marigold",
         "border": "Self-coloured border",
         "motif": "Red flowers in pale rosettes on a tone-on-tone floral weave",
         "length": null,
         "blousePiece": null,
-        "weave": null,
+        "weave": "Kadua",
         "origin": null,
         "availability": null,
-        "range": "Semi-premium",
+        "range": "Premium",
         "booti": "Red flower booti"
       },
       "galleryListed": true,
@@ -24713,7 +24710,7 @@
       "name": "Mitti",
       "nameMeaning": "earth",
       "descriptor": "Earthy beige with coloured buti",
-      "description": "Mitti is a soft earthen beige scattered with small buti in orange, green and silver, framed by a wide silver border of flowers on a vine.",
+      "description": "Semi katan silk Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Earth, lit with colour.",
       "colourLineStatus": "draft",
@@ -24949,13 +24946,13 @@
       "name": "Kokum",
       "nameMeaning": "the deep red-purple fruit",
       "descriptor": "Magenta with hand-embroidered flowers",
-      "description": "Kokum is a deep magenta kora with small hand-embroidered flower sprays and sequins, finished with a broad silver-pink zari border and pallu.",
+      "description": "Kora silk Banarasi saree with hand embroidery boota.",
       "descriptionStatus": "draft",
       "colourLine": "Kokum, with a silver pallu.",
       "colourLineStatus": "draft",
       "styling": "Shown in profile with a matching blouse, gold earrings, stacked gold bangles, gold heels and jasmine in a low bun.",
       "stylingStatus": "draft",
-      "price": 9500,
+      "price": 17500,
       "priceIsPlaceholder": false,
       "isNew": true,
       "edits": [
@@ -24964,11 +24961,11 @@
       ],
       "categories": [
         "banarasi",
-        "banarasi-premium-semi-silk"
+        "banarasi-premium-silk"
       ],
       "categoryEvidence": {
-        "banarasi": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-080, Banarasi – Semi-Premium",
-        "banarasi-premium-semi-silk": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-080, Banarasi – Semi-Premium"
+        "banarasi": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-080, Banarasi – Semi-Premium (reclassified to Premium Silk: pure kora banarasi kadua weaved, client 27 Nov 2026)",
+        "banarasi-premium-silk": "Client 27 Nov 2026: pure kora banarasi kadua weaved, moved from semi-premium to premium silk"
       },
       "colours": [
         {
@@ -24983,16 +24980,16 @@
         }
       ],
       "attributes": {
-        "fabric": "Kora silk",
+        "fabric": "Pure kora banarasi kadua weaved",
         "colourway": "Magenta",
         "border": "Broad silver-pink zari border",
         "motif": "Hand-embroidered flower sprays and sequins",
         "length": null,
         "blousePiece": null,
-        "weave": null,
+        "weave": "Kadua",
         "origin": null,
         "availability": null,
-        "range": "Semi-premium"
+        "range": "Premium"
       },
       "galleryListed": true,
       "images": [
@@ -25170,7 +25167,7 @@
       "name": "Amavas",
       "nameMeaning": "the moonless night",
       "descriptor": "Black with ivory paisleys and a floral border",
-      "description": "Amavas is a black malmal set with large ivory paisleys and leaf motifs, bordered by a vine of ivory, red, yellow and turquoise flowers.",
+      "description": "Banarasi malmal cotton saree.",
       "descriptionStatus": "draft",
       "colourLine": "Black, lit by flowers.",
       "colourLineStatus": "draft",
@@ -25405,7 +25402,7 @@
       "name": "Shikara",
       "nameMeaning": "a boat on a Kashmir lake",
       "descriptor": "Royal blue with pink paisleys",
-      "description": "Shikara is a royal blue woven densely with paisleys and flowers in pink, coral and green, leaving a plain blue band at the hem, with a matching paisley border.",
+      "description": "Semi Banarasi pashmina saree.",
       "descriptionStatus": "draft",
       "colourLine": "Royal blue, woven with paisleys.",
       "colourLineStatus": "draft",
@@ -25458,17 +25455,17 @@
       "galleryListed": true,
       "images": [
         {
-          "src": "/assets/images/shikara.jpg",
+          "src": "/assets/images/shikara-ai.jpg",
           "width": 1024,
           "height": 1536,
-          "pos": "50% 50%",
-          "alt": "Shikara — a royal blue saree woven with pink paisleys, worn standing between carved temple pillars",
-          "source": "model photography/premium silk ai photography/Heritage Temple Saree Portrait 1.png",
+          "pos": "50% 25%",
+          "alt": "Shikara — a royal blue saree woven with pink and coral paisleys, worn standing against an olive backdrop",
+          "source": "model photography/AI model images (27 Nov 2026)/shikara-ai.png",
           "frame": {
-            "x": 0.0556,
-            "y": 0.18,
-            "w": 0.8888,
-            "h": 0.79
+            "x": 0,
+            "y": 0.0556,
+            "w": 1,
+            "h": 0.8889
           }
         },
         {
@@ -25509,14 +25506,14 @@
         "fall": {
           "img": 0,
           "s": 1.5,
-          "ox": "45%",
-          "oy": "90%"
+          "ox": "50%",
+          "oy": "85%"
         },
         "pallu": {
           "img": 0,
           "s": 1.5,
-          "ox": "60%",
-          "oy": "55%"
+          "ox": "55%",
+          "oy": "50%"
         },
         "border": {
           "img": 3,
@@ -25545,7 +25542,7 @@
         "colour": {
           "img": 0,
           "s": 1.4,
-          "ox": "40%",
+          "ox": "45%",
           "oy": "50%"
         },
         "swatch": {
@@ -25557,16 +25554,16 @@
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "47%",
-          "oy": "39%",
-          "op": "47% 27%"
+          "ox": "50%",
+          "oy": "25%",
+          "op": "50% 15%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "60% 55%",
-        "posMobile": "60% 55%"
+        "pos": "50% 40%",
+        "posMobile": "50% 40%"
       },
       "closer": {
         "heading": "Royal blue, woven with paisleys.",
@@ -25616,7 +25613,7 @@
         },
         "styled": {
           "src": "/assets/images/detail/shikara-styled.jpg",
-          "from": "/assets/images/shikara.jpg|1.3|47%|39%|47% 27%",
+          "from": "/assets/images/shikara-ai.jpg|1.3|50%|25%|50% 15%",
           "px": 788
         }
       }
@@ -25626,7 +25623,7 @@
       "name": "Saunf",
       "nameMeaning": "fennel",
       "descriptor": "Olive with gold buti and a paisley border",
-      "description": "Saunf is a lustrous olive green scattered with gold floral buti, edged with a broad grey-gold border of paisleys and a fine purple selvedge.",
+      "description": "Art silk all over gold zari bootas with contrast kanchi border weave Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Fennel green, in gold.",
       "colourLineStatus": "draft",
@@ -25857,7 +25854,7 @@
       "name": "Neem",
       "nameMeaning": "the neem tree",
       "descriptor": "Emerald with embroidered flowers and a silver border",
-      "description": "Neem is a deep emerald with small hand-embroidered flower sprays in ivory, pink and gold, framed by a broad silver border and pallu woven with ogee medallions.",
+      "description": "Semi Banarasi silk saree with hand embroidery boota.",
       "descriptionStatus": "draft",
       "colourLine": "Neem green, sprigged with flowers.",
       "colourLineStatus": "draft",
@@ -26079,7 +26076,7 @@
       "name": "Sitara",
       "nameMeaning": "a star",
       "descriptor": "Navy with a silver geometric jaal",
-      "description": "Sitara is a deep navy woven all over with a silver geometric jaal of stars and lattices, edged with a silver floral border and a fine rani pink selvedge.",
+      "description": "Semi silk sona rupa jamdani style design weave Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Navy, full of stars.",
       "colourLineStatus": "draft",
@@ -26317,7 +26314,7 @@
       "name": "Gulaal",
       "nameMeaning": "the coloured powder of Holi",
       "descriptor": "Red stripes with a rose-pink pallu",
-      "description": "Gulaal is a bright red woven with stripes of silver-gold motifs, finished with a rose-pink border and a pink pallu worked all over in zari.",
+      "description": "Semi Banarasi crepe silk saree.",
       "descriptionStatus": "draft",
       "colourLine": "Red stripes, dusted pink.",
       "colourLineStatus": "draft",
@@ -26370,17 +26367,17 @@
       "galleryListed": true,
       "images": [
         {
-          "src": "/assets/images/gulaal.jpg",
+          "src": "/assets/images/gulaal-ai.jpg",
           "width": 1024,
-          "height": 1535,
-          "pos": "60% 50%",
-          "alt": "Gulaal — a red saree with zari stripes and a rose-pink pallu, worn standing before a plaster arch with clay pots",
-          "source": "model photography/premium silk ai photography/Modern Muse in a Red Sari 1.png",
+          "height": 1536,
+          "pos": "50% 30%",
+          "alt": "Gulaal — a rose-pink saree with zari jaal and a red striped pallu, worn standing among red roses",
+          "source": "model photography/AI model images (27 Nov 2026)/gulaal-ai.png",
           "frame": {
-            "x": 0.1343,
-            "y": 0.18,
-            "w": 0.8657,
-            "h": 0.77
+            "x": 0,
+            "y": 0.0556,
+            "w": 1,
+            "h": 0.8889
           }
         },
         {
@@ -26421,14 +26418,14 @@
         "fall": {
           "img": 0,
           "s": 1.5,
-          "ox": "55%",
-          "oy": "85%"
+          "ox": "50%",
+          "oy": "80%"
         },
         "pallu": {
           "img": 0,
           "s": 1.5,
-          "ox": "68%",
-          "oy": "50%"
+          "ox": "55%",
+          "oy": "45%"
         },
         "border": {
           "img": 3,
@@ -26457,8 +26454,8 @@
         "colour": {
           "img": 0,
           "s": 1.4,
-          "ox": "60%",
-          "oy": "40%"
+          "ox": "50%",
+          "oy": "45%"
         },
         "swatch": {
           "img": 2,
@@ -26469,16 +26466,16 @@
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "55%",
-          "oy": "39%",
-          "op": "55% 27%"
+          "ox": "50%",
+          "oy": "30%",
+          "op": "50% 20%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "68% 50%",
-        "posMobile": "68% 50%"
+        "pos": "50% 40%",
+        "posMobile": "50% 40%"
       },
       "closer": {
         "heading": "Red stripes, dusted pink.",
@@ -26533,7 +26530,7 @@
         },
         "styled": {
           "src": "/assets/images/detail/gulaal-styled.jpg",
-          "from": "/assets/images/gulaal.jpg|1.3|55%|39%|55% 27%",
+          "from": "/assets/images/gulaal-ai.jpg|1.3|50%|30%|50% 20%",
           "px": 788
         }
       }
@@ -26543,7 +26540,7 @@
       "name": "Aparajita",
       "nameMeaning": "the blue butterfly-pea flower",
       "descriptor": "Royal blue with a gold floral jungla",
-      "description": "Aparajita is a royal blue scattered with gold rosettes centred in red, its pallu and border a dense jungle of gold flowers and leaves around red blossoms.",
+      "description": "Semi Banarasi katan silk tilfi boota saree.",
       "descriptionStatus": "draft",
       "colourLine": "Royal blue, overgrown in gold.",
       "colourLineStatus": "draft",
@@ -26769,13 +26766,13 @@
       "name": "Banafsha",
       "nameMeaning": "the violet",
       "descriptor": "Violet brocade woven in copper",
-      "description": "Banafsha is a violet brocade woven all over in copper zari with leaves, flowers and paisleys, with a geometric border and a fine violet edge.",
+      "description": "Semi silk antique zari all over booties with double shade border weave Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Violet, all in copper.",
       "colourLineStatus": "draft",
       "styling": "Shown seated with a violet blouse, a gold choker, small earrings, a gold bracelet and pink roses in a braided bun.",
       "stylingStatus": "draft",
-      "price": 4999,
+      "price": 10500,
       "priceIsPlaceholder": false,
       "isNew": true,
       "edits": [
@@ -26784,11 +26781,11 @@
       ],
       "categories": [
         "banarasi",
-        "banarasi-premium-semi-silk"
+        "banarasi-premium-silk"
       ],
       "categoryEvidence": {
-        "banarasi": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-068, Banarasi – Semi-Premium",
-        "banarasi-premium-semi-silk": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-068, Banarasi – Semi-Premium"
+        "banarasi": "Drive workbook \"Pendrive Photo Audit – Banarasi\": SN-068, Banarasi – Semi-Premium (reclassified to Premium Silk: pure chiniya silk, client 27 Nov 2026)",
+        "banarasi-premium-silk": "Client 27 Nov 2026: pure chiniya silk, moved from semi-premium to premium silk"
       },
       "colours": [
         {
@@ -26803,7 +26800,7 @@
         }
       ],
       "attributes": {
-        "fabric": "Semi silk",
+        "fabric": "Pure chiniya silk",
         "colourway": "Violet",
         "border": "Geometric copper zari border with a violet edge",
         "motif": "All-over copper brocade of leaves, flowers and paisleys",
@@ -26812,7 +26809,7 @@
         "weave": null,
         "origin": null,
         "availability": null,
-        "range": "Semi-premium"
+        "range": "Premium"
       },
       "galleryListed": true,
       "images": [
@@ -27000,7 +26997,7 @@
       "name": "Kumud",
       "nameMeaning": "the water lily",
       "descriptor": "Ivory with pink and yellow rangkat bands",
-      "description": "Kumud is an ivory woven all over with fine zari flowers, washed with diagonal bands of rose pink and soft yellow, finished with a tasselled pallu.",
+      "description": "Semi Banarasi rangkat mushroo silk saree.",
       "descriptionStatus": "draft",
       "colourLine": "Ivory, blushing pink and gold.",
       "colourLineStatus": "draft",
@@ -27225,7 +27222,7 @@
       "name": "Maina",
       "nameMeaning": "the myna bird",
       "descriptor": "Magenta with birds among flowers",
-      "description": "Maina is a deep magenta woven all over with flowers and birds in pink, lilac, sage and gold on curling vines, framed by a broad copper-gold border with a pallu of floral medallions.",
+      "description": "Semi katan silk multicolour bird jungla motifs paithani saree.",
       "descriptionStatus": "draft",
       "colourLine": "Magenta, full of birdsong.",
       "colourLineStatus": "draft",
@@ -27462,7 +27459,7 @@
       "name": "Pudina",
       "nameMeaning": "mint",
       "descriptor": "Mint with silver buti and a floral border",
-      "description": "Pudina is a pale mint scattered with silver floral buti, with a lime green border of flowers in blue, orange and pink, and an ivory pallu woven with a fine lattice.",
+      "description": "Semi Banarasi green mango silk saree.",
       "descriptionStatus": "draft",
       "colourLine": "Mint, edged in a garden.",
       "colourLineStatus": "draft",
@@ -27515,17 +27512,17 @@
       "galleryListed": true,
       "images": [
         {
-          "src": "/assets/images/pudina.jpg",
-          "width": 1063,
-          "height": 1479,
-          "pos": "50% 50%",
-          "alt": "Pudina — a mint saree with silver buti and a lime floral border, worn seated between carved cream columns",
-          "source": "model photography/premium silk ai photography/Serene Sage-Green Saree Portrait 1.png",
+          "src": "/assets/images/pudina-ai.jpg",
+          "width": 1024,
+          "height": 1536,
+          "pos": "50% 35%",
+          "alt": "Pudina — a mint saree with silver buti and a colourful meenakari border, seated showing the pallu",
+          "source": "model photography/AI model images (27 Nov 2026)/pudina-ai.png",
           "frame": {
-            "x": 0.0878,
-            "y": 0.15,
-            "w": 0.8244,
-            "h": 0.79
+            "x": 0,
+            "y": 0.1111,
+            "w": 1,
+            "h": 0.8889
           }
         },
         {
@@ -27577,14 +27574,14 @@
         "fall": {
           "img": 0,
           "s": 1.5,
-          "ox": "40%",
+          "ox": "50%",
           "oy": "80%"
         },
         "pallu": {
           "img": 0,
           "s": 1.5,
-          "ox": "60%",
-          "oy": "60%"
+          "ox": "50%",
+          "oy": "55%"
         },
         "border": {
           "img": 3,
@@ -27613,8 +27610,8 @@
         "colour": {
           "img": 0,
           "s": 1.4,
-          "ox": "45%",
-          "oy": "60%"
+          "ox": "50%",
+          "oy": "55%"
         },
         "swatch": {
           "img": 2,
@@ -27625,16 +27622,16 @@
         "styling": {
           "img": 0,
           "s": 1.3,
-          "ox": "45%",
-          "oy": "32%",
-          "op": "45% 20%"
+          "ox": "50%",
+          "oy": "30%",
+          "op": "50% 20%"
         }
       },
       "looks": [],
       "backdrop": {
         "img": 0,
-        "pos": "60% 60%",
-        "posMobile": "60% 60%"
+        "pos": "50% 40%",
+        "posMobile": "50% 40%"
       },
       "closer": {
         "heading": "Mint, edged in a garden.",
@@ -27684,8 +27681,8 @@
         },
         "styled": {
           "src": "/assets/images/detail/pudina-styled.jpg",
-          "from": "/assets/images/pudina.jpg|1.3|45%|32%|45% 20%",
-          "px": 818
+          "from": "/assets/images/pudina-ai.jpg|1.3|50%|30%|50% 20%",
+          "px": 788
         }
       }
     },
@@ -27694,7 +27691,7 @@
       "name": "Laali",
       "nameMeaning": "a blush of red",
       "descriptor": "Coral red with gold buti",
-      "description": "Laali is a bright coral red scattered with gold rosette buti, framed by a fine gold border and a pallu woven in gold and pink diamonds.",
+      "description": "Semi silk antique zari all over booties with double shade border weave Banarasi saree.",
       "descriptionStatus": "draft",
       "colourLine": "Coral red, in gold.",
       "colourLineStatus": "draft",
