@@ -39,9 +39,9 @@
       </ul>
     </div>
     {%- endif %}
-    {%- unless product.has_only_default_variant %}
+    {%- if product.variants.size > 1 %}
     {% render 'variant-picker', product: product, current: current %}
-    {%- endunless %}
+    {%- endif %}
     {%- if product.description != blank %}
     <div class="pdp-info__description">{{ product.description }}</div>
     {%- endif %}

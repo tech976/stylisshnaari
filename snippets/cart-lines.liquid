@@ -4,9 +4,9 @@
     {%- liquid
       assign name = item.product.title
       assign descriptor = item.product.metafields.custom.descriptor.value
-      unless item.product.has_only_default_variant
+      if item.product.variants.size > 1
         assign descriptor = item.variant.title
-      endunless
+      endif
       assign img = item.image
     %}
   <li class="bag-line">
