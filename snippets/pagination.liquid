@@ -1,0 +1,11 @@
+{%- doc -%}
+  Previous / next links, only when a list runs over one page (250 sarees).
+  @param {object} paginate
+{%- enddoc -%}
+{%- if paginate.pages > 1 -%}
+<nav class="pager" aria-label="{{ 'general.pagination' | t }}">
+  {%- if paginate.previous %}{% assign to = 'general.previous' | t %}{% render 'link', label: to, url: paginate.previous.url %}{% endif %}
+  <span class="pager__now">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+  {%- if paginate.next %}{% assign to = 'general.next' | t %}{% render 'link', label: to, url: paginate.next.url %}{% endif %}
+</nav>
+{%- endif -%}

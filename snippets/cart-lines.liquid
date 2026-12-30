@@ -1,0 +1,31 @@
+{%- doc -%} The lines in the bag, used by the drawer and the cart page. {%- enddoc -%}
+<ul class="bag-lines">
+  {%- for item in cart.items %}
+    {%- liquid
+      assign name = item.product.title
+      assign descriptor = item.product.metafields.custom.descriptor.value
+      unless item.product.has_only_default_variant
+        assign descriptor = item.variant.title
+      endunless
+      assign img = item.image
+    %}
+  <li class="bag-line">
+    <a class="bag-line__media" href="{{ item.url }}">{% if img != blank %}<img src="{{ img | image_url: width: 300 }}" alt="" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">{% endif %}</a>
+    <div class="bag-line__info">
+      <a class="bag-line__name" href="{{ item.url }}">{{ name | escape }}</a>
+      {%- if descriptor != blank %}
+      <p class="bag-line__descriptor">{{ descriptor | escape }}</p>
+      {%- endif %}
+      <div class="bag-line__qty">
+        <button type="button" class="bag-line__step" data-bag-step="{{ item.quantity | minus: 1 }}" data-line="{{ item.key }}" aria-label="{{ 'cart.decrease' | t: name: name | escape }}">−</button>
+        <span aria-live="polite">{{ item.quantity }}</span>
+        <button type="button" class="bag-line__step" data-bag-step="{{ item.quantity | plus: 1 }}" data-line="{{ item.key }}" aria-label="{{ 'cart.increase' | t: name: name | escape }}">+</button>
+      </div>
+    </div>
+    <div class="bag-line__end">
+      <p class="bag-line__price">{% render 'price', cents: item.final_line_price %}</p>
+      <button type="button" class="bag-line__remove" data-bag-remove="{{ item.key }}">{{ 'cart.remove' | t }}</button>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

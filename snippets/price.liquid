@@ -1,0 +1,38 @@
+{%- doc -%}
+  A price the way the site sets it: "₹ 24,500", grouped the Indian way (1,20,000), no paise unless there are any.
+  Other currencies use the store's own money format.
+  @param {number} cents - amount in the currency's smallest unit
+{%- enddoc -%}
+{%- liquid
+  if cart.currency.iso_code == 'INR'
+    assign paise = cents | modulo: 100
+    assign whole = cents | minus: paise | divided_by: 100
+    assign digits = whole | append: ''
+    if digits.size > 3
+      assign cut = digits.size | minus: 3
+      assign tail = digits | slice: cut, 3
+      assign head = digits | slice: 0, cut
+      assign grouped = ''
+      for i in (1..6)
+        if head.size > 2
+          assign at = head.size | minus: 2
+          assign pair = head | slice: at, 2
+          assign grouped = ',' | append: pair | append: grouped
+          assign head = head | slice: 0, at
+        endif
+      endfor
+      assign digits = head | append: grouped | append: ',' | append: tail
+    endif
+    if paise > 0
+      assign paise_text = paise | append: ''
+      if paise < 10
+        assign paise_text = '0' | append: paise_text
+      endif
+      assign digits = digits | append: '.' | append: paise_text
+    endif
+    echo '₹ '
+    echo digits
+  else
+    echo cents | money
+  endif
+-%}

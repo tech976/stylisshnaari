@@ -1,0 +1,31 @@
+{%- doc -%}
+  A link in the large Shop menu, with the photograph and line the preview shows while it is hovered.
+  @param {object} link
+  @param {object} blocks - the header section's blocks
+{%- enddoc -%}
+{%- liquid
+  assign src = ''
+  assign pos = '50% 50%'
+  assign heading = link.title
+  assign line = ''
+  if link.type == 'collection_link'
+    assign heading = link.object.title
+    assign line = link.object.description | strip_html
+    if link.object.featured_image != blank
+      assign src = link.object.featured_image | image_url: width: 900
+    endif
+  endif
+  for block in blocks
+    if block.type == 'preview' and block.settings.title == link.title
+      if block.settings.image != blank
+        assign src = block.settings.image | image_url: width: 900
+      elsif block.settings.asset != blank
+        assign src = block.settings.asset | asset_url
+      endif
+      assign pos = block.settings.position
+      assign heading = block.settings.heading | default: heading
+      assign line = block.settings.text | default: line
+    endif
+  endfor
+-%}
+<a href="{{ link.url }}" data-preview data-preview-img="{{ src }}" data-preview-pos="{{ pos | escape }}" data-preview-title="{{ heading | escape }}" data-preview-text="{{ line | escape }}">{{ link.title | escape }}</a>

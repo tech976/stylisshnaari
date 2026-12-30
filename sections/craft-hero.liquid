@@ -1,0 +1,187 @@
+<section class="craft-hero" data-hero data-reel aria-labelledby="craft-title">
+    <div class="craft-hero__film" aria-hidden="true">
+      <video class="craft-hero__video" data-reel-video autoplay muted loop playsinline preload="auto" poster="{% if section.settings.poster != blank %}{{ section.settings.poster | image_url: width: 1920 }}{% else %}{{ 'craft-hero-loop.jpg' | asset_url }}{% endif %}" tabindex="-1">
+        {%- if section.settings.video_phone != blank -%}{%- assign film = section.settings.video_phone.sources | where: 'format', 'mp4' | sort: 'width' | last -%}<source src="{{ film.url }}" type="video/mp4" media="(max-width: 767px)">{%- elsif section.settings.video == blank and section.settings.film_link_phone != blank -%}<source src="{{ section.settings.film_link_phone | escape }}" type="video/mp4" media="(max-width: 767px)">{%- endif -%}
+        {%- if section.settings.video != blank -%}{%- assign film = section.settings.video.sources | where: 'format', 'mp4' | sort: 'width' | last -%}<source src="{{ film.url }}" type="video/mp4">{%- elsif section.settings.film_link != blank -%}<source src="{{ section.settings.film_link | escape }}" type="video/mp4">{%- endif -%}
+      </video>
+      <div class="craft-hero__grain"></div>
+    </div>
+    <div class="craft-hero__cards" style="--hw-worn:1.2353; --hw-detail:1.1531; --hw-motif:1" aria-hidden="true">
+      <div class="craft-hero__card craft-hero__card--worn craft-window craft-window--jharokha" style="--win:408 / 504">
+        <div class="craft-hero__frame" style="top:12.9%;right:9.07%;bottom:10.52%;left:9.07%">
+          <img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'leela.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_1.width | default: 1024 }}" height="{{ section.settings.image_1.height | default: 1536 }}" alt="" decoding="async" fetchpriority="high" style="object-position:50% 30%">
+        </div><svg class="craft-window__art" viewBox="0 0 408 504" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="win-worn-mat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--m-hi)"/><stop offset=".45" style="stop-color:var(--m-base)"/><stop offset="1" style="stop-color:var(--m-lo)"/></linearGradient><pattern id="win-worn-carve" x="12" y="12" width="16" height="16" patternUnits="userSpaceOnUse"><g transform="translate(8.8,8.8)" fill="rgba(25,14,6,.5)"><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(0)"/><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(90)"/><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(180)"/><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(270)"/></g><g transform="translate(8,8)" fill="rgba(255,240,205,.42)"><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(0)"/><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(90)"/><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(180)"/><ellipse cx="0" cy="-3.7" rx="1.9" ry="3" transform="rotate(270)"/></g>
+      <circle cx="8" cy="8" r="1.5" style="fill:var(--m-hi)"/><circle cx="0" cy="0" r="1.2" fill="rgba(25,14,6,.5)"/><circle cx="16" cy="0" r="1.2" fill="rgba(25,14,6,.5)"/>
+      <circle cx="0" cy="16" r="1.2" fill="rgba(25,14,6,.5)"/><circle cx="16" cy="16" r="1.2" fill="rgba(25,14,6,.5)"/></pattern><clipPath id="win-worn-rails"><rect width="408" height="65"/><rect y="451" width="408" height="53"/></clipPath><clipPath id="win-worn-stiles"><rect y="65" width="37" height="386"/><rect x="371" y="65" width="37" height="386"/></clipPath><filter id="win-worn-cast" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="7"/>
+      <feColorMatrix values="0 0 0 0 .37  0 0 0 0 .5  0 0 0 0 .43  2.6 0 0 0 -1.35"/></filter><clipPath id="win-worn-frame"><path d="M0,0h408v504h-408Z M37,65h334v386h-334Z" clip-rule="evenodd"/></clipPath><pattern id="win-worn-frieze" x="12" y="12" width="16" height="44" patternUnits="userSpaceOnUse">
+      <path d="M3,40V22Q8,3.52 13,22V40Z" fill="rgba(25,14,6,.5)"/>
+      <path d="M3,40V22Q8,3.52 13,22" fill="none" stroke="rgba(255,240,205,.42)" stroke-width="1.2"/>
+      <circle cx="8" cy="27.28" r="1.4" style="fill:var(--m-hi)"/></pattern><pattern id="win-worn-jali" x="37" y="65" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0,0L12,12M12,0L0,12" stroke="rgba(25,14,6,.5)" stroke-width="2.6" transform="translate(.8,.8)"/>
+      <path d="M0,0L12,12M12,0L0,12" style="stroke:var(--m-base)" stroke-width="2.2"/>
+      <circle cx="6" cy="6" r="1.8" style="fill:var(--m-hi)"/><circle cx="0" cy="0" r="1.8" style="fill:var(--m-hi)"/>
+      <circle cx="12" cy="0" r="1.8" style="fill:var(--m-hi)"/><circle cx="0" cy="12" r="1.8" style="fill:var(--m-hi)"/>
+      <circle cx="12" cy="12" r="1.8" style="fill:var(--m-hi)"/></pattern></defs><path d="M0,0h408v504h-408Z M37,65h334v386h-334Z" fill-rule="evenodd" fill="url(#win-worn-mat)"/><rect width="408" height="504" filter="url(#win-worn-cast)" clip-path="url(#win-worn-frame)" opacity=".55"/><polygon points="0,0 408,0 401,7 7,7" fill="rgba(255,240,205,.42)"/><polygon points="0,0 7,7 7,497 0,504" fill="rgba(255,240,205,.42)"/><polygon points="0,504 7,497 401,497 408,504" fill="rgba(25,14,6,.5)"/><polygon points="408,0 408,504 401,497 401,7" fill="rgba(25,14,6,.5)"/><polygon points="7,7 401,7 396,12 12,12" fill="rgba(25,14,6,.5)"/><polygon points="7,7 12,12 12,492 7,497" fill="rgba(25,14,6,.5)"/><polygon points="7,497 12,492 396,492 401,497" fill="rgba(255,240,205,.42)"/><polygon points="401,7 401,497 396,492 396,12" fill="rgba(255,240,205,.42)"/><path d="M12,12h384v480h-384Z M28,56h352v404h-352Z" fill-rule="evenodd" fill="url(#win-worn-carve)"/><rect x="12" y="12" width="384" height="44" fill="url(#win-worn-mat)"/><rect x="12" y="12" width="384" height="44" fill="url(#win-worn-frieze)"/><line x1="12" y1="55" x2="396" y2="55" stroke="rgba(25,14,6,.5)" stroke-width="2"/><polygon points="28,56 380,56 371,65 37,65" fill="rgba(25,14,6,.5)"/><polygon points="28,56 37,65 37,451 28,460" fill="rgba(25,14,6,.5)"/><polygon points="28,460 37,451 371,451 380,460" fill="rgba(255,240,205,.42)"/><polygon points="380,56 380,460 371,451 371,65" fill="rgba(255,240,205,.42)"/><path d="M37,65h334v386h-334Z M80.42,451V196.24C80.42,138.34 152.1,111.32 204,84.3C255.9,111.32 327.58,138.34 327.58,196.24V451Z" fill-rule="evenodd" fill="rgba(25,14,6,.55)"/><path d="M37,65h334v386h-334Z M80.42,451V196.24C80.42,138.34 152.1,111.32 204,84.3C255.9,111.32 327.58,138.34 327.58,196.24V451Z" fill-rule="evenodd" fill="url(#win-worn-jali)"/><path d="M80.42,451V196.24C80.42,138.34 152.1,111.32 204,84.3C255.9,111.32 327.58,138.34 327.58,196.24V451" fill="none" stroke="rgba(25,14,6,.5)" stroke-width="7" transform="translate(1,1.2)"/><path d="M80.42,451V196.24C80.42,138.34 152.1,111.32 204,84.3C255.9,111.32 327.58,138.34 327.58,196.24V451" fill="none" style="stroke:var(--m-base)" stroke-width="6"/><path d="M80.42,451V196.24C80.42,138.34 152.1,111.32 204,84.3C255.9,111.32 327.58,138.34 327.58,196.24V451" fill="none" stroke="rgba(255,240,205,.42)" stroke-width="1.4" transform="translate(-1.6,-1.2)"/></svg>
+      </div>
+      <div class="craft-hero__card craft-hero__card--detail craft-window craft-window--teak" style="--win:294 / 339">
+        <div class="craft-hero__frame" style="top:10.62%;right:12.24%;bottom:10.62%;left:12.24%">
+          <img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'kalamkari-arch.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_2.width | default: 600 }}" height="{{ section.settings.image_2.height | default: 450 }}" alt="" decoding="async" style="object-position:40% 50%">
+        </div><svg class="craft-window__art" viewBox="0 0 294 339" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="win-detail-mat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--m-hi)"/><stop offset=".45" style="stop-color:var(--m-base)"/><stop offset="1" style="stop-color:var(--m-lo)"/></linearGradient><radialGradient id="win-detail-carve-bead" fx=".34" fy=".32"><stop offset="0" stop-color="rgb(255,240,205)" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="rgb(255,240,205)" stop-opacity="0"/><stop offset=".8" stop-color="rgb(25,14,6)" stop-opacity=".25"/>
+      <stop offset="1" stop-color="rgb(25,14,6)" stop-opacity=".6"/></radialGradient>
+      <pattern id="win-detail-carve" x="12" y="12" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="5.9" fill="url(#win-detail-carve-bead)"/>
+      <circle cx="7.5" cy="7.5" r="1.3" style="fill:var(--m-inlay)"/></pattern><clipPath id="win-detail-rails"><rect width="294" height="36"/><rect y="303" width="294" height="36"/></clipPath><clipPath id="win-detail-stiles"><rect y="36" width="36" height="267"/><rect x="258" y="36" width="36" height="267"/></clipPath><filter id="win-detail-gh" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.2" numOctaves="3" seed="3"/>
+      <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .02  1.7 0 0 0 -.62"/>
+    </filter><filter id="win-detail-gv" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.2 0.012" numOctaves="3" seed="5"/>
+      <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .02  1.7 0 0 0 -.62"/>
+    </filter></defs><path d="M0,0h294v339h-294Z M36,36h222v267h-222Z" fill-rule="evenodd" fill="url(#win-detail-mat)"/><rect width="294" height="339" filter="url(#win-detail-gh)" clip-path="url(#win-detail-rails)" opacity=".5"/><rect width="294" height="339" filter="url(#win-detail-gv)" clip-path="url(#win-detail-stiles)" opacity=".5"/><polygon points="0,0 294,0 287,7 7,7" fill="rgba(255,240,205,.42)"/><polygon points="0,0 7,7 7,332 0,339" fill="rgba(255,240,205,.42)"/><polygon points="0,339 7,332 287,332 294,339" fill="rgba(25,14,6,.5)"/><polygon points="294,0 294,339 287,332 287,7" fill="rgba(25,14,6,.5)"/><polygon points="7,7 287,7 282,12 12,12" fill="rgba(25,14,6,.5)"/><polygon points="7,7 12,12 12,327 7,332" fill="rgba(25,14,6,.5)"/><polygon points="7,332 12,327 282,327 287,332" fill="rgba(255,240,205,.42)"/><polygon points="287,7 287,332 282,327 282,12" fill="rgba(255,240,205,.42)"/><path d="M12,12h270v315h-270Z M27,27h240v285h-240Z" fill-rule="evenodd" fill="url(#win-detail-carve)"/><rect x="12" y="12" width="15" height="15" fill="url(#win-detail-mat)"/><polygon points="12,12 27,12 24.5,14.5 14.5,14.5" fill="rgba(255,240,205,.42)"/><polygon points="12,12 14.5,14.5 14.5,24.5 12,27" fill="rgba(255,240,205,.42)"/><polygon points="12,27 14.5,24.5 24.5,24.5 27,27" fill="rgba(25,14,6,.5)"/><polygon points="27,12 27,27 24.5,24.5 24.5,14.5" fill="rgba(25,14,6,.5)"/><circle cx="20.2" cy="20.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="19.5" cy="19.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="19.5" cy="19.5" r="1.95" style="fill:var(--m-inlay)"/><rect x="267" y="12" width="15" height="15" fill="url(#win-detail-mat)"/><polygon points="267,12 282,12 279.5,14.5 269.5,14.5" fill="rgba(255,240,205,.42)"/><polygon points="267,12 269.5,14.5 269.5,24.5 267,27" fill="rgba(255,240,205,.42)"/><polygon points="267,27 269.5,24.5 279.5,24.5 282,27" fill="rgba(25,14,6,.5)"/><polygon points="282,12 282,27 279.5,24.5 279.5,14.5" fill="rgba(25,14,6,.5)"/><circle cx="275.2" cy="20.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="274.5" cy="19.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="274.5" cy="19.5" r="1.95" style="fill:var(--m-inlay)"/><rect x="12" y="312" width="15" height="15" fill="url(#win-detail-mat)"/><polygon points="12,312 27,312 24.5,314.5 14.5,314.5" fill="rgba(255,240,205,.42)"/><polygon points="12,312 14.5,314.5 14.5,324.5 12,327" fill="rgba(255,240,205,.42)"/><polygon points="12,327 14.5,324.5 24.5,324.5 27,327" fill="rgba(25,14,6,.5)"/><polygon points="27,312 27,327 24.5,324.5 24.5,314.5" fill="rgba(25,14,6,.5)"/><circle cx="20.2" cy="320.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="19.5" cy="319.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="19.5" cy="319.5" r="1.95" style="fill:var(--m-inlay)"/><rect x="267" y="312" width="15" height="15" fill="url(#win-detail-mat)"/><polygon points="267,312 282,312 279.5,314.5 269.5,314.5" fill="rgba(255,240,205,.42)"/><polygon points="267,312 269.5,314.5 269.5,324.5 267,327" fill="rgba(255,240,205,.42)"/><polygon points="267,327 269.5,324.5 279.5,324.5 282,327" fill="rgba(25,14,6,.5)"/><polygon points="282,312 282,327 279.5,324.5 279.5,314.5" fill="rgba(25,14,6,.5)"/><circle cx="275.2" cy="320.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="274.5" cy="319.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="274.5" cy="319.5" r="1.95" style="fill:var(--m-inlay)"/><polygon points="27,27 267,27 258,36 36,36" fill="rgba(25,14,6,.5)"/><polygon points="27,27 36,36 36,303 27,312" fill="rgba(25,14,6,.5)"/><polygon points="27,312 36,303 258,303 267,312" fill="rgba(255,240,205,.42)"/><polygon points="267,27 267,312 258,303 258,36" fill="rgba(255,240,205,.42)"/></svg>
+      </div>
+      <div class="craft-hero__card craft-hero__card--motif craft-window craft-window--walnut" style="--win:294 / 294">
+        <div class="craft-hero__frame" style="top:12.24%;right:12.24%;bottom:12.24%;left:12.24%">
+          <img src="{% if section.settings.image_3 != blank %}{{ section.settings.image_3 | image_url: width: 2400 }}{% else %}{{ 'kalamkari-medallion.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_3.width | default: 560 }}" height="{{ section.settings.image_3.height | default: 560 }}" alt="" decoding="async" style="object-position:50% 50%">
+        </div><svg class="craft-window__art" viewBox="0 0 294 294" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="win-motif-mat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--m-hi)"/><stop offset=".45" style="stop-color:var(--m-base)"/><stop offset="1" style="stop-color:var(--m-lo)"/></linearGradient><pattern id="win-motif-carve" x="12" y="12" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M7.5,1.5L1.5,7.5H13.5Z" fill="rgba(255,240,205,.42)"/><path d="M7.5,13.5L1.5,7.5H13.5Z" fill="rgba(25,14,6,.5)"/>
+      <circle cx="7.5" cy="7.5" r="1.2" style="fill:var(--m-inlay)"/></pattern><clipPath id="win-motif-rails"><rect width="294" height="36"/><rect y="258" width="294" height="36"/></clipPath><clipPath id="win-motif-stiles"><rect y="36" width="36" height="222"/><rect x="258" y="36" width="36" height="222"/></clipPath><filter id="win-motif-gh" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.2" numOctaves="3" seed="11"/>
+      <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .02  1.7 0 0 0 -.62"/>
+    </filter><filter id="win-motif-gv" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.2 0.012" numOctaves="3" seed="13"/>
+      <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .02  1.7 0 0 0 -.62"/>
+    </filter></defs><path d="M0,0h294v294h-294Z M36,36h222v222h-222Z" fill-rule="evenodd" fill="url(#win-motif-mat)"/><rect width="294" height="294" filter="url(#win-motif-gh)" clip-path="url(#win-motif-rails)" opacity=".5"/><rect width="294" height="294" filter="url(#win-motif-gv)" clip-path="url(#win-motif-stiles)" opacity=".5"/><polygon points="0,0 294,0 287,7 7,7" fill="rgba(255,240,205,.42)"/><polygon points="0,0 7,7 7,287 0,294" fill="rgba(255,240,205,.42)"/><polygon points="0,294 7,287 287,287 294,294" fill="rgba(25,14,6,.5)"/><polygon points="294,0 294,294 287,287 287,7" fill="rgba(25,14,6,.5)"/><polygon points="7,7 287,7 282,12 12,12" fill="rgba(25,14,6,.5)"/><polygon points="7,7 12,12 12,282 7,287" fill="rgba(25,14,6,.5)"/><polygon points="7,287 12,282 282,282 287,287" fill="rgba(255,240,205,.42)"/><polygon points="287,7 287,287 282,282 282,12" fill="rgba(255,240,205,.42)"/><path d="M12,12h270v270h-270Z M27,27h240v240h-240Z" fill-rule="evenodd" fill="url(#win-motif-carve)"/><rect x="12" y="12" width="15" height="15" fill="url(#win-motif-mat)"/><polygon points="12,12 27,12 24.5,14.5 14.5,14.5" fill="rgba(255,240,205,.42)"/><polygon points="12,12 14.5,14.5 14.5,24.5 12,27" fill="rgba(255,240,205,.42)"/><polygon points="12,27 14.5,24.5 24.5,24.5 27,27" fill="rgba(25,14,6,.5)"/><polygon points="27,12 27,27 24.5,24.5 24.5,14.5" fill="rgba(25,14,6,.5)"/><circle cx="20.2" cy="20.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="19.5" cy="19.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="19.5" cy="19.5" r="1.95" style="fill:var(--m-inlay)"/><rect x="267" y="12" width="15" height="15" fill="url(#win-motif-mat)"/><polygon points="267,12 282,12 279.5,14.5 269.5,14.5" fill="rgba(255,240,205,.42)"/><polygon points="267,12 269.5,14.5 269.5,24.5 267,27" fill="rgba(255,240,205,.42)"/><polygon points="267,27 269.5,24.5 279.5,24.5 282,27" fill="rgba(25,14,6,.5)"/><polygon points="282,12 282,27 279.5,24.5 279.5,14.5" fill="rgba(25,14,6,.5)"/><circle cx="275.2" cy="20.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="274.5" cy="19.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="274.5" cy="19.5" r="1.95" style="fill:var(--m-inlay)"/><rect x="12" y="267" width="15" height="15" fill="url(#win-motif-mat)"/><polygon points="12,267 27,267 24.5,269.5 14.5,269.5" fill="rgba(255,240,205,.42)"/><polygon points="12,267 14.5,269.5 14.5,279.5 12,282" fill="rgba(255,240,205,.42)"/><polygon points="12,282 14.5,279.5 24.5,279.5 27,282" fill="rgba(25,14,6,.5)"/><polygon points="27,267 27,282 24.5,279.5 24.5,269.5" fill="rgba(25,14,6,.5)"/><circle cx="20.2" cy="275.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="19.5" cy="274.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="19.5" cy="274.5" r="1.95" style="fill:var(--m-inlay)"/><rect x="267" y="267" width="15" height="15" fill="url(#win-motif-mat)"/><polygon points="267,267 282,267 279.5,269.5 269.5,269.5" fill="rgba(255,240,205,.42)"/><polygon points="267,267 269.5,269.5 269.5,279.5 267,282" fill="rgba(255,240,205,.42)"/><polygon points="267,282 269.5,279.5 279.5,279.5 282,282" fill="rgba(25,14,6,.5)"/><polygon points="282,267 282,282 279.5,279.5 279.5,269.5" fill="rgba(25,14,6,.5)"/><circle cx="275.2" cy="275.2" r="4.5" fill="rgba(25,14,6,.5)"/><circle cx="274.5" cy="274.5" r="4.5" fill="rgba(255,240,205,.42)"/><circle cx="274.5" cy="274.5" r="1.95" style="fill:var(--m-inlay)"/><polygon points="27,27 267,27 258,36 36,36" fill="rgba(25,14,6,.5)"/><polygon points="27,27 36,36 36,258 27,267" fill="rgba(25,14,6,.5)"/><polygon points="27,267 36,258 258,258 267,267" fill="rgba(255,240,205,.42)"/><polygon points="267,27 267,267 258,258 258,36" fill="rgba(255,240,205,.42)"/></svg>
+      </div>
+    </div>
+    <div class="container craft-hero__content">
+      <p class="eyebrow craft-hero__eyebrow">{{ section.settings.text_1 | escape }}</p>
+      <h1 class="craft-hero__title" id="craft-title">{{ section.settings.text_2 | escape }} <em class="serif">{{ section.settings.text_3 | escape }}</em></h1>
+      <p class="craft-hero__line">{{ section.settings.text_4 | escape }}</p>
+      <div class="craft-hero__actions">
+        <a class="button craft-hero__cta" href="{{ section.settings.link_1 | default: '#kalamkari' }}">{{ section.settings.text_5 | escape }}</a>
+        <a class="link link--on-dark" href="{{ section.settings.link_2 | default: '/collections/all' }}"><span class="link__label">{{ section.settings.text_6 | escape }}</span></a>
+      </div>
+    </div>
+    <button type="button" class="craft-hero__pause" data-reel-toggle aria-pressed="false">Pause the film</button>
+  </section>
+
+{% schema %}
+{
+  "name": "Craft hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Film"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Film, tablet and desktop"
+    },
+    {
+      "type": "video",
+      "id": "video_phone",
+      "label": "Film, phones"
+    },
+    {
+      "type": "text",
+      "id": "film_link",
+      "label": "Film by link",
+      "default": "https://stylish-naari.vercel.app/assets/video/craft-hero-loop.mp4",
+      "info": "An mp4 address, used while no film is chosen above."
+    },
+    {
+      "type": "text",
+      "id": "film_link_phone",
+      "label": "Film by link (phones)",
+      "default": "https://stylish-naari.vercel.app/assets/video/craft-hero-loop-720.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Still shown before the film plays"
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The craft"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "The Art of"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading, serif part",
+      "default": "the Saree"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Painted, printed and woven by hand: the crafts behind every Stylissh Naari saree."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Link text",
+      "default": "Explore Kalamkari"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link 2"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Link text",
+      "default": "Shop the collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft hero"
+    }
+  ]
+}
+{% endschema %}

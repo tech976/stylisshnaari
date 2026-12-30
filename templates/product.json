@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "silk": {
+          "type": "assurance",
+          "settings": {
+            "title": "Handwoven Silk Mark Certified",
+            "fabric": "Silk"
+          }
+        },
+        "weave": {
+          "type": "assurance",
+          "settings": {
+            "title": "Authentic Banarasi Weave Warranty"
+          }
+        },
+        "shipping": {
+          "type": "assurance",
+          "settings": {
+            "title": "Complimentary Shipping Across India"
+          }
+        },
+        "panel_1": {
+          "type": "panel",
+          "settings": {
+            "title": "Shipping & return",
+            "body": "<h3>Shipping</h3><p>Complimentary shipping across India. Orders are dispatched within 4–12 days, depending on availability, and delivery takes 6–12 working days.</p><h3>Returns &amp; Exchanges</h3><p>We do not accept returns. Exchanges are offered only for damaged items or misprints, within 14 days of delivery, if the saree is unused and has its tags. An unboxing video is required. Exchanges are not available for handloom, customised or sale items.</p><h3>Import Duty</h3><p>[Insert import duty details] Orders shipped outside India may attract customs duties, taxes or handling fees charged by the destination country. These are payable by the buyer on delivery.</p>"
+          }
+        },
+        "panel_2": {
+          "type": "panel",
+          "settings": {
+            "title": "Disclaimer",
+            "body": "<ul><li>Due to photographic lighting conditions and differences in screen resolutions, the colour of the actual product may slightly vary from the images provided.</li><li>There may be slight variation in design and measurement as these items are handmade. In fact, that ensures the authenticity of a handmade product.</li><li>The blouse or jewellery worn by the model are only for the purpose of photoshoot and styling references.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "silk",
+        "weave",
+        "shipping",
+        "panel_1",
+        "panel_2"
+      ],
+      "settings": {}
+    },
+    "motion": {
+      "type": "product-motion",
+      "settings": {}
+    },
+    "features": {
+      "type": "product-features",
+      "settings": {}
+    },
+    "chapter": {
+      "type": "product-chapter",
+      "settings": {}
+    },
+    "closer": {
+      "type": "product-closer-look",
+      "settings": {}
+    },
+    "related": {
+      "type": "product-related",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "motion",
+    "features",
+    "chapter",
+    "closer",
+    "related"
+  ]
+}

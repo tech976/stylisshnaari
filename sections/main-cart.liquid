@@ -1,0 +1,49 @@
+<div class="container cart-page__inner" data-cart-page>
+  <header class="collection__head">
+    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1 class="t-h1">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count == 0 %}<p class="collection__intro">{{ 'cart.empty' | t }}</p>{% endif %}
+  </header>
+  {%- if cart.item_count == 0 %}
+  {% render 'link', label: section.settings.continue_text, url: routes.all_products_collection_url %}
+  {%- else %}
+  <div class="cart-page__layout">
+    <div>
+      {% render 'cart-lines' %}
+      <p class="cart-page__more">{% render 'link', label: section.settings.continue_text, url: routes.all_products_collection_url %}</p>
+    </div>
+    <form class="cart-page__summary" action="{{ routes.cart_url }}" method="post">
+      <div class="bag-drawer__total"><span>{{ 'cart.subtotal' | t }}</span><span>{% render 'price', cents: cart.total_price %}</span></div>
+      <button class="button button--filled button--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      <p class="bag-drawer__note" data-cart-error role="status" aria-live="polite">{{ section.settings.note | escape }}</p>
+      {% render 'pay-methods', class: 'bag-drawer__pay' %}
+    </form>
+  </div>
+  {%- endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Your order"
+    },
+    {
+      "type": "text",
+      "id": "continue_text",
+      "label": "Continue shopping link",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under Checkout",
+      "default": "Shipping is free across India. You’ll pay securely on the next page."
+    }
+  ]
+}
+{% endschema %}

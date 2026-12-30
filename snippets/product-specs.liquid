@@ -1,0 +1,52 @@
+{%- doc -%}
+  The details list. The first four that are filled in, then booti work and the blouse piece whenever they are known.
+  @param {product} product
+{%- enddoc -%}
+{%- liquid
+  assign f = product.metafields.custom
+  assign colour = f.colourway.value | default: f.colour_name.value
+  assign names = 'Fabric|Range|Colour|Border|Motif|Booti work|Weave|Length|Blouse piece|Origin|Availability' | split: '|'
+  assign shown = 0
+-%}
+{%- capture rows %}
+  {%- for name in names %}
+    {%- liquid
+      assign value = ''
+      case name
+        when 'Fabric'
+          assign value = f.fabric.value
+        when 'Range'
+          assign value = f.range.value
+        when 'Colour'
+          assign value = colour
+        when 'Border'
+          assign value = f.border.value
+        when 'Motif'
+          assign value = f.motif.value
+        when 'Booti work'
+          assign value = f.booti.value
+        when 'Weave'
+          assign value = f.weave.value
+        when 'Length'
+          assign value = f.length.value
+        when 'Blouse piece'
+          assign value = f.blouse_piece.value
+        when 'Origin'
+          assign value = f.origin.value
+        when 'Availability'
+          assign value = f.availability.value
+      endcase
+      if value == blank
+        continue
+      endif
+      assign shown = shown | plus: 1
+      if shown > 4 and name != 'Booti work' and name != 'Blouse piece'
+        continue
+      endif
+    -%}
+    <div><dt>{{ name }}</dt><dd>{{ value | escape }}</dd></div>
+  {%- endfor %}
+{%- endcapture %}
+{%- if rows != blank %}
+<dl class="pdp-info__meta">{{ rows }}</dl>
+{%- endif -%}

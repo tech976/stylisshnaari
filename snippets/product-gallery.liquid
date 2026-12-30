@@ -1,0 +1,130 @@
+{%- doc -%}
+  The gallery: a thumbnail rail, one large frame and a caption. Every photograph and film in Shopify admin shows, in
+  admin's order. The "Page layout" metafield frames the original photographs; a new photograph needs nothing: the
+  first is shown whole, the rest fill the frame.
+  @param {product} product
+  @param {object} [layout]
+  @param {string} [video_label]
+{%- enddoc -%}
+{%- liquid
+  assign first = product.media | where: 'media_type', 'image' | first
+  assign ratio = layout.ratio
+  assign ratio_n = layout.ratio_n
+  if ratio == blank and first != blank
+    if first.preview_image.width > first.preview_image.height
+      assign ratio = '1 / 1'
+      assign ratio_n = 1
+    else
+      assign ratio = first.preview_image.width | append: ' / ' | append: first.preview_image.height
+      assign ratio_n = first.preview_image.aspect_ratio
+    endif
+  endif
+  assign total = product.media.size
+  assign own_film = product.media | where: 'media_type', 'video' | first
+  assign film_link = nil
+  if own_film == blank and product.metafields.custom.film_link.value != blank and product.metafields.custom.film_poster.value != blank
+    assign film_link = product.metafields.custom.film_link.value
+    assign film_still = product.metafields.custom.film_poster.value
+    assign total = total | plus: 1
+  endif
+  assign default_caption = 'products.caption_actual' | t
+  assign first_caption = default_caption
+-%}
+{%- capture data %}
+  {%- for m in product.media -%}
+    {%- liquid
+      assign view = nil
+      assign file = m.preview_image | image_url
+      for v in layout.views
+        assign a = '/' | append: v.key | append: '.'
+        assign b = '/' | append: v.key | append: '_'
+        if file contains a or file contains b
+          assign view = v
+          break
+        endif
+      endfor
+      assign cls = ''
+      assign caption = default_caption
+      if view != blank
+        assign caption = view.caption
+        if view.whole
+          assign cls = ' pdp-gallery__slide--whole'
+        endif
+        if view.frame
+          assign cls = cls | append: ' pdp-gallery__slide--framed'
+        endif
+      elsif forloop.first
+        assign cls = ' pdp-gallery__slide--whole'
+      endif
+      echo view.style
+      echo '~'
+      echo cls
+      echo '~'
+      echo caption
+      unless forloop.last
+        echo '|'
+      endunless
+    -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign rows = data | strip | split: '|' -%}
+{%- assign cell = rows[0] | split: '~' -%}
+{%- assign first_caption = cell[2] -%}
+<section class="pdp-gallery{% if total > 1 %} pdp-gallery--many{% endif %} has-captions" aria-label="{{ 'products.images_of' | t: name: product.title | escape }}" data-gallery tabindex="-1" style="--ratio:{{ ratio }}; --ratio-n:{{ ratio_n }}">
+  {%- if total > 1 %}
+  <ul class="pdp-gallery__thumbs">
+    {%- for m in product.media %}
+    {%- assign cell = rows[forloop.index0] | split: '~' %}
+    <li><button class="pdp-gallery__thumb{% if forloop.first %} is-active{% endif %}{% if m.media_type == 'video' or m.media_type == 'external_video' %} pdp-gallery__thumb--video{% endif %}" type="button" data-gallery-thumb aria-label="{% if m.media_type == 'video' %}{{ 'products.play_video' | t }}{% else %}{{ 'products.show_image' | t: index: forloop.index, total: total }}{% endif %}"{% if forloop.first %} aria-current="true"{% endif %}>
+      <img class="crop" src="{{ m.preview_image | image_url: width: 300 }}" alt="" width="{{ m.preview_image.width }}" height="{{ m.preview_image.height }}" loading="lazy" decoding="async" style="{{ cell[0] | escape }}">
+      {%- if m.media_type == 'video' %}<span class="pdp-gallery__thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>{% endif %}
+    </button></li>
+    {%- endfor %}
+    {%- if film_link != blank %}
+    <li><button class="pdp-gallery__thumb pdp-gallery__thumb--video" type="button" data-gallery-thumb aria-label="{{ 'products.play_video' | t }}">
+      <img class="crop" src="{{ film_still | image_url: width: 300 }}" alt="" width="{{ film_still.width }}" height="{{ film_still.height }}" loading="lazy" decoding="async">
+      <span class="pdp-gallery__thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+    </button></li>
+    {%- endif %}
+  </ul>
+  {%- endif %}
+  <div class="pdp-gallery__main">
+    <div class="pdp-gallery__stage" data-gallery-track>
+      {%- for m in product.media %}
+      {%- assign cell = rows[forloop.index0] | split: '~' %}
+      {%- case m.media_type %}
+      {%- when 'video' %}
+      {%- assign film = m.sources | where: 'format', 'mp4' | sort: 'width' | last %}
+      <figure class="pdp-gallery__slide pdp-gallery__slide--video" data-gallery-slide data-gallery-video aria-label="{{ 'products.video_of' | t: index: forloop.index, total: total }}" aria-hidden="true">
+        <video class="pdp-gallery__video" muted loop playsinline preload="none" poster="{{ m.preview_image | image_url: width: 1080 }}" data-src="{{ film.url }}" width="{{ film.width }}" height="{{ film.height }}" aria-label="{{ product.title | escape }}: {{ video_label | escape }}"></video>
+        {%- unless layout.silent %}
+        <button class="pdp-gallery__sound" type="button" data-video-sound aria-pressed="false" aria-label="Turn sound on">{{ 'products.sound_off' | t }}</button>
+        {%- endunless %}
+      </figure>
+      {%- when 'image' %}
+      <figure class="pdp-gallery__slide{% if forloop.first %} is-active{% endif %}{{ cell[1] }}" data-gallery-slide data-caption="{{ cell[2] | escape }}" aria-label="{{ 'products.image_of' | t: index: forloop.index, total: total }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+        <img class="crop" src="{{ m.preview_image | image_url: width: 1800 }}" srcset="{{ m.preview_image | image_url: width: 900 }} 900w, {{ m.preview_image | image_url: width: 1300 }} 1300w, {{ m.preview_image | image_url: width: 1800 }} 1800w, {{ m.preview_image | image_url: width: 2400 }} 2400w" sizes="(max-width: 767px) 130vw, 60vw" alt="{{ m.alt | escape }}" width="{{ m.preview_image.width }}" height="{{ m.preview_image.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" style="{{ cell[0] | escape }}">
+      </figure>
+      {%- else %}
+      <figure class="pdp-gallery__slide" data-gallery-slide data-caption="" aria-label="{{ 'products.image_of' | t: index: forloop.index, total: total }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>{{ m | media_tag }}</figure>
+      {%- endcase %}
+      {%- endfor %}
+      {%- if film_link != blank %}
+      <figure class="pdp-gallery__slide pdp-gallery__slide--video" data-gallery-slide data-gallery-video aria-label="{{ 'products.video_of' | t: index: total, total: total }}" aria-hidden="true">
+        <video class="pdp-gallery__video" muted loop playsinline preload="none" poster="{{ film_still | image_url: width: 1080 }}" data-src="{{ film_link }}" width="{{ film_still.width }}" height="{{ film_still.height }}" aria-label="{{ product.title | escape }}: {{ video_label | escape }}"></video>
+        {%- unless layout.silent %}
+        <button class="pdp-gallery__sound" type="button" data-video-sound aria-pressed="false" aria-label="Turn sound on">{{ 'products.sound_off' | t }}</button>
+        {%- endunless %}
+      </figure>
+      {%- endif %}
+      {%- if total == 0 %}
+      <figure class="pdp-gallery__slide is-active" data-gallery-slide data-caption="">{{ 'product-1' | placeholder_svg_tag: 'crop' }}</figure>
+      {%- endif %}
+    </div>
+    {%- if total > 1 %}
+    <button class="pdp-gallery__btn pdp-gallery__btn--prev" type="button" data-gallery-prev aria-label="{{ 'products.previous_image' | t }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+    <button class="pdp-gallery__btn pdp-gallery__btn--next" type="button" data-gallery-next aria-label="{{ 'products.next_image' | t }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    {%- endif %}
+    <p class="pdp-gallery__caption" data-gallery-caption>{{ first_caption | escape }}</p>
+  </div>
+</section>

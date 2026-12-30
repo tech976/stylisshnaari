@@ -1,0 +1,50 @@
+{%- doc -%}
+  The saree's colour card: a close-up over a band in its colour. Needs the Colour name and Colour metafields.
+  @param {product} product
+  @param {object} [layout]
+{%- enddoc -%}
+{%- liquid
+  assign f = product.metafields.custom
+  assign hex = f.colour_hex.value
+  assign text = layout.colour_text
+  if text == blank and hex != blank
+    assign light = hex | color_brightness
+    assign text = '#F6F1EA'
+    if light > 128
+      assign text = '#1F1A16'
+    endif
+  endif
+  assign second = f.colour_2_name.value
+  assign meta = f.fabric.value
+  if f.border.value != blank
+    if meta != blank
+      assign meta = meta | append: ' · '
+    endif
+    assign meta = meta | append: f.border.value
+  endif
+  assign number = f.catalogue_number.value
+-%}
+{%- if hex != blank and f.colour_name.value != blank -%}
+<figure class="saree-swatch" data-swatch style="--pc:{{ hex }}; --pc-text:{{ text }}{% if second != blank %}; --pc2:{{ f.colour_2_hex.value }}{% endif %}">
+  <div class="saree-swatch__fabric">
+    {%- assign cloth = f.fabric.value | default: 'fabric' | downcase %}
+    {%- capture alt %}Close-up of {{ product.title }}'s {{ cloth }}{% if f.colourway.value != blank %}: {{ f.colourway.value | downcase }}{% endif %}{% endcapture %}
+    {%- if layout.swatch.key != blank %}
+    {% render 'product-image', product: product, key: layout.swatch.key, style: layout.swatch.style, class: 'crop saree-swatch__img', alt: alt %}
+    {%- elsif product.featured_image != blank %}
+    {%- assign img = product.images.last %}
+    <img class="crop saree-swatch__img" src="{{ img | image_url: width: 1400 }}" alt="{{ alt | escape }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async">
+    {%- endif %}
+  </div>
+  <figcaption class="saree-swatch__label{% if second != blank %} saree-swatch__label--pair{% endif %}">
+    <span class="saree-swatch__row">
+      {% if number != blank %}<span class="saree-swatch__no">Saree {% if number < 10 %}0{% endif %}{{ number }} / {{ collections.all.products_count }}</span>{% endif %}
+      <span class="saree-swatch__hex" data-swatch-hex>{{ hex | upcase }}</span>
+    </span>
+    <span class="saree-swatch__name" data-swatch-name>{{ f.colour_name.value | escape }}{% if second != blank %} <em class="serif saree-swatch__pair">&amp; {{ second | downcase | escape }}</em>{% endif %}</span>
+    {%- if meta != blank %}
+    <span class="saree-swatch__meta">{{ meta | escape }}</span>
+    {%- endif %}
+  </figcaption>
+</figure>
+{%- endif -%}

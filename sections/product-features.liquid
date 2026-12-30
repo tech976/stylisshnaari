@@ -1,0 +1,89 @@
+{%- comment -%} "In detail": up to four round close-ups, from the product's Detail image fields. Fewer than two hides it. {%- endcomment -%}
+{%- liquid
+  assign f = product.metafields.custom
+  assign cloth = f.colourway.value | default: f.colour_name.value
+  if f.fabric.value != blank
+    assign cloth = cloth | append: ' ' | append: f.fabric.value
+  endif
+  if f.weave.value != blank
+    assign cloth = cloth | append: ' ' | append: f.weave.value
+  endif
+  assign cloth_lead = f.colourway.value | default: f.colour_name.value
+  assign cloth_tail = cloth | remove_first: cloth_lead | downcase
+  assign cloth = cloth_lead | append: cloth_tail | strip
+  assign keys = 'fabric,border,motif,styled' | split: ','
+  assign n = 0
+-%}
+{%- capture items %}
+  {%- for key in keys %}
+    {%- liquid
+      case key
+        when 'fabric'
+          assign shot = f.detail_fabric.value
+          assign text = cloth
+          if f.fabric.value != blank or f.weave.value != blank
+            assign title = 'Fabric & Colour'
+          else
+            assign title = 'Colour'
+          endif
+        when 'border'
+          assign shot = f.detail_border.value
+          assign text = f.border.value
+          assign title = 'The Border'
+        when 'motif'
+          assign shot = f.detail_motif.value
+          assign text = f.motif.value
+          assign title = 'The Motif'
+        when 'styled'
+          assign shot = f.detail_styled.value
+          assign text = f.styling.value
+          assign title = 'As Styled'
+      endcase
+      if shot == blank or text == blank
+        continue
+      endif
+      assign n = n | plus: 1
+      assign crop = f.layout.value.detail[key]
+      assign end = text | slice: -1, 1
+      unless end == '.' or end == '!' or end == '?'
+        assign text = text | append: '.'
+      endunless
+    -%}
+    <li class="feature" data-reveal>
+      <div class="media feature__media"><img class="crop" src="{% if crop != blank %}{{ shot | image_url: width: 1800 }}{% else %}{{ shot | image_url: width: 720 }}{% endif %}" alt="{{ product.title | escape }}: {{ title | downcase | escape }}" width="{{ shot.width | default: 720 }}" height="{{ shot.height | default: 720 }}" loading="lazy" decoding="async"{% if crop != blank %} style="{{ crop | escape }}"{% endif %}></div>
+      <h3 class="feature__title">{{ title | escape }}</h3>
+      <p class="feature__text">{{ text | escape }}</p>
+    </li>
+  {%- endfor %}
+{%- endcapture %}
+{%- if n > 1 %}
+<section class="features section" aria-labelledby="features-title">
+  <div class="container">
+    <header class="features__head" data-reveal>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 class="t-h2" id="features-title">{{ product.title | escape }}, {{ section.settings.heading | escape }}</h2>
+    </header>
+    <ul class="features__grid features__grid--{{ n }}">{{ items }}</ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "In detail",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "In detail"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading, after the saree’s name",
+      "default": "Up Close."
+    }
+  ]
+}
+{% endschema %}

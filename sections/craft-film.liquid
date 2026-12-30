@@ -1,0 +1,100 @@
+<section class="craft-film" id="craft" aria-labelledby="craft-title">
+      <div class="craft-film__media">
+        <video class="craft-film__video" data-craft-video muted loop playsinline preload="none"
+               poster="{% if section.settings.poster != blank %}{{ section.settings.poster | image_url: width: 1920 }}{% else %}{{ 'craft-film-poster.jpg' | asset_url }}{% endif %}"
+               aria-label="A weaver's hands working a silk handloom, the shuttle passing across pink silk">
+          {%- if section.settings.video_phone != blank -%}{%- assign film = section.settings.video_phone.sources | where: 'format', 'mp4' | sort: 'width' | last -%}<source src="{{ film.url }}" type="video/mp4" media="(max-width: 767px)">{%- elsif section.settings.video == blank and section.settings.film_link_phone != blank -%}<source src="{{ section.settings.film_link_phone | escape }}" type="video/mp4" media="(max-width: 767px)">{%- endif -%}
+          {%- if section.settings.video != blank -%}{%- assign film = section.settings.video.sources | where: 'format', 'mp4' | sort: 'width' | last -%}<source src="{{ film.url }}" type="video/mp4">{%- elsif section.settings.film_link != blank -%}<source src="{{ section.settings.film_link | escape }}" type="video/mp4">{%- endif -%}
+        </video>
+      </div>
+      <div class="craft-film__scrim" aria-hidden="true"></div>
+      <div class="container craft-film__inner">
+        <div class="craft-film__text" data-reveal>
+          <p class="eyebrow craft-film__eyebrow">{{ section.settings.text_1 | escape }}</p>
+          <h2 class="craft-film__title" id="craft-title">{{ section.settings.text_2 | escape }} <em class="serif">{{ section.settings.text_3 | escape }}</em></h2>
+          <p class="craft-film__body">{{ section.settings.text_4 | escape }}</p>
+          <a class="link link--on-dark" href="{{ section.settings.link_1 | default: '/pages/craft' }}"><span class="link__label">{{ section.settings.text_5 | escape }}</span></a>
+        </div>
+        <button class="craft-film__toggle" type="button" data-craft-toggle aria-pressed="false">Pause</button>
+      </div>
+    </section>
+
+{% schema %}
+{
+  "name": "Craft film",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Film"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Film, tablet and desktop"
+    },
+    {
+      "type": "video",
+      "id": "video_phone",
+      "label": "Film, phones"
+    },
+    {
+      "type": "text",
+      "id": "film_link",
+      "label": "Film by link",
+      "default": "https://stylish-naari.vercel.app/assets/video/craft-film.mp4",
+      "info": "An mp4 address, used while no film is chosen above."
+    },
+    {
+      "type": "text",
+      "id": "film_link_phone",
+      "label": "Film by link (phones)",
+      "default": "https://stylish-naari.vercel.app/assets/video/craft-film-720.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Still shown before the film plays"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The art of Indian craftsmanship"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Woven With Heritage."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading, serif part",
+      "default": "Crafted With Soul."
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Discover the beauty of India’s timeless textile traditions, where every weave tells a story of artistry, culture, and generations of craftsmanship."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Link text",
+      "default": "Explore our crafts"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft film"
+    }
+  ]
+}
+{% endschema %}

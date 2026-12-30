@@ -1,0 +1,301 @@
+<section class="lookbook section" aria-labelledby="lookbook-title" data-lookbook>
+    <header class="container lookbook__head" data-reveal>
+      <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+      <h2 class="t-h2" id="lookbook-title">{{ section.settings.text_2 | escape }} <em class="serif">{{ section.settings.text_3 | escape }}</em></h2>
+      <p class="lookbook__hint"><span class="lookbook__hint-hover">{{ section.settings.text_4 | escape }}</span><span class="lookbook__hint-touch">{{ section.settings.text_5 | escape }}</span></p>
+    </header>
+    <figure class="lookbook__frame" data-lookbook-frame style="--focus:50% 70%; --focus-phone:47% 50%">
+      <img class="lookbook__img" data-lookbook-img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'hero-bagh-wide.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_1.width | default: 2731 }}" height="{{ section.settings.image_1.height | default: 1536 }}" loading="lazy" decoding="async" alt="{{ section.settings.image_1_alt | escape }}">
+      <div class="lookbook__pins">
+        <button class="lookbook__pin" type="button" data-lookbook-pin data-x="47.8" data-y="41" style="--x:47.8%; --y:41%; --i:0"
+                aria-expanded="false" aria-controls="lookbook-card-1" aria-label="As styled: Jasmine and gold"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <div class="lookbook__card has-media" id="lookbook-card-1" role="group" aria-labelledby="lookbook-card-1-title" data-lookbook-card hidden>
+          <div class="lookbook__card-media"><img class="crop lookbook__card-img" src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'bagh-front.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_2_alt | escape }}" width="{{ section.settings.image_2.width | default: 1086 }}" height="{{ section.settings.image_2.height | default: 1448 }}" loading="lazy" decoding="async" style="--s:4; --ox:70%; --oy:37%"></div>
+          <div class="lookbook__card-body">
+            <p class="lookbook__card-eyebrow">{{ section.settings.text_6 | escape }}</p>
+            <h3 class="lookbook__card-title" id="lookbook-card-1-title">{{ section.settings.text_7 | escape }}</h3>
+            <p class="lookbook__card-text">{{ section.settings.text_8 | escape }}</p>
+            <a class="link lookbook__card-link" href="{{ section.settings.link_1 | default: '/products/bagh' }}"><span class="link__label">{{ section.settings.text_9 | escape }}</span></a>
+          </div>
+          <button class="lookbook__card-close" type="button" data-lookbook-close aria-label="Close"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        </div>
+        <button class="lookbook__pin" type="button" data-lookbook-pin data-x="46.2" data-y="56" style="--x:46.2%; --y:56%; --i:1"
+                aria-expanded="false" aria-controls="lookbook-card-2" aria-label="The silk: Magenta silk"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <div class="lookbook__card has-media" id="lookbook-card-2" role="group" aria-labelledby="lookbook-card-2-title" data-lookbook-card hidden>
+          <div class="lookbook__card-media"><img class="crop lookbook__card-img" src="{% if section.settings.image_3 != blank %}{{ section.settings.image_3 | image_url: width: 2400 }}{% else %}{{ 'bagh-border-zoom.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_3_alt | escape }}" width="{{ section.settings.image_3.width | default: 1320 }}" height="{{ section.settings.image_3.height | default: 1760 }}" loading="lazy" decoding="async" style="--s:4; --ox:92%; --oy:82%"></div>
+          <div class="lookbook__card-body">
+            <p class="lookbook__card-eyebrow">{{ section.settings.text_10 | escape }}</p>
+            <h3 class="lookbook__card-title" id="lookbook-card-2-title">{{ section.settings.text_11 | escape }}</h3>
+            <p class="lookbook__card-text">{{ section.settings.text_12 | escape }}</p>
+            <a class="link lookbook__card-link" href="{{ section.settings.link_2 | default: '/products/bagh' }}"><span class="link__label">{{ section.settings.text_13 | escape }}</span></a>
+          </div>
+          <button class="lookbook__card-close" type="button" data-lookbook-close aria-label="Close"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        </div>
+        <button class="lookbook__pin" type="button" data-lookbook-pin data-x="55.3" data-y="66.4" style="--x:55.3%; --y:66.4%; --i:2"
+                aria-expanded="false" aria-controls="lookbook-card-3" aria-label="The motif: Tree-of-life jaal"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <div class="lookbook__card has-media" id="lookbook-card-3" role="group" aria-labelledby="lookbook-card-3-title" data-lookbook-card hidden>
+          <div class="lookbook__card-media"><img class="crop lookbook__card-img" src="{% if section.settings.image_4 != blank %}{{ section.settings.image_4 | image_url: width: 2400 }}{% else %}{{ 'bagh-front.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_4_alt | escape }}" width="{{ section.settings.image_4.width | default: 1086 }}" height="{{ section.settings.image_4.height | default: 1448 }}" loading="lazy" decoding="async" style="--s:3.6; --ox:80%; --oy:80%"></div>
+          <div class="lookbook__card-body">
+            <p class="lookbook__card-eyebrow">{{ section.settings.text_14 | escape }}</p>
+            <h3 class="lookbook__card-title" id="lookbook-card-3-title">{{ section.settings.text_15 | escape }}</h3>
+            <p class="lookbook__card-text">{{ section.settings.text_16 | escape }}</p>
+            <a class="link lookbook__card-link" href="{{ section.settings.link_3 | default: '/products/bagh' }}"><span class="link__label">{{ section.settings.text_17 | escape }}</span></a>
+          </div>
+          <button class="lookbook__card-close" type="button" data-lookbook-close aria-label="Close"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        </div>
+        <button class="lookbook__pin" type="button" data-lookbook-pin data-x="57.6" data-y="78.5" style="--x:57.6%; --y:78.5%; --i:3"
+                aria-expanded="false" aria-controls="lookbook-card-4" aria-label="The border: Marigold border"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        <div class="lookbook__card has-media" id="lookbook-card-4" role="group" aria-labelledby="lookbook-card-4-title" data-lookbook-card hidden>
+          <div class="lookbook__card-media"><img class="crop lookbook__card-img" src="{% if section.settings.image_5 != blank %}{{ section.settings.image_5 | image_url: width: 2400 }}{% else %}{{ 'bagh-front.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_5_alt | escape }}" width="{{ section.settings.image_5.width | default: 1086 }}" height="{{ section.settings.image_5.height | default: 1448 }}" loading="lazy" decoding="async" style="--s:4; --ox:62%; --oy:80%"></div>
+          <div class="lookbook__card-body">
+            <p class="lookbook__card-eyebrow">{{ section.settings.text_18 | escape }}</p>
+            <h3 class="lookbook__card-title" id="lookbook-card-4-title">{{ section.settings.text_19 | escape }}</h3>
+            <p class="lookbook__card-text">{{ section.settings.text_20 | escape }}</p>
+            <a class="link lookbook__card-link" href="{{ section.settings.link_4 | default: '/products/bagh' }}"><span class="link__label">{{ section.settings.text_21 | escape }}</span></a>
+          </div>
+          <button class="lookbook__card-close" type="button" data-lookbook-close aria-label="Close"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
+        </div>
+      </div>
+    </figure>
+    {%- assign saree = section.settings.product -%}
+    {%- if saree != blank -%}<p class="container lookbook__caption"><span>{{ saree.title | escape }}</span> · {{ saree.metafields.custom.descriptor.value | escape }} · {% render 'price', cents: saree.price %}</p>{%- endif -%}
+  </section>
+
+{% schema %}
+{
+  "name": "Craft lookbook",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Saree in the photograph"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The lookbook"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Bagh,"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading, serif part",
+      "default": "Up Close."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Hover over a point on the saree to see its detail."
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Text",
+      "default": "Tap a point on the saree to see its detail."
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: Bagh: a woman seated on a wooden chair, "
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "Bagh: a woman seated on a wooden chair, seen from behind, in a magenta silk saree with a marigold border, a large red disc on the wall above her"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image: Bagh from the front: jasmine in her hair"
+    },
+    {
+      "type": "text",
+      "id": "image_2_alt",
+      "label": "Image description (alt text)",
+      "default": "Bagh from the front: jasmine in her hair, gold earrings and a wide gold cuff"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Small label",
+      "default": "As styled"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Heading",
+      "default": "Jasmine and Gold"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Text",
+      "default": "Shown with jasmine in the hair, gold earrings and wide gold cuffs."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Link text",
+      "default": "View Bagh"
+    },
+    {
+      "type": "header",
+      "content": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image: The magenta silk of Bagh falling in fold"
+    },
+    {
+      "type": "text",
+      "id": "image_3_alt",
+      "label": "Image description (alt text)",
+      "default": "The magenta silk of Bagh falling in folds to the floor"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Small label",
+      "default": "The silk"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Heading",
+      "default": "Magenta Silk"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Text",
+      "default": "The body of the saree, in the deep magenta of our Rani swatch (#A3175F)."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link 2"
+    },
+    {
+      "type": "text",
+      "id": "text_13",
+      "label": "Link text",
+      "default": "View Bagh"
+    },
+    {
+      "type": "header",
+      "content": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image: The tree-of-life jaal across the magenta"
+    },
+    {
+      "type": "text",
+      "id": "image_4_alt",
+      "label": "Image description (alt text)",
+      "default": "The tree-of-life jaal across the magenta body of Bagh"
+    },
+    {
+      "type": "text",
+      "id": "text_14",
+      "label": "Small label",
+      "default": "The motif"
+    },
+    {
+      "type": "text",
+      "id": "text_15",
+      "label": "Heading",
+      "default": "Tree-of-Life Jaal"
+    },
+    {
+      "type": "text",
+      "id": "text_16",
+      "label": "Text",
+      "default": "Woven across the magenta body."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link 3"
+    },
+    {
+      "type": "text",
+      "id": "text_17",
+      "label": "Link text",
+      "default": "View Bagh"
+    },
+    {
+      "type": "header",
+      "content": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image: The marigold border of Bagh running down"
+    },
+    {
+      "type": "text",
+      "id": "image_5_alt",
+      "label": "Image description (alt text)",
+      "default": "The marigold border of Bagh running down the drape"
+    },
+    {
+      "type": "text",
+      "id": "text_18",
+      "label": "Small label",
+      "default": "The border"
+    },
+    {
+      "type": "text",
+      "id": "text_19",
+      "label": "Heading",
+      "default": "Marigold Border"
+    },
+    {
+      "type": "text",
+      "id": "text_20",
+      "label": "Text",
+      "default": "The edge that finishes the drape, in marigold."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link 4"
+    },
+    {
+      "type": "text",
+      "id": "text_21",
+      "label": "Link text",
+      "default": "View Bagh"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft lookbook"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+{%- doc -%}
+  One saree card: photograph, hover detail, name, descriptor, price, wishlist heart and Quick add.
+  Everything comes from Shopify; the data-* values feed the collection filters (assets/shop.js).
+  @param {product} product
+  @param {number} [index] - place in the collection's own order
+  @param {boolean} [wishlist]
+{%- enddoc -%}
+{%- liquid
+  assign f = product.metafields.custom
+  assign layout = f.layout.value
+  assign image = product.featured_image
+  assign colour = f.colour_name.value
+  if colour == blank and product.options_by_name['Colour'] != blank
+    assign colour = product.options_by_name['Colour'].values.first.name
+  endif
+  assign fabric = f.fabric.value | default: f.weave.value
+  assign edits = ''
+  assign crafts = ''
+  assign is_new = false
+  for tag in product.tags
+    if tag contains 'edit:'
+      assign edits = edits | append: ' ' | append: tag | remove: 'edit:'
+    elsif tag contains 'category:'
+      assign crafts = crafts | append: ' ' | append: tag | remove: 'category:'
+    elsif tag == 'new-arrival'
+      assign is_new = true
+    endif
+  endfor
+  assign rupees = product.price | divided_by: 100.0
+  if rupees < 25000
+    assign band = 'under-25000'
+  elsif rupees <= 50000
+    assign band = '25000-50000'
+  else
+    assign band = 'over-50000'
+  endif
+  assign descriptor = f.descriptor.value
+-%}
+<li class="product-card" data-reveal data-product data-order="{{ index | default: 0 }}"{% if colour != blank %} data-colour="{{ colour | handleize }}"{% endif %}{% if fabric != blank %} data-fabric="{{ fabric | handleize }}"{% endif %} data-edit="{{ edits | strip }}"{% if crafts != blank %} data-category="{{ crafts | strip }}"{% endif %} data-price-band="{{ band }}" data-price="{{ rupees }}"{% if is_new %} data-new{% endif %}>
+  <a href="{{ product.url }}" class="product-card__link">
+    <div class="media media--3-4 product-card__media">
+      {%- if image != blank %}
+      <img class="product-card__img crop" src="{{ image | image_url: width: 1100 }}" srcset="{{ image | image_url: width: 550 }} 550w, {{ image | image_url: width: 800 }} 800w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1600 }} 1600w" sizes="(max-width: 767px) 60vw, 34vw" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async" style="{{ layout.card | escape }}">
+      {%- else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__img' }}
+      {%- endif %}
+      {%- if layout.card_detail.key != blank %}
+      {% render 'product-image', product: product, key: layout.card_detail.key, style: layout.card_detail.style, class: 'crop product-card__detail', width: 1400 %}
+      {%- elsif layout == blank and product.media[1].media_type == 'image' %}
+      <img class="crop product-card__detail" src="{{ product.media[1].preview_image | image_url: width: 1100 }}" alt="" width="{{ product.media[1].preview_image.width }}" height="{{ product.media[1].preview_image.height }}" loading="lazy" decoding="async">
+      {%- endif %}
+    </div>
+    <h3 class="product-card__title">{{ product.title | escape }}</h3>
+    {%- if descriptor != blank %}
+    <p class="product-card__descriptor">{{ descriptor | escape }}</p>
+    {%- endif %}
+    <p class="product-card__price">
+      {%- if product.price_varies %}{{ 'products.from' | t }} {% endif %}{% render 'price', cents: product.price %}
+      {%- if product.compare_at_price > product.price %} <s class="price-was">{% render 'price', cents: product.compare_at_price %}</s>{% endif -%}
+      {%- unless product.available %} <span class="price-note">· {{ 'products.sold_out' | t }}</span>{% endunless -%}
+    </p>
+  </a>
+  <div class="product-card__actions">
+    {%- unless wishlist == false %}
+    <button class="product-card__save" type="button" data-wishlist="{{ product.handle }}" data-name="{{ product.title | escape }}" aria-pressed="false" aria-label="{{ 'products.save' | t: name: product.title | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8.5 1.7c0 6.1-8.5 11.2-8.5 11.2Z"/></svg></button>
+    {%- endunless %}
+    {%- if product.available and product.variants.size == 1 %}
+    <button class="product-card__quick" type="button" data-add-to-bag="{{ product.selected_or_first_available_variant.id }}" data-add-label="{{ 'products.quick_add' | t }}" aria-label="{{ 'products.quick_add_name' | t: name: product.title | escape }}">{{ 'products.quick_add' | t }}</button>
+    {%- endif %}
+  </div>
+</li>

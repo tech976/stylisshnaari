@@ -1,0 +1,470 @@
+<section class="kalamkari" id="kalamkari" aria-labelledby="kalamkari-title">
+    <div class="container kalamkari-open">
+      <div class="kalamkari-open__text" data-reveal>
+        <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+        <h2 class="kalamkari-open__title" id="kalamkari-title">{{ section.settings.text_2 | escape }} <span>{{ section.settings.text_3 | escape }}</span> <em class="serif">{{ section.settings.text_4 | escape }}</em></h2>
+        <p class="kalamkari-open__intro">{{ section.settings.text_5 | escape }}</p>
+        <p class="kalamkari-open__name">{{ section.settings.text_6 | escape }}</p>
+      </div>
+      <div class="kalamkari-open__media">
+        <figure class="kalamkari-open__main" data-reveal>
+          <div class="kalamkari__frame" style="--ar:1024 / 1536"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'leela.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_1.width | default: 1024 }}" height="{{ section.settings.image_1.height | default: 1536 }}" alt="{{ section.settings.image_1_alt | escape }}" loading="lazy" decoding="async" style="object-position:50% 34%"></div>
+        </figure>
+        <figure class="kalamkari-open__inset" data-reveal>
+          <div class="kalamkari__frame" style="--ar:560 / 560"><img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'kalamkari-medallion.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_2.width | default: 560 }}" height="{{ section.settings.image_2.height | default: 560 }}" alt="{{ section.settings.image_2_alt | escape }}" loading="lazy" decoding="async"></div>
+          <figcaption class="kalamkari__caption">{{ section.settings.text_7 | escape }}</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="container kalamkari-arts">
+      <header class="kalamkari-arts__head" data-reveal>
+        <p class="eyebrow">{{ section.settings.text_8 | escape }}</p>
+        <p class="kalamkari-arts__note">{{ section.settings.text_9 | escape }}</p>
+      </header>
+      <article class="kalamkari-art kalamkari-art--srikalahasti" aria-labelledby="kalamkari-srikalahasti-title">
+        <div class="kalamkari-art__media has-inset">
+        <figure class="kalamkari-art__main" data-reveal>
+          <div class="kalamkari__frame" style="--ar:600 / 450"><img src="{% if section.settings.image_3 != blank %}{{ section.settings.image_3 | image_url: width: 2400 }}{% else %}{{ 'kalamkari-arch.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_3.width | default: 600 }}" height="{{ section.settings.image_3.height | default: 450 }}" alt="{{ section.settings.image_3_alt | escape }}" loading="lazy" decoding="async"></div>
+          <figcaption class="kalamkari__caption">{{ section.settings.text_10 | escape }}</figcaption>
+        </figure>
+        <figure class="kalamkari-art__inset" data-reveal>
+          <div class="kalamkari__frame" style="--ar:520 / 390"><img src="{% if section.settings.image_4 != blank %}{{ section.settings.image_4 | image_url: width: 2400 }}{% else %}{{ 'kalamkari-panels.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_4.width | default: 520 }}" height="{{ section.settings.image_4.height | default: 390 }}" alt="{{ section.settings.image_4_alt | escape }}" loading="lazy" decoding="async"></div>
+          <figcaption class="kalamkari__caption">{{ section.settings.text_11 | escape }}</figcaption>
+        </figure>
+        </div>
+        <div class="kalamkari-art__text" data-reveal>
+          <p class="eyebrow kalamkari-art__index"><span>01</span><span aria-hidden="true">—</span>{{ section.settings.text_12 | escape }}</p>
+          <h3 class="t-h2 kalamkari-art__title" id="kalamkari-srikalahasti-title">{{ section.settings.text_13 | escape }} <em class="serif">{{ section.settings.text_14 | escape }}</em></h3>
+          <p class="kalamkari-art__body">{{ section.settings.text_15 | escape }}</p>
+          <dl class="kalamkari-art__facts">
+            <div><dt>{{ section.settings.text_16 | escape }}</dt><dd>{{ section.settings.text_17 | escape }}</dd></div>
+            <div><dt>{{ section.settings.text_18 | escape }}</dt><dd>{{ section.settings.text_19 | escape }}</dd></div>
+            <div><dt>{{ section.settings.text_20 | escape }}</dt><dd>{{ section.settings.text_21 | escape }}</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="kalamkari-art kalamkari-art--machilipatnam kalamkari-art--mirror" aria-labelledby="kalamkari-machilipatnam-title">
+        <div class="kalamkari-art__media">
+        <figure class="kalamkari-art__main" data-reveal>
+          <div class="kalamkari__frame" style="--ar:360 / 460"><img src="{% if section.settings.image_5 != blank %}{{ section.settings.image_5 | image_url: width: 2400 }}{% else %}{{ 'kalamkari-creeper.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_5.width | default: 360 }}" height="{{ section.settings.image_5.height | default: 460 }}" alt="{{ section.settings.image_5_alt | escape }}" loading="lazy" decoding="async"></div>
+          <figcaption class="kalamkari__caption">{{ section.settings.text_22 | escape }}</figcaption>
+        </figure>
+        </div>
+        <div class="kalamkari-art__text" data-reveal>
+          <p class="eyebrow kalamkari-art__index"><span>02</span><span aria-hidden="true">—</span>{{ section.settings.text_23 | escape }}</p>
+          <h3 class="t-h2 kalamkari-art__title" id="kalamkari-machilipatnam-title">{{ section.settings.text_24 | escape }} <em class="serif">{{ section.settings.text_25 | escape }}</em></h3>
+          <p class="kalamkari-art__body">{{ section.settings.text_26 | escape }}</p>
+          <dl class="kalamkari-art__facts">
+            <div><dt>{{ section.settings.text_27 | escape }}</dt><dd>{{ section.settings.text_28 | escape }}</dd></div>
+            <div><dt>{{ section.settings.text_29 | escape }}</dt><dd>{{ section.settings.text_30 | escape }}</dd></div>
+            <div><dt>{{ section.settings.text_31 | escape }}</dt><dd>{{ section.settings.text_32 | escape }}</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <div class="container kalamkari-process">
+      <div class="kalamkari-process__media">
+        <figure class="kalamkari-process__figure" data-reveal>
+          <div class="kalamkari__frame" style="--ar:1024 / 1536"><img src="{% if section.settings.image_6 != blank %}{{ section.settings.image_6 | image_url: width: 2400 }}{% else %}{{ 'kahani.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_6.width | default: 1024 }}" height="{{ section.settings.image_6.height | default: 1536 }}" alt="{{ section.settings.image_6_alt | escape }}" loading="lazy" decoding="async" style="object-position:50% 60%"></div>
+        </figure>
+      </div>
+      <div class="kalamkari-process__text">
+        <header data-reveal>
+          <p class="eyebrow">{{ section.settings.text_33 | escape }}</p>
+          <h3 class="t-h2" id="kalamkari-process-title">{{ section.settings.text_34 | escape }} <em class="serif">{{ section.settings.text_35 | escape }}</em></h3>
+        </header>
+        <ol class="kalamkari-process__steps" data-reveal>
+            <li class="kalamkari-process__step">
+              <span class="kalamkari-process__no" aria-hidden="true">01</span>
+              <h4 class="kalamkari-process__name">{{ section.settings.text_36 | escape }}</h4>
+              <p class="kalamkari-process__line">{{ section.settings.text_37 | escape }}</p>
+            </li>
+            <li class="kalamkari-process__step">
+              <span class="kalamkari-process__no" aria-hidden="true">02</span>
+              <h4 class="kalamkari-process__name">{{ section.settings.text_38 | escape }}</h4>
+              <p class="kalamkari-process__line">{{ section.settings.text_39 | escape }}</p>
+            </li>
+            <li class="kalamkari-process__step">
+              <span class="kalamkari-process__no" aria-hidden="true">03</span>
+              <h4 class="kalamkari-process__name">{{ section.settings.text_40 | escape }}</h4>
+              <p class="kalamkari-process__line">{{ section.settings.text_41 | escape }}</p>
+            </li>
+            <li class="kalamkari-process__step">
+              <span class="kalamkari-process__no" aria-hidden="true">04</span>
+              <h4 class="kalamkari-process__name">{{ section.settings.text_42 | escape }}</h4>
+              <p class="kalamkari-process__line">{{ section.settings.text_43 | escape }}</p>
+            </li>
+        </ol>
+        <p class="kalamkari-process__note" data-reveal>{{ section.settings.text_44 | escape }}</p>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Craft: Kalamkari",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The craft of Andhra Pradesh"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Kalamkari —"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading part",
+      "default": "Stories Painted"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading, serif part",
+      "default": "by Hand"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text",
+      "default": "An ancient Indian textile art, Kalamkari brings stories to life through intricate hand-drawn illustrations, delicate botanical motifs and expressive patterns. Created through traditional processes of drawing, dyeing and printing, each composition reflects generations of artistic knowledge and craftsmanship."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text",
+      "default": "The name joins kalam, the pen, with kari, craftsmanship."
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: Leela, a Kalamkari saree with painted fi"
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "Leela, a Kalamkari saree with painted figurative panels and a mustard and red border, the pallu held open against a deep blue backdrop"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image: Detail of Leela: a painted medallion of "
+    },
+    {
+      "type": "text",
+      "id": "image_2_alt",
+      "label": "Image description (alt text)",
+      "default": "Detail of Leela: a painted medallion of two figures beneath a tree, ringed with lotus petals"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Caption",
+      "default": "Leela, a painted medallion"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Small label",
+      "default": "Explore the art"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Text",
+      "default": "Two traditions, one name. Details from Kahani and Leela, in our collection."
+    },
+    {
+      "type": "header",
+      "content": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image: Detail of Kahani: a blue-skinned flute p"
+    },
+    {
+      "type": "text",
+      "id": "image_3_alt",
+      "label": "Image description (alt text)",
+      "default": "Detail of Kahani: a blue-skinned flute player beneath an arch of lotuses, parrots in the creepers above"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Caption",
+      "default": "Kahani, the flute player beneath a lotus arch"
+    },
+    {
+      "type": "header",
+      "content": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image: Detail of Kahani: cattle, a palanquin an"
+    },
+    {
+      "type": "text",
+      "id": "image_4_alt",
+      "label": "Image description (alt text)",
+      "default": "Detail of Kahani: cattle, a palanquin and figures in procession, in panels on black"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Caption",
+      "default": "Kahani, a procession in panels"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Small label",
+      "default": "The pen"
+    },
+    {
+      "type": "text",
+      "id": "text_13",
+      "label": "Heading",
+      "default": "Srikalahasti"
+    },
+    {
+      "type": "text",
+      "id": "text_14",
+      "label": "Heading, serif part",
+      "default": "Kalamkari"
+    },
+    {
+      "type": "textarea",
+      "id": "text_15",
+      "label": "Text",
+      "default": "Drawn entirely freehand with the kalam, a sharpened bamboo pen. Srikalahasti grew up around its great Shiva temple, and its painters made cloths that told sacred stories: scenes from the Ramayana and the Mahabharata, gods and devotees, trees of life, set out in panels and read like a scroll as the cloth unfolds."
+    },
+    {
+      "type": "text",
+      "id": "text_16",
+      "label": "Fact label",
+      "default": "Technique"
+    },
+    {
+      "type": "text",
+      "id": "text_17",
+      "label": "Fact",
+      "default": "Freehand pen drawing"
+    },
+    {
+      "type": "text",
+      "id": "text_18",
+      "label": "Fact label",
+      "default": "Subjects"
+    },
+    {
+      "type": "text",
+      "id": "text_19",
+      "label": "Fact",
+      "default": "Epics, deities, the tree of life"
+    },
+    {
+      "type": "text",
+      "id": "text_20",
+      "label": "Fact label",
+      "default": "Place"
+    },
+    {
+      "type": "text",
+      "id": "text_21",
+      "label": "Fact",
+      "default": "Srikalahasti, a temple town in Andhra Pradesh"
+    },
+    {
+      "type": "header",
+      "content": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image: Detail of Kahani: red flowers, leaves an"
+    },
+    {
+      "type": "text",
+      "id": "image_5_alt",
+      "label": "Image description (alt text)",
+      "default": "Detail of Kahani: red flowers, leaves and a parrot on a creeper, on a blue ground"
+    },
+    {
+      "type": "text",
+      "id": "text_22",
+      "label": "Caption",
+      "default": "Kahani, flowers and creepers on blue"
+    },
+    {
+      "type": "text",
+      "id": "text_23",
+      "label": "Small label",
+      "default": "The block"
+    },
+    {
+      "type": "text",
+      "id": "text_24",
+      "label": "Heading",
+      "default": "Machilipatnam"
+    },
+    {
+      "type": "text",
+      "id": "text_25",
+      "label": "Heading, serif part",
+      "default": "Kalamkari"
+    },
+    {
+      "type": "textarea",
+      "id": "text_26",
+      "label": "Text",
+      "default": "Printed rather than drawn: hand-carved wooden blocks press each outline and colour onto the cloth, and the finest details are still finished by pen. Around the old port of Machilipatnam and the nearby village of Pedana, centuries of trade with Persia shaped the style: flowers and creepers, paisleys, birds and borders, repeated with the rhythm of a pattern."
+    },
+    {
+      "type": "text",
+      "id": "text_27",
+      "label": "Fact label",
+      "default": "Technique"
+    },
+    {
+      "type": "text",
+      "id": "text_28",
+      "label": "Fact",
+      "default": "Hand block printing"
+    },
+    {
+      "type": "text",
+      "id": "text_29",
+      "label": "Fact label",
+      "default": "Motifs"
+    },
+    {
+      "type": "text",
+      "id": "text_30",
+      "label": "Fact",
+      "default": "Florals, creepers, paisleys"
+    },
+    {
+      "type": "text",
+      "id": "text_31",
+      "label": "Fact label",
+      "default": "Place"
+    },
+    {
+      "type": "text",
+      "id": "text_32",
+      "label": "Fact",
+      "default": "Machilipatnam and Pedana, Andhra Pradesh"
+    },
+    {
+      "type": "header",
+      "content": "Image 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image: Kahani, a black Kalamkari saree with a m"
+    },
+    {
+      "type": "text",
+      "id": "image_6_alt",
+      "label": "Image description (alt text)",
+      "default": "Kahani, a black Kalamkari saree with a mustard border, worn seated in a whitewashed alcove, the painted pallu falling over the ledge"
+    },
+    {
+      "type": "text",
+      "id": "text_33",
+      "label": "Small label",
+      "default": "The process"
+    },
+    {
+      "type": "text",
+      "id": "text_34",
+      "label": "Heading",
+      "default": "Colour,"
+    },
+    {
+      "type": "text",
+      "id": "text_35",
+      "label": "Heading, serif part",
+      "default": "Layer by Layer"
+    },
+    {
+      "type": "text",
+      "id": "text_36",
+      "label": "Step title",
+      "default": "Prepare"
+    },
+    {
+      "type": "text",
+      "id": "text_37",
+      "label": "Text",
+      "default": "The cotton is washed, then soaked in myrobalan and milk so that the dyes will hold."
+    },
+    {
+      "type": "text",
+      "id": "text_38",
+      "label": "Step title",
+      "default": "Outline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_39",
+      "label": "Text",
+      "default": "The design is drawn with the kalam or printed with blocks, in a black made from iron and jaggery."
+    },
+    {
+      "type": "text",
+      "id": "text_40",
+      "label": "Step title",
+      "default": "Colour"
+    },
+    {
+      "type": "textarea",
+      "id": "text_41",
+      "label": "Text",
+      "default": "Reds come from alum and madder root, blues from indigo, yellows from myrobalan flowers. Greens are yellow laid over blue."
+    },
+    {
+      "type": "text",
+      "id": "text_42",
+      "label": "Step title",
+      "default": "Wash"
+    },
+    {
+      "type": "text",
+      "id": "text_43",
+      "label": "Text",
+      "default": "Between stages the cloth is washed in running water and dried in the sun, many times over."
+    },
+    {
+      "type": "text",
+      "id": "text_44",
+      "label": "Text",
+      "default": "The traditional process. Methods and dyes vary from workshop to workshop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft: Kalamkari"
+    }
+  ]
+}
+{% endschema %}

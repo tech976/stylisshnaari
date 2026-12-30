@@ -1,0 +1,7 @@
+{%- doc -%}
+  The site's text link.
+  @param {string} label
+  @param {string} url
+  @param {string} [class]
+{%- enddoc -%}
+<a class="link{% if class != blank %} {{ class }}{% endif %}" href="{{ url }}"><span class="link__label">{{ label | escape }}</span></a>

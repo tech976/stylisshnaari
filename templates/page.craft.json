@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "hero": {
+      "type": "craft-hero",
+      "settings": {}
+    },
+    "lookbook": {
+      "type": "craft-lookbook",
+      "settings": {
+        "product": "bagh"
+      }
+    },
+    "kalamkari": {
+      "type": "craft-kalamkari",
+      "settings": {}
+    },
+    "banarasi": {
+      "type": "craft-banarasi",
+      "settings": {}
+    },
+    "bandhani": {
+      "type": "craft-bandhani",
+      "settings": {}
+    },
+    "block_prints": {
+      "type": "craft-block-prints",
+      "settings": {}
+    },
+    "handloom": {
+      "type": "craft-handloom-mark",
+      "settings": {}
+    },
+    "close": {
+      "type": "craft-close",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "lookbook",
+    "kalamkari",
+    "banarasi",
+    "bandhani",
+    "block_prints",
+    "handloom",
+    "close"
+  ]
+}

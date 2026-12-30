@@ -1,0 +1,259 @@
+<section class="section colour-story" aria-labelledby="colour-title">
+      <div class="container colour-story__grid">
+        <div class="colour-story__intro" data-reveal>
+          <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+          <h2 class="t-h2" id="colour-title">{{ section.settings.text_2 | escape }} <em class="serif">{{ section.settings.text_3 | escape }}</em></h2>
+          <p class="colour-story__body">{{ section.settings.text_4 | escape }}</p>
+          <a class="link" href="{{ section.settings.link_1 | default: '/collections/all' }}"><span class="link__label">{{ section.settings.text_5 | escape }}</span></a>
+        </div>
+
+        <ul class="swatches swatches--six" role="list">
+          <li class="swatch swatch--light" style="--c: var(--story-pink)" data-reveal>
+            <a class="swatch__link" href="{{ section.settings.link_2 | default: '/products/kamal' }}" aria-label="{{ section.settings.link_2_aria | escape }}">
+              <span class="swatch__field"></span>
+              <span class="swatch__photo"><img class="swatch__img" src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'kamal-detail.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" style="object-position:35% 45%" width="{{ section.settings.image_1.width | default: 1593 }}" height="{{ section.settings.image_1.height | default: 2390 }}"></span>
+              <span class="swatch__name">{{ section.settings.text_6 | escape }}</span>
+            </a>
+          </li>
+          <li class="swatch swatch--light" style="--c: var(--story-coral)" data-reveal>
+            <a class="swatch__link" href="{{ section.settings.link_3 | default: '/products/moonga' }}" aria-label="{{ section.settings.link_3_aria | escape }}">
+              <span class="swatch__field"></span>
+              <span class="swatch__photo"><img class="swatch__img" src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'moonga-detail.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" style="object-position:72% 50%" width="{{ section.settings.image_2.width | default: 1593 }}" height="{{ section.settings.image_2.height | default: 2390 }}"></span>
+              <span class="swatch__name">{{ section.settings.text_7 | escape }}</span>
+            </a>
+          </li>
+          <li class="swatch swatch--light" style="--c: var(--story-lavender)" data-reveal>
+            <a class="swatch__link" href="{{ section.settings.link_4 | default: '/products/kasni' }}" aria-label="{{ section.settings.link_4_aria | escape }}">
+              <span class="swatch__field"></span>
+              <span class="swatch__photo"><img class="swatch__img" src="{% if section.settings.image_3 != blank %}{{ section.settings.image_3 | image_url: width: 2400 }}{% else %}{{ 'kasni-detail.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" style="object-position:55% 40%" width="{{ section.settings.image_3.width | default: 1594 }}" height="{{ section.settings.image_3.height | default: 2392 }}"></span>
+              <span class="swatch__name">{{ section.settings.text_8 | escape }}</span>
+            </a>
+          </li>
+          <li class="swatch swatch--light" style="--c: var(--story-olive)" data-reveal>
+            <a class="swatch__link" href="{{ section.settings.link_5 | default: '/products/mehendi' }}" aria-label="{{ section.settings.link_5_aria | escape }}">
+              <span class="swatch__field"></span>
+              <span class="swatch__photo"><img class="swatch__img" src="{% if section.settings.image_4 != blank %}{{ section.settings.image_4 | image_url: width: 2400 }}{% else %}{{ 'mehendi-detail.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" style="object-position:70% 55%" width="{{ section.settings.image_4.width | default: 1747 }}" height="{{ section.settings.image_4.height | default: 2182 }}"></span>
+              <span class="swatch__name">{{ section.settings.text_9 | escape }}</span>
+            </a>
+          </li>
+          <li class="swatch" style="--c: var(--story-plum)" data-reveal>
+            <a class="swatch__link" href="{{ section.settings.link_6 | default: '/products/phalsa' }}" aria-label="{{ section.settings.link_6_aria | escape }}">
+              <span class="swatch__field"></span>
+              <span class="swatch__photo"><img class="swatch__img" src="{% if section.settings.image_5 != blank %}{{ section.settings.image_5 | image_url: width: 2400 }}{% else %}{{ 'phalsa-detail.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" style="object-position:62% 45%" width="{{ section.settings.image_5.width | default: 1594 }}" height="{{ section.settings.image_5.height | default: 2391 }}"></span>
+              <span class="swatch__name">{{ section.settings.text_10 | escape }}</span>
+            </a>
+          </li>
+          <li class="swatch" style="--c: var(--story-emerald)" data-reveal>
+            <a class="swatch__link" href="{{ section.settings.link_7 | default: '/products/panna' }}" aria-label="{{ section.settings.link_7_aria | escape }}">
+              <span class="swatch__field"></span>
+              <span class="swatch__photo"><img class="swatch__img" src="{% if section.settings.image_6 != blank %}{{ section.settings.image_6 | image_url: width: 2400 }}{% else %}{{ 'panna-detail.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" style="object-position:40% 50%" width="{{ section.settings.image_6.width | default: 1594 }}" height="{{ section.settings.image_6.height | default: 2392 }}"></span>
+              <span class="swatch__name">{{ section.settings.text_11 | escape }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+{% schema %}
+{
+  "name": "Colour story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "Colour story"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Colour,"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading, serif part",
+      "default": "Woven."
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Every shade here is sampled from a saree in the collection. Hover to see the fabric it came from."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Link text",
+      "default": "Shop all sarees"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link 2"
+    },
+    {
+      "type": "text",
+      "id": "link_2_aria",
+      "label": "Link 2, spoken label",
+      "default": "Pink — Kamal"
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text",
+      "default": "Pink"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link 3"
+    },
+    {
+      "type": "text",
+      "id": "link_3_aria",
+      "label": "Link 3, spoken label",
+      "default": "Coral — Moonga"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Text",
+      "default": "Coral"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link 4"
+    },
+    {
+      "type": "text",
+      "id": "link_4_aria",
+      "label": "Link 4, spoken label",
+      "default": "Lavender — Kasni"
+    },
+    {
+      "type": "header",
+      "content": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Text",
+      "default": "Lavender"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link 5"
+    },
+    {
+      "type": "text",
+      "id": "link_5_aria",
+      "label": "Link 5, spoken label",
+      "default": "Olive — Mehendi"
+    },
+    {
+      "type": "header",
+      "content": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Text",
+      "default": "Olive"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link 6"
+    },
+    {
+      "type": "text",
+      "id": "link_6_aria",
+      "label": "Link 6, spoken label",
+      "default": "Plum — Phalsa"
+    },
+    {
+      "type": "header",
+      "content": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Text",
+      "default": "Plum"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link 7"
+    },
+    {
+      "type": "text",
+      "id": "link_7_aria",
+      "label": "Link 7, spoken label",
+      "default": "Emerald — Panna"
+    },
+    {
+      "type": "header",
+      "content": "Image 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Text",
+      "default": "Emerald"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Colour story"
+    }
+  ]
+}
+{% endschema %}

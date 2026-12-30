@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-page",
+      "settings": {
+        "eyebrow": "Contact",
+        "title": "Get in Touch",
+        "intro": "<p>Questions about an order, a saree or anything else? Send us a message and we will get back to you as soon as we can.</p>",
+        "updated": "",
+        "help_menu": "help",
+        "quick_menu": "contact-quick"
+      },
+      "blocks": {
+        "enquiry_1": {
+          "type": "enquiry",
+          "settings": {
+            "label": "Order status"
+          }
+        },
+        "enquiry_2": {
+          "type": "enquiry",
+          "settings": {
+            "label": "Shipping"
+          }
+        },
+        "enquiry_3": {
+          "type": "enquiry",
+          "settings": {
+            "label": "Returns & exchanges"
+          }
+        },
+        "enquiry_4": {
+          "type": "enquiry",
+          "settings": {
+            "label": "Product information"
+          }
+        },
+        "enquiry_5": {
+          "type": "enquiry",
+          "settings": {
+            "label": "Other"
+          }
+        }
+      },
+      "block_order": [
+        "enquiry_1",
+        "enquiry_2",
+        "enquiry_3",
+        "enquiry_4",
+        "enquiry_5"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,11 @@
+{%- doc -%}
+  Ways to pay as logos, then net banking. Which ones show is set in Theme settings.
+  @param {string} [class]
+{%- enddoc -%}
+<ul class="pay-methods {{ class }}" aria-label="{{ 'cart.ways_to_pay' | t }}">
+  {%- if settings.pay_upi %}<li><img class="pay-methods__logo pay-methods__logo--upi" src="{{ 'payments-upi.svg' | asset_url }}" alt="UPI" width="176" height="52" loading="lazy" decoding="async"></li>{% endif -%}
+  {%- if settings.pay_visa %}<li><img class="pay-methods__logo pay-methods__logo--visa" src="{{ 'payments-visa.svg' | asset_url }}" alt="Visa" width="1000" height="324" loading="lazy" decoding="async"></li>{% endif -%}
+  {%- if settings.pay_mastercard %}<li><img class="pay-methods__logo pay-methods__logo--mastercard" src="{{ 'payments-mastercard.svg' | asset_url }}" alt="Mastercard" width="152" height="94" loading="lazy" decoding="async"></li>{% endif -%}
+  {%- if settings.pay_rupay %}<li><img class="pay-methods__logo pay-methods__logo--rupay" src="{{ 'payments-rupay.svg' | asset_url }}" alt="RuPay" width="300" height="67" loading="lazy" decoding="async"></li>{% endif -%}
+  {%- if settings.pay_netbanking %}<li class="pay-methods__text"><svg class="pay-methods__bank" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5 12 4l9 5.5M3.5 9.5h17v2h-17zM5.5 11.5v6.5M9.5 11.5v6.5M14.5 11.5v6.5M18.5 11.5v6.5M4.5 18h15v2h-15z"/></svg>{{ 'cart.net_banking' | t }}</li>{% endif -%}
+</ul>

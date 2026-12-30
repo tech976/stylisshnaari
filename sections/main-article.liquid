@@ -1,0 +1,18 @@
+<article class="container">
+  <header class="info__head">
+    <p class="eyebrow">{{ blog.title | escape }}</p>
+    <h1 class="t-h1">{{ article.title | escape }}</h1>
+    <p class="info__updated">{{ article.published_at | date: '%-d %B %Y' }}</p>
+  </header>
+  {%- if article.image != blank %}
+  <img class="article-image" src="{{ article.image | image_url: width: 1800 }}" alt="{{ article.image.alt | escape }}" width="{{ article.image.width }}" height="{{ article.image.height }}">
+  {%- endif %}
+  <div class="info-section rte">{{ article.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

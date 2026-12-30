@@ -1,0 +1,53 @@
+/* Stylissh Naari on Shopify — only what Shopify itself needs. The site's design lives in the other stylesheets,
+   which are the original site's files. Tokens: tokens.css. */
+
+/* Shopify wraps each section in a <div>, so "this section straight after that one" is written through the wrapper */
+.shopify-section:has(> .craft-film) + .shopify-section > .festive { margin-top: 0; }
+.shopify-section:has(> .chapter) + .shopify-section > .unfolded { margin-top: 0; }
+.has-chapter-reveal .shopify-section:has(> .chapter) + .shopify-section > .unfolded { position: relative; z-index: 1; margin-top: -100svh; will-change: transform; }
+.has-chapter-reveal .shopify-section:has(> .chapter) + .shopify-section > .unfolded .unfolded__inner { min-height: 100svh; }
+.shopify-section:has(> .motion) + .shopify-section > .features { padding-top: 0; }
+.shopify-section:has(> .kalamkari) + .shopify-section > .craft-mark--handloom,
+.shopify-section:has(> .lookbook) + .shopify-section > .craft-mark--handloom { margin-top: var(--section-spacing); }
+main.craft-page ~ .shopify-section .site-footer { margin-top: 0; }
+
+/* Rich text from admin sits in a <div>; its paragraphs carry no margins of their own */
+.collection__intro > *, .info__intro > *, .pdp-info__description > * { margin: 0; }
+.pdp-info__description > * + *, .collection__intro > * + *, .info__intro > * + * { margin-top: var(--space-sm); }
+.pdp-info__description ul { padding-left: 1.2em; list-style: disc; }
+
+/* Prices the original site never needed: a struck-through earlier price, and sold out */
+.price-was { margin-left: var(--space-2xs); color: var(--color-text-muted); text-decoration: line-through; }
+.price-was[hidden] { display: none; }
+.price-note { color: var(--color-text-muted); }
+
+/* Size and other options (products with variants) */
+.pdp-option { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pdp-option .pdp-colours__label { padding: 0; }
+.pdp-option__item { position: relative; display: inline-flex; }
+.pdp-option__pill { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-border-strong); border-radius: 3px; font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-button); cursor: pointer; }
+.pdp-option__pill:hover, .pdp-option input:checked + .pdp-option__pill { border-color: var(--color-ink); }
+.pdp-option input:checked + .pdp-option__pill { background: var(--color-ink); color: var(--color-ivory); }
+.pdp-option input:checked + .pdp-colours__chip { outline: 1px solid var(--color-ink); outline-offset: 3px; }
+.pdp-option input:focus-visible + label { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.pdp-option label { cursor: pointer; }
+.pdp-option .is-sold-out { opacity: .45; text-decoration: line-through; }
+.pdp-quantity { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); font-size: var(--font-size-nav); }
+.pdp-quantity input { width: 72px; height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-border-strong); border-radius: 3px; background: transparent; font: inherit; font-size: 16px; }
+.pdp-buynow { margin-top: var(--space-sm); }
+.bag-drawer__note.is-error { color: var(--color-error, #8C2F2A); }
+
+/* Pages the original site did not have */
+.cart-page__inner { padding-bottom: var(--section-spacing); }
+.cart-page__layout { display: grid; gap: var(--space-2xl); align-items: start; }
+.cart-page__more { margin-top: var(--space-lg); }
+@media (min-width: 1024px) { .cart-page__layout { grid-template-columns: minmax(0, 1fr) 360px; } }
+.search-page__form { display: flex; gap: var(--space-sm); max-width: 640px; margin-bottom: var(--space-xl); }
+.search-page__form .field__input { flex: 1; min-width: 0; height: 48px; padding: 0 var(--space-sm); border: 1px solid var(--color-border-strong); border-radius: 3px; background: transparent; font: inherit; font-size: 16px; }
+.pager { display: flex; justify-content: center; align-items: center; gap: var(--space-lg); margin-top: var(--space-2xl); font-size: var(--font-size-nav); }
+.password-page { min-height: 100svh; display: grid; place-content: center; text-align: center; }
+.password-page__logo { width: 110px; height: auto; margin: 0 auto var(--space-lg); }
+.article-image { width: 100%; height: auto; margin-bottom: var(--space-xl); }
+.rte img { max-width: 100%; height: auto; }
+.rte > * + * { margin-top: var(--space-sm); }
+.gift-card__qr { width: 160px; margin: var(--space-lg) auto 0; }

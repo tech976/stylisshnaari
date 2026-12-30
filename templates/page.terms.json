@@ -1,0 +1,165 @@
+{
+  "sections": {
+    "main": {
+      "type": "info-page",
+      "settings": {
+        "eyebrow": "Policies",
+        "title": "Terms & Conditions",
+        "intro": "<p>These terms apply when you use this website or buy from Stylissh Naari. Please read them carefully: by using the website or placing an order, you agree to them.</p>",
+        "updated": "16 November 2026",
+        "help_menu": "help"
+      },
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "title": "Overview",
+            "anchor": "overview",
+            "body": "<p>This website is operated by Stylissh Naari, Brindaban Complex, Majiwada, Thane West, Maharashtra, India (“Stylissh Naari”, “we”, “us”, “our”). “You” means anyone who uses the website or buys from us.</p><p>These terms should be read with our <a href=\"/pages/shipping\">Shipping policy</a>, <a href=\"/pages/exchanges\">Exchange policy</a> and <a href=\"/pages/privacy\">Privacy policy</a>, which form part of them.</p>"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "title": "Using the Website",
+            "anchor": "eligibility",
+            "body": "<ul><li>You must be at least 18 years old, or use the website with the involvement of a parent or guardian.</li><li>You agree to give accurate, current and complete information when you place an order, and to keep it up to date.</li><li>You agree not to use the website for any unlawful purpose, to interfere with its security or operation, or to upload anything harmful or offensive. If you do, we may suspend or end your access.</li></ul>",
+            "toc": "Using the website"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "title": "Our Sarees",
+            "anchor": "products",
+            "body": "<p>We take care to describe and photograph every saree accurately. Even so:</p><ul><li>Colours can look slightly different on screen than in person, depending on your device and lighting.</li><li>Many of our sarees are handwoven or hand-finished. Slight irregularities in weave, print or colour are part of the craft and are not defects.</li><li>Measurements are approximate and can vary slightly from piece to piece.</li><li>Styling, jewellery and accessories shown in photographs are not included unless the product description says so.</li></ul>",
+            "toc": "Our sarees"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "title": "Prices",
+            "anchor": "pricing",
+            "body": "<p>All prices are in Indian rupees (₹) and include GST. Shipping within India is free; shipping charges for orders outside India are shared by email. Prices and availability can change without notice, but a change won’t affect an order we have already confirmed.</p><p>If a saree is listed at an incorrect price because of an error, we may cancel the order and refund you in full, even after it has been confirmed.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "title": "Orders",
+            "anchor": "orders",
+            "body": "<p>Your order is an offer to buy. It is accepted when we dispatch it. We may refuse or cancel an order, or limit the quantity bought per person, household, address or payment method, for example when a saree is out of stock, when we can’t verify a payment, or when an order appears to be placed by a reseller. If we cancel an order after payment, we will tell you and refund you in full.</p>"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "title": "Payment",
+            "anchor": "payment",
+            "body": "<p>Orders are paid for in full at checkout by UPI, card or net banking. Payments are processed securely by our payment partner; we don’t store your card details. You confirm that you are authorised to use the payment method you choose.</p>"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "title": "Shipping, Exchanges and Cancellations",
+            "anchor": "shipping",
+            "body": "<p>How we deliver your order is set out in our <a href=\"/pages/shipping\">Shipping policy</a>. Exchanges, refunds and cancellations are covered by our <a href=\"/pages/exchanges\">Exchange policy</a>. Responsibility for an order passes to you when it is delivered.</p>",
+            "toc": "Shipping, exchanges and cancellations"
+          }
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "title": "Intellectual Property",
+            "anchor": "ip",
+            "body": "<p>Everything on this website, including our photographs, films, designs, text, logo and the Stylissh Naari name, belongs to us or our licensors and is protected by law. You may not copy, reproduce, sell or use any of it for commercial purposes without our written permission.</p>",
+            "toc": "Intellectual property"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "title": "Reviews and Messages",
+            "anchor": "content",
+            "body": "<p>If you send us reviews, photographs, comments or ideas, you allow us to use, edit and publish them in connection with our business, without payment. You confirm that they are your own, are accurate and don’t infringe anyone’s rights. We may remove any content we consider unlawful, offensive or misleading.</p>",
+            "toc": "Reviews and messages"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "title": "Third-Party Links",
+            "anchor": "links",
+            "body": "<p>The website may link to other websites, such as our social media pages. We are not responsible for their content or practices.</p>",
+            "toc": "Third-party links"
+          }
+        },
+        "section_11": {
+          "type": "section",
+          "settings": {
+            "title": "Limitation of Liability",
+            "anchor": "liability",
+            "body": "<p>We work to keep the website accurate and available, but it is provided “as is” and we don’t guarantee that it will always be uninterrupted or error-free.</p><p>To the fullest extent the law allows, we are not liable for any indirect or consequential loss arising from your use of the website or our products. Our total liability for any order is limited to the amount you paid for it. Nothing in these terms limits your rights as a consumer under Indian law.</p>",
+            "toc": "Limitation of liability"
+          }
+        },
+        "section_12": {
+          "type": "section",
+          "settings": {
+            "title": "Indemnity",
+            "anchor": "indemnity",
+            "body": "<p>You agree to compensate us for any claim, loss or expense arising from your breach of these terms or your misuse of the website.</p>"
+          }
+        },
+        "section_13": {
+          "type": "section",
+          "settings": {
+            "title": "Governing Law",
+            "anchor": "law",
+            "body": "<p>These terms are governed by the laws of India. Any dispute is subject to the exclusive jurisdiction of the courts of Mumbai.</p>",
+            "toc": "Governing law"
+          }
+        },
+        "section_14": {
+          "type": "section",
+          "settings": {
+            "title": "Changes to These Terms",
+            "anchor": "changes",
+            "body": "<p>We may update these terms from time to time. The version on this page when you place an order applies to that order. The date at the top of this page shows when they were last updated.</p>",
+            "toc": "Changes to these terms"
+          }
+        },
+        "section_15": {
+          "type": "section",
+          "settings": {
+            "title": "Contact",
+            "anchor": "contact",
+            "body": "<p>Questions about these terms? <a href=\"/pages/contact\">Contact us</a> and we will be glad to help.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5",
+        "section_6",
+        "section_7",
+        "section_8",
+        "section_9",
+        "section_10",
+        "section_11",
+        "section_12",
+        "section_13",
+        "section_14",
+        "section_15"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

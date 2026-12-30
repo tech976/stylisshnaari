@@ -1,0 +1,157 @@
+<section class="kalamkari craft-chapter" id="block-prints" aria-labelledby="block-prints-title">
+    <div class="container kalamkari-open">
+      <div class="kalamkari-open__text" data-reveal>
+        <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+        <h2 class="kalamkari-open__title" id="block-prints-title">{{ section.settings.text_2 | escape }} <span>{{ section.settings.text_3 | escape }}</span> <em class="serif">{{ section.settings.text_4 | escape }}</em></h2>
+        <p class="kalamkari-open__intro">{{ section.settings.text_5 | escape }}</p>
+        <p class="kalamkari-open__name">{{ section.settings.text_6 | escape }}</p>
+        <dl class="kalamkari-art__facts">
+          <div><dt>{{ section.settings.text_7 | escape }}</dt><dd>{{ section.settings.text_8 | escape }}</dd></div>
+          <div><dt>{{ section.settings.text_9 | escape }}</dt><dd>{{ section.settings.text_10 | escape }}</dd></div>
+          <div><dt>{{ section.settings.text_11 | escape }}</dt><dd>{{ section.settings.text_12 | escape }}</dd></div>
+        </dl>
+        <a class="link kalamkari-art__link" href="{{ section.settings.link_1 | default: '/collections/block-prints' }}"><span class="link__label">{{ section.settings.text_13 | escape }}</span></a>
+      </div>
+      <div class="kalamkari-open__media">
+        <figure class="kalamkari-open__main" data-reveal>
+          <div class="kalamkari__frame" style="--ar:1024 / 1536"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'mehrab.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_1.width | default: 1024 }}" height="{{ section.settings.image_1.height | default: 1536 }}" alt="{{ section.settings.image_1_alt | escape }}" loading="lazy" decoding="async" style="object-position:50% 55%"></div>
+        </figure>
+        <figure class="kalamkari-open__inset" data-reveal>
+          <div class="kalamkari__frame" style="--ar:560 / 560"><img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'craft-blockprint-detail.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_2.width | default: 560 }}" height="{{ section.settings.image_2.height | default: 560 }}" alt="{{ section.settings.image_2_alt | escape }}" loading="lazy" decoding="async"></div>
+          <figcaption class="kalamkari__caption">{{ section.settings.text_14 | escape }}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Craft: Block print",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The craft of Rajasthan"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Block Print —"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading part",
+      "default": "Pattern Pressed"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading, serif part",
+      "default": "by Hand"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text",
+      "default": "Carved by hand from wood, each block is dipped in colour and pressed onto the cloth one impression at a time, lined up by eye with the last. In Rajasthan, Sanganer and Bagru have printed this way for centuries, with natural dyes and dabu, a mud resist, layering florals, stripes and geometric patterns in indigo, madder red and black."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text",
+      "default": "A single design can need a separate block for every colour."
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Fact label",
+      "default": "Technique"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Fact",
+      "default": "Hand block printing, dabu mud resist"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Fact label",
+      "default": "Colours"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Fact",
+      "default": "Indigo, madder red, black, ochre"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Fact label",
+      "default": "Place"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Fact",
+      "default": "Sanganer and Bagru, Rajasthan"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_13",
+      "label": "Link text",
+      "default": "Shop block print sarees"
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: Mehrab, a cobalt block print saree with "
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "Mehrab, a cobalt block print saree with a white triangle border, worn beneath a painted palace arch"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image: Detail of Raat: printed medallion bands "
+    },
+    {
+      "type": "text",
+      "id": "image_2_alt",
+      "label": "Image description (alt text)",
+      "default": "Detail of Raat: printed medallion bands and cypress motifs in red on indigo"
+    },
+    {
+      "type": "text",
+      "id": "text_14",
+      "label": "Caption",
+      "default": "Raat, printed medallions"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft: Block print"
+    }
+  ]
+}
+{% endschema %}

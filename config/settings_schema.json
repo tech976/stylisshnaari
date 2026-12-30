@@ -1,0 +1,128 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Stylissh Naari",
+    "theme_version": "1.0.0",
+    "theme_author": "DigiVeritaz",
+    "theme_documentation_url": "https://github.com/tech976/stylisshnaari",
+    "theme_support_url": "https://github.com/tech976/stylisshnaari"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Stylissh Naari",
+        "info": "Shown in the footer, menu and browser tab. Checkout and emails use the store name in Settings > General."
+      },
+      {
+        "type": "text",
+        "id": "home_title",
+        "label": "Homepage browser title",
+        "default": "Stylissh Naari – Tradition, reimagined",
+        "info": "Used until a homepage title is set in Online Store > Preferences."
+      },
+      {
+        "type": "text",
+        "id": "home_description",
+        "label": "Homepage description for search engines",
+        "default": "Sarees in plum, emerald, coral, lavender and more. Tradition, reimagined for today."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Browser tab icon"
+      },
+      {
+        "type": "header",
+        "content": "Colours"
+      },
+      {
+        "type": "paragraph",
+        "content": "Leave blank for the brand colours."
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Buttons and dark areas"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/stylisshnaari"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      }
+    ]
+  },
+  {
+    "name": "Ways to pay",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Logos shown on product pages and in the bag. Match them to the payment methods switched on in Shopify."
+      },
+      {
+        "type": "checkbox",
+        "id": "pay_upi",
+        "label": "UPI",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pay_visa",
+        "label": "Visa",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pay_mastercard",
+        "label": "Mastercard",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pay_rupay",
+        "label": "RuPay",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pay_netbanking",
+        "label": "Net banking",
+        "default": true
+      }
+    ]
+  }
+]

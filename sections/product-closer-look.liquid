@@ -1,0 +1,90 @@
+{%- liquid
+  assign f = product.metafields.custom
+  assign layout = f.layout.value
+  assign back = layout.backdrop
+  assign heading = f.closer_heading.value
+  if heading == blank
+    assign heading = f.colour_name.value | default: product.title | append: ', Up Close.'
+  endif
+  assign last = product.images.last
+-%}
+{%- if product.featured_image != blank -%}
+<section class="unfolded" aria-labelledby="details-title" data-unfolded style="--pc:{{ f.colour_hex.value | default: 'var(--color-ink)' }}">
+  <div class="unfolded__pin">
+    <div class="unfolded__media" data-unfolded-media>
+      <picture>
+        {%- if f.backdrop_wide.value != blank %}<source media="(min-width: 768px)" srcset="{{ f.backdrop_wide.value | image_url: width: 2400 }}" width="{{ f.backdrop_wide.value.width }}" height="{{ f.backdrop_wide.value.height }}">{% endif %}
+        {%- if back.key != blank %}
+        {% render 'product-image', product: product, key: back.key, class: 'unfolded__img', style: back.style, alt: product.featured_image.alt, width: 2400 %}
+        {%- else %}
+        <img src="{{ last | image_url: width: 2400 }}" alt="{{ last.alt | escape }}" width="{{ last.width }}" height="{{ last.height }}" loading="lazy" decoding="async">
+        {%- endif %}
+      </picture>
+    </div>
+    <div class="unfolded__scrim" aria-hidden="true"></div>
+    <div class="container unfolded__inner">
+      <header class="unfolded__head" data-reveal>
+        <p class="eyebrow unfolded__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 class="unfolded__title" id="details-title">{{ heading | escape }}</h2>
+      </header>
+      <div class="unfolded__body" data-reveal>
+        <dl class="closer">
+          {%- if layout.closer != blank %}
+            {%- for pair in layout.closer %}
+          <div class="closer__item"><dt>{{ pair[0] | escape }}</dt><dd>{{ pair[1] | escape }}</dd></div>
+            {%- endfor %}
+          {%- else %}
+            {%- assign colour = f.colourway.value | default: f.colour_name.value %}
+            {%- if colour != blank %}<div class="closer__item"><dt>Colour</dt><dd>{{ colour | escape }}</dd></div>{% endif %}
+            {%- if f.motif.value != blank %}<div class="closer__item"><dt>Motif</dt><dd>{{ f.motif.value | escape }}</dd></div>{% endif %}
+            {%- if f.border.value != blank %}<div class="closer__item"><dt>Border</dt><dd>{{ f.border.value | escape }}</dd></div>{% endif %}
+          {%- endif %}
+          {%- if section.settings.shipping != blank %}
+          <div class="closer__item closer__item--policy">
+            <dt>{{ section.settings.shipping_title | escape }}</dt>
+            <dd>
+              <details class="closer__more">
+                <summary>{{ section.settings.shipping_summary | escape }}</summary>
+                <div class="closer__panel"><p>{{ section.settings.shipping | escape }}</p></div>
+              </details>
+            </dd>
+          </div>
+          {%- endif %}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "A closer look",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "A closer look"
+    },
+    {
+      "type": "text",
+      "id": "shipping_title",
+      "label": "Last column: title",
+      "default": "Shipping"
+    },
+    {
+      "type": "text",
+      "id": "shipping_summary",
+      "label": "Last column: link",
+      "default": "Shipping details"
+    },
+    {
+      "type": "textarea",
+      "id": "shipping",
+      "label": "Last column: text",
+      "default": "Complimentary shipping across India. Orders are dispatched within 4–12 days, depending on availability, and delivery takes 6–12 working days."
+    }
+  ]
+}
+{% endschema %}

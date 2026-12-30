@@ -1,0 +1,87 @@
+<section class="craft-mark craft-mark--handloom" id="handloom-mark" aria-labelledby="handloom-mark-title">
+    <div class="container craft-mark__grid">
+      <figure class="craft-mark__media craft-mark__media--film" data-craft-scope data-reveal>
+        <video class="craft-mark__video" data-craft-video muted loop playsinline preload="none" poster="{% if section.settings.poster != blank %}{{ section.settings.poster | image_url: width: 1920 }}{% else %}{{ 'craft-film-poster.jpg' | asset_url }}{% endif %}"
+               aria-label="A weaver's hands working a silk handloom, the shuttle passing across pink silk">
+          {%- if section.settings.video_phone != blank -%}{%- assign film = section.settings.video_phone.sources | where: 'format', 'mp4' | sort: 'width' | last -%}<source src="{{ film.url }}" type="video/mp4" media="(max-width: 767px)">{%- elsif section.settings.video == blank and section.settings.film_link_phone != blank -%}<source src="{{ section.settings.film_link_phone | escape }}" type="video/mp4" media="(max-width: 767px)">{%- endif -%}
+          {%- if section.settings.video != blank -%}{%- assign film = section.settings.video.sources | where: 'format', 'mp4' | sort: 'width' | last -%}<source src="{{ film.url }}" type="video/mp4">{%- elsif section.settings.film_link != blank -%}<source src="{{ section.settings.film_link | escape }}" type="video/mp4">{%- endif -%}
+        </video>
+        <button class="craft-mark__toggle" type="button" data-craft-toggle aria-pressed="false">Pause</button>
+      </figure>
+      <div class="craft-mark__text" data-reveal>
+        <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+        <h2 class="t-h2" id="handloom-mark-title">{{ section.settings.text_2 | escape }}</h2>
+        <p class="craft-mark__body">{{ section.settings.text_3 | escape }}</p>
+        <p class="craft-mark__none">{{ section.settings.text_4 | escape }}</p>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Craft: Handloom Mark",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Film"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Film, tablet and desktop"
+    },
+    {
+      "type": "video",
+      "id": "video_phone",
+      "label": "Film, phones"
+    },
+    {
+      "type": "text",
+      "id": "film_link",
+      "label": "Film by link",
+      "default": "https://stylish-naari.vercel.app/assets/video/craft-film.mp4",
+      "info": "An mp4 address, used while no film is chosen above."
+    },
+    {
+      "type": "text",
+      "id": "film_link_phone",
+      "label": "Film by link (phones)",
+      "default": "https://stylish-naari.vercel.app/assets/video/craft-film-720.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Still shown before the film plays"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "Certified"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "The Handloom Mark"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text",
+      "default": "A Government of India label, run by the Textiles Committee, that certifies a fabric was woven by hand on a handloom. It protects the weaver’s craft and tells you exactly what you are buying."
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Sarees carrying the Handloom Mark will be listed here once their certification is confirmed."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft: Handloom Mark"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,170 @@
+<section class="kalamkari craft-chapter" id="banarasi" aria-labelledby="banarasi-title">
+    <div class="container kalamkari-open">
+      <div class="kalamkari-open__text" data-reveal>
+        <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+        <h2 class="kalamkari-open__title" id="banarasi-title">{{ section.settings.text_2 | escape }} <span>{{ section.settings.text_3 | escape }}</span> <em class="serif">{{ section.settings.text_4 | escape }}</em></h2>
+        <p class="kalamkari-open__intro">{{ section.settings.text_5 | escape }}</p>
+        <p class="kalamkari-open__name">{{ section.settings.text_6 | escape }}</p>
+        <dl class="kalamkari-art__facts">
+          <div><dt>{{ section.settings.text_7 | escape }}</dt><dd>{{ section.settings.text_8 | escape }}</dd></div>
+          <div><dt>{{ section.settings.text_9 | escape }}</dt><dd>{{ section.settings.text_10 | escape }}</dd></div>
+          <div><dt>{{ section.settings.text_11 | escape }}</dt><dd>{{ section.settings.text_12 | escape }}</dd></div>
+          <div><dt>{{ section.settings.text_13 | escape }}</dt><dd>{{ section.settings.text_14 | escape }}</dd></div>
+        </dl>
+        <a class="link kalamkari-art__link" href="{{ section.settings.link_1 | default: '/collections/banarasi' }}"><span class="link__label">{{ section.settings.text_15 | escape }}</span></a>
+      </div>
+      <div class="kalamkari-open__media">
+        <figure class="kalamkari-open__main" data-reveal>
+          <div class="kalamkari__frame" style="--ar:1750 / 3109"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'panna.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_1.width | default: 1750 }}" height="{{ section.settings.image_1.height | default: 3109 }}" alt="{{ section.settings.image_1_alt | escape }}" loading="lazy" decoding="async" style="object-position:50% 70%"></div>
+        </figure>
+        <figure class="kalamkari-open__inset" data-reveal>
+          <div class="kalamkari__frame" style="--ar:1594 / 2392"><img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'panna-detail.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_2.width | default: 1594 }}" height="{{ section.settings.image_2.height | default: 2392 }}" alt="{{ section.settings.image_2_alt | escape }}" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+          <figcaption class="kalamkari__caption">{{ section.settings.text_16 | escape }}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Craft: Banarasi",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The craft of Varanasi"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Banarasi —"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading part",
+      "default": "Woven in Silk"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading, serif part",
+      "default": "and Gold"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text",
+      "default": "Woven in Varanasi on the banks of the Ganga, the Banarasi saree carries centuries of Mughal-era design into silk. Gold and silver zari is worked into the cloth on the handloom as brocade, building floral buti, trailing jaal and paisley kalga thread by thread; a single saree can take weeks to weave."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text",
+      "default": "Banaras, the old name of Varanasi, gave the weave its name."
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Fact label",
+      "default": "Technique"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Fact",
+      "default": "Handloom brocade, woven with zari"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Fact label",
+      "default": "Motifs"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Fact",
+      "default": "Buti, jaal, kalga, shikargah"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Fact label",
+      "default": "Our range"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Fact",
+      "default": "Premium silk and premium semi-silk"
+    },
+    {
+      "type": "text",
+      "id": "text_13",
+      "label": "Fact label",
+      "default": "Place"
+    },
+    {
+      "type": "text",
+      "id": "text_14",
+      "label": "Fact",
+      "default": "Varanasi, Uttar Pradesh"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_15",
+      "label": "Link text",
+      "default": "Shop Banarasi sarees"
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: Panna, a Banarasi saree woven with zari,"
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "Panna, a Banarasi saree woven with zari, worn by candlelight"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image: Detail of Panna: a zari jaal of flowers "
+    },
+    {
+      "type": "text",
+      "id": "image_2_alt",
+      "label": "Image description (alt text)",
+      "default": "Detail of Panna: a zari jaal of flowers and a paisley border woven into dark green silk"
+    },
+    {
+      "type": "text",
+      "id": "text_16",
+      "label": "Caption",
+      "default": "Panna, a zari jaal"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft: Banarasi"
+    }
+  ]
+}
+{% endschema %}

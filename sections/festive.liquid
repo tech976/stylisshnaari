@@ -1,0 +1,65 @@
+<section class="festive" id="festive" aria-labelledby="festive-title">
+      <div class="container festive__grid">
+        <div class="festive__media" data-reveal>
+          <img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'panna.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_1_alt | escape }}" loading="lazy" width="{{ section.settings.image_1.width | default: 1750 }}" height="{{ section.settings.image_1.height | default: 3109 }}">
+        </div>
+        <div class="festive__aside">
+          <div class="festive__text" data-reveal>
+            <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+            <h2 class="t-h2" id="festive-title">{{ section.settings.text_2 | escape }}</h2>
+            <a class="link link--on-dark" href="{{ section.settings.link_1 | default: '/collections/edit-festive' }}"><span class="link__label">{{ section.settings.text_3 | escape }}</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{% schema %}
+{
+  "name": "Festive edit",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: A woman in an emerald silk saree seen fr"
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "A woman in an emerald silk saree seen from behind on a candlelit staircase, the paisley pallu spread across the steps"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The festive edit"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "For Evenings, Celebrations and Everything Worth Dressing for."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Link text",
+      "default": "Shop the edit"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Festive edit"
+    }
+  ]
+}
+{% endschema %}

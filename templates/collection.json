@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "tabs_menu": "edits",
+        "category_menu": "mega-category"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "col_shop": {
+          "type": "column",
+          "settings": {
+            "heading": "Shop",
+            "menu": "mega-shop"
+          }
+        },
+        "col_category": {
+          "type": "column",
+          "settings": {
+            "heading": "By category",
+            "menu": "mega-category"
+          }
+        },
+        "col_craft": {
+          "type": "column",
+          "settings": {
+            "heading": "The craft",
+            "menu": "mega-craft"
+          }
+        },
+        "preview_1": {
+          "type": "preview",
+          "settings": {
+            "title": "New arrivals",
+            "asset": "hariyali.jpg",
+            "position": "50% 40%",
+            "heading": "New arrivals",
+            "text": "The newest sarees, starting with Hariyali in teal and gold."
+          }
+        },
+        "preview_2": {
+          "type": "preview",
+          "settings": {
+            "title": "All sarees",
+            "asset": "kajal.jpg",
+            "position": "50% 70%",
+            "heading": "All sarees",
+            "text": "The whole collection, with filters for colour, fabric, edit and price."
+          }
+        },
+        "preview_3": {
+          "type": "preview",
+          "settings": {
+            "title": "Festive edit",
+            "asset": "panna.jpg",
+            "position": "50% 80%",
+            "heading": "The festive edit",
+            "text": "For evenings, celebrations and everything worth dressing for."
+          }
+        },
+        "preview_4": {
+          "type": "preview",
+          "settings": {
+            "title": "Banarasi",
+            "asset": "panna.jpg",
+            "position": "50% 80%",
+            "heading": "Banarasi",
+            "text": "Silk and zari from the looms of Varanasi."
+          }
+        },
+        "preview_5": {
+          "type": "preview",
+          "settings": {
+            "title": "Premium silk",
+            "asset": "kajal.jpg",
+            "position": "50% 70%",
+            "heading": "Banarasi premium silk",
+            "text": "Pure katan, kora and tissue silk, woven in Banaras."
+          }
+        },
+        "preview_6": {
+          "type": "preview",
+          "settings": {
+            "title": "Premium semi-silk",
+            "asset": "surmai-ai.jpg",
+            "position": "50% 40%",
+            "heading": "Banarasi premium semi-silk",
+            "text": "Banarasi weaves in lighter semi-silk blends."
+          }
+        },
+        "preview_7": {
+          "type": "preview",
+          "settings": {
+            "title": "Kalamkari",
+            "asset": "chitra.jpg",
+            "position": "50% 35%",
+            "heading": "Kalamkari",
+            "text": "Stories and florals, painted and printed by hand."
+          }
+        },
+        "preview_8": {
+          "type": "preview",
+          "settings": {
+            "title": "Bandhani",
+            "asset": "jamuni.jpg",
+            "position": "50% 40%",
+            "heading": "Bandhani",
+            "text": "Colour resisted by hand, dot by dot, before the cloth is dyed."
+          }
+        },
+        "preview_9": {
+          "type": "preview",
+          "settings": {
+            "title": "Block prints",
+            "asset": "mehrab.jpg",
+            "position": "50% 40%",
+            "heading": "Block prints",
+            "text": "Printed by hand with carved wooden blocks."
+          }
+        },
+        "preview_10": {
+          "type": "preview",
+          "settings": {
+            "title": "The art of craftsmanship",
+            "asset": "craft-film-poster.jpg",
+            "position": "60% 50%",
+            "heading": "The art of craftsmanship",
+            "text": "How a saree comes off the loom, thread by thread."
+          }
+        },
+        "preview_11": {
+          "type": "preview",
+          "settings": {
+            "title": "Care guide",
+            "asset": "chameli-detail.jpg",
+            "position": "50% 50%",
+            "heading": "Care guide",
+            "text": "How to store, fold and look after your saree."
+          }
+        }
+      },
+      "block_order": [
+        "col_shop",
+        "col_category",
+        "col_craft",
+        "preview_1",
+        "preview_2",
+        "preview_3",
+        "preview_4",
+        "preview_5",
+        "preview_6",
+        "preview_7",
+        "preview_8",
+        "preview_9",
+        "preview_10",
+        "preview_11"
+      ],
+      "settings": {
+        "menu": "header-menu",
+        "mobile_menu": "mobile-menu",
+        "mobile_menu_secondary": "mobile-menu-small",
+        "search_menu": "search-crafts"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

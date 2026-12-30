@@ -1,0 +1,112 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-carousel",
+      "blocks": {
+        "slide_1": {
+          "type": "image",
+          "settings": {
+            "alt": "A woman seen from behind, seated on a wooden chair in a magenta Banarasi silk saree with a marigold border, a large red disc on the wall above her",
+            "heading": "Tradition, Reimagined",
+            "text": "Handwoven silk and zari, in colours made for today.",
+            "link_text": "Explore the collection"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1"
+      ],
+      "settings": {}
+    },
+    "new_arrivals": {
+      "type": "featured-products",
+      "settings": {
+        "collection": "new-arrivals"
+      }
+    },
+    "categories": {
+      "type": "shop-by-category",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "collection": "banarasi",
+            "name": "Banarasi",
+            "asset": "panna.jpg",
+            "alt": "Banaras ki Bunkari: Panna",
+            "position": "50% 80%"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "collection": "kalamkari",
+            "name": "Kalamkari",
+            "asset": "chitra.jpg",
+            "alt": "Kalamkari: Chitra",
+            "position": "50% 35%"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "collection": "bandhani",
+            "name": "Bandhani",
+            "asset": "jamuni.jpg",
+            "alt": "Bandhani: Jamuni",
+            "position": "50% 40%"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "collection": "block-prints",
+            "name": "Block prints",
+            "asset": "mehrab.jpg",
+            "alt": "Block prints: Mehrab",
+            "position": "50% 40%"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4"
+      ],
+      "settings": {
+        "more_menu": "certified"
+      }
+    },
+    "edits": {
+      "type": "edits",
+      "settings": {}
+    },
+    "colour": {
+      "type": "colour-story",
+      "settings": {}
+    },
+    "thread": {
+      "type": "thread-banner",
+      "settings": {}
+    },
+    "film": {
+      "type": "craft-film",
+      "settings": {}
+    },
+    "festive": {
+      "type": "festive",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "new_arrivals",
+    "categories",
+    "edits",
+    "colour",
+    "thread",
+    "film",
+    "festive"
+  ]
+}

@@ -1,0 +1,336 @@
+{%- comment -%}
+  Collection pages. "All sarees" and the edits show the tab row, filters and sorting; categories show the plain grid.
+  Every filter option is built from the sarees in the collection, so new sarees add their own colours and fabrics.
+{%- endcomment -%}
+{%- liquid
+  assign is_all = false
+  if collection.handle == 'all'
+    assign is_all = true
+  endif
+  assign with_filters = section.settings.show_filters
+  if is_all
+    assign with_filters = true
+  endif
+  assign title = collection.title
+  if is_all
+    assign title = section.settings.all_title
+  endif
+  assign eyebrow = section.settings.eyebrow
+  if is_all
+    assign eyebrow = section.settings.all_eyebrow
+  endif
+  assign parent = nil
+  assign family = nil
+  unless with_filters
+    for link in section.settings.category_menu.links
+      if link.links.size > 0
+        if link.object.handle == collection.handle
+          assign family = link
+        endif
+        for child in link.links
+          if child.object.handle == collection.handle
+            assign family = link
+            assign parent = link
+          endif
+        endfor
+      endif
+    endfor
+  endunless
+-%}
+<div class="container">
+  <header class="collection__head">
+    <p class="eyebrow">{% if parent != blank %}<a href="{{ parent.url }}">{{ parent.title | escape }}</a>{% else %}{{ eyebrow | escape }}{% endif %}</p>
+    <h1 class="t-h1">{{ title | escape }}</h1>
+    {%- if collection.description != blank %}
+    <div class="collection__intro">{{ collection.description }}</div>
+    {%- elsif is_all and section.settings.all_intro != blank %}
+    <p class="collection__intro">{{ section.settings.all_intro | escape }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if with_filters and section.settings.tabs_menu.links.size > 0 %}
+  <nav aria-label="{{ 'collections.edits' | t }}"><ul class="collection__tabs collection__tabs--filtered">
+    {%- for link in section.settings.tabs_menu.links -%}
+      {%- liquid
+        assign count = link.object.products_count
+        if link.object.handle == 'all' or link.url == routes.all_products_collection_url
+          assign count = collections.all.products_count
+        endif
+      -%}
+      <li><a class="collection__tab{% if link.current %} is-current{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }} <span>{% if count < 10 %}0{% endif %}{{ count }}</span></a></li>
+    {%- endfor -%}
+  </ul></nav>
+  {%- elsif family != blank %}
+  <nav aria-label="{{ family.title | escape }}"><ul class="collection__tabs">
+    <li><a class="collection__tab{% if parent == blank %} is-current{% endif %}" href="{{ family.url }}"{% if parent == blank %} aria-current="page"{% endif %}>{{ 'collections.all_of' | t: name: family.title | escape }} <span>{% if family.object.products_count < 10 %}0{% endif %}{{ family.object.products_count }}</span></a></li>
+    {%- for child in family.links %}
+    <li><a class="collection__tab{% if child.object.handle == collection.handle %} is-current{% endif %}" href="{{ child.url }}"{% if child.object.handle == collection.handle %} aria-current="page"{% endif %}>{{ child.title | escape }} <span>{% if child.object.products_count < 10 %}0{% endif %}{{ child.object.products_count }}</span></a></li>
+    {%- endfor %}
+  </ul></nav>
+  {%- endif %}
+
+  {%- paginate collection.products by 250 %}
+  {%- liquid
+    assign total = 0
+    assign colours = ''
+    assign colour_list = ''
+    assign shades = ''
+    assign fabrics = ''
+    assign tags = ''
+    assign bands = ''
+    for product in collection.products
+      if product.tags contains 'unlisted'
+        continue
+      endif
+      assign total = total | plus: 1
+      unless with_filters
+        continue
+      endunless
+      assign f = product.metafields.custom
+      assign c = f.colour_name.value
+      if c == blank and product.options_by_name['Colour'] != blank
+        assign c = product.options_by_name['Colour'].values.first.name
+      endif
+      if c != blank
+        assign key = c | handleize
+        assign mark = '[' | append: key | append: ']'
+        unless colours contains mark
+          assign colour_list = colour_list | append: key | append: '~' | append: c | append: '|'
+        endunless
+        assign hex = f.colour_hex.value | default: '#ccc'
+        assign shades = shades | append: mark | append: hex | append: '~'
+        assign colours = colours | append: mark
+      endif
+      assign fabric = f.fabric.value | default: f.weave.value
+      if fabric != blank
+        assign fabrics = fabrics | append: '[' | append: fabric | append: ']'
+      endif
+      assign own = product.tags | join: ']['
+      assign tags = tags | append: '[' | append: own | append: ']'
+      if product.price < 2500000
+        assign bands = bands | append: '[a]'
+      elsif product.price <= 5000000
+        assign bands = bands | append: '[b]'
+      else
+        assign bands = bands | append: '[c]'
+      endif
+    endfor
+  -%}
+  {%- if total == 0 %}
+  <div class="category-empty">
+    <p>{{ section.settings.empty_text | escape }}</p>
+    {% render 'link', label: section.settings.empty_link_text, url: routes.all_products_collection_url %}
+  </div>
+  {%- elsif with_filters %}
+  <div class="collection__layout" data-filters>
+    <div class="filters-overlay" data-filters-overlay></div>
+    <aside class="filters" id="collection-filters" aria-labelledby="filters-title" data-filters-panel>
+      <div class="filters__head">
+        <h2 class="filters__title" id="filters-title">{{ 'collections.filter' | t }}</h2>
+        <button type="button" class="filters__clear" data-filter-clear hidden>{{ 'collections.clear_all' | t }}</button>
+        <button class="icon-button filters__close" type="button" aria-label="{{ 'collections.close_filters' | t }}" data-filters-close>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+      <div class="filters__body">
+          {%- capture options -%}
+            {%- assign n = 0 -%}
+            {%- for link in section.settings.category_menu.links -%}
+              {%- assign value = link.object.handle -%}{%- assign mark = '[category:' | append: value | append: ']' -%}{%- assign parts = tags | split: mark -%}{%- assign count = parts.size | minus: 1 -%}
+              {%- if count > 0 -%}{%- assign n = n | plus: 1 -%}{%- render 'filter-option', group: 'category', value: value, label: link.title, count: count -%}{%- endif -%}
+              {%- for child in link.links reversed -%}
+                {%- assign value = child.object.handle -%}{%- assign mark = '[category:' | append: value | append: ']' -%}{%- assign parts = tags | split: mark -%}{%- assign count = parts.size | minus: 1 -%}
+                {%- if count > 0 -%}{%- assign n = n | plus: 1 -%}{%- render 'filter-option', group: 'category', value: value, label: child.title, count: count, sub: true -%}{%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if n > 1 %}
+          <details class="filter" data-filter="category" open>
+            <summary class="filter__summary"><span class="filter__label">{{ 'collections.craft' | t }} <span class="filter__count" data-filter-count hidden></span></span><svg class="filter__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+            <div class="filter__panel"><ul>{{ options }}</ul></div>
+          </details>
+          {%- endif %}
+          {%- capture options -%}
+            {%- assign n = 0 -%}{%- assign rows = colour_list | split: '|' -%}
+            {%- for row in rows -%}
+              {%- assign cell = row | split: '~' -%}{%- assign mark = '[' | append: cell[0] | append: ']' -%}{%- assign parts = colours | append: ' ' | split: mark -%}{%- assign count = parts.size | minus: 1 -%}{%- assign n = n | plus: 1 -%}
+              {%- assign shade = shades | split: mark | last | split: '~' | first -%}{%- render 'filter-option', group: 'colour', value: cell[0], label: cell[1], count: count, swatch: shade -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if n > 1 %}
+          <details class="filter" data-filter="colour" open>
+            <summary class="filter__summary"><span class="filter__label">{{ 'collections.colour' | t }} <span class="filter__count" data-filter-count hidden></span></span><svg class="filter__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+            <div class="filter__panel"><ul>{{ options }}</ul></div>
+          </details>
+          {%- endif %}
+          {%- capture options -%}
+            {%- assign n = 0 -%}{%- assign done = '' -%}{%- assign listed = section.settings.fabrics | split: ',' -%}
+            {%- for item in listed -%}
+              {%- assign label = item | strip -%}{%- assign mark = '[' | append: label | append: ']' -%}{%- assign parts = fabrics | append: ' ' | split: mark -%}{%- assign count = parts.size | minus: 1 | at_least: 0 -%}{%- assign done = done | append: mark -%}{%- assign n = n | plus: 1 -%}
+              {%- assign value = label | handleize -%}{%- render 'filter-option', group: 'fabric', value: value, label: label, count: count -%}
+            {%- endfor -%}
+            {%- assign found = fabrics | remove: '[' | split: ']' -%}
+            {%- for label in found -%}
+              {%- assign mark = '[' | append: label | append: ']' -%}
+              {%- unless done contains mark -%}
+                {%- assign parts = fabrics | append: ' ' | split: mark -%}{%- assign count = parts.size | minus: 1 -%}{%- assign done = done | append: mark -%}{%- assign n = n | plus: 1 -%}
+                {%- assign value = label | handleize -%}{%- render 'filter-option', group: 'fabric', value: value, label: label, count: count -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if n > 1 %}
+          <details class="filter" data-filter="fabric">
+            <summary class="filter__summary"><span class="filter__label">{{ 'collections.fabric' | t }} <span class="filter__count" data-filter-count hidden></span></span><svg class="filter__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+            <div class="filter__panel"><ul>{{ options }}</ul></div>
+          </details>
+          {%- endif %}
+          {%- capture options -%}
+            {%- assign n = 0 -%}
+            {%- if is_all -%}
+            {%- for link in section.settings.tabs_menu.links -%}
+              {%- assign value = link.object.handle | remove_first: 'edit-' -%}{%- assign mark = '[edit:' | append: value | append: ']' -%}{%- assign parts = tags | split: mark -%}{%- assign count = parts.size | minus: 1 -%}
+              {%- if count > 0 -%}{%- assign n = n | plus: 1 -%}{%- render 'filter-option', group: 'edit', value: value, label: link.title, count: count -%}{%- endif -%}
+            {%- endfor -%}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- if n > 1 %}
+          <details class="filter" data-filter="edit">
+            <summary class="filter__summary"><span class="filter__label">{{ 'collections.edit' | t }} <span class="filter__count" data-filter-count hidden></span></span><svg class="filter__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+            <div class="filter__panel"><ul>{{ options }}</ul></div>
+          </details>
+          {%- endif %}
+          {%- capture options -%}
+            {%- assign n = 0 -%}{%- assign rows = 'a~under-25000~Under ₹ 25,000|b~25000-50000~₹ 25,000 – ₹ 50,000|c~over-50000~Over ₹ 50,000' | split: '|' -%}
+            {%- for row in rows -%}
+              {%- assign cell = row | split: '~' -%}{%- assign mark = '[' | append: cell[0] | append: ']' -%}{%- assign parts = bands | append: ' ' | split: mark -%}{%- assign count = parts.size | minus: 1 -%}
+              {%- if count > 0 -%}{%- assign n = n | plus: 1 -%}{%- render 'filter-option', group: 'price-band', value: cell[1], label: cell[2], count: count -%}{%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if n > 1 %}
+          <details class="filter" data-filter="price-band">
+            <summary class="filter__summary"><span class="filter__label">{{ 'collections.price' | t }} <span class="filter__count" data-filter-count hidden></span></span><svg class="filter__chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+            <div class="filter__panel"><ul>{{ options }}</ul></div>
+          </details>
+          {%- endif %}
+      </div>
+      <div class="filters__foot">
+        <button type="button" class="button button--filled filters__apply" data-filters-close data-filter-show>{{ 'collections.show_count' | t: count: total }}</button>
+      </div>
+    </aside>
+    <div class="collection__main">
+      <div class="collection__toolbar">
+        <button type="button" class="filters__toggle" aria-controls="collection-filters" aria-expanded="false" data-filters-open>
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 6h14M6 10h8M8.5 14h3"/></svg>
+          {{ 'collections.filter' | t }} <span class="filter__count" data-filter-total hidden></span>
+        </button>
+        <p class="filters__status"><span data-filter-result role="status" aria-live="polite">{{ 'collections.count' | t: count: total }}</span></p>
+        <label class="filters__sort">{{ 'collections.sort_by' | t }}
+          <select data-sort>
+            <option value="featured">{{ 'collections.featured' | t }}</option>
+            <option value="price-asc">{{ 'collections.price_asc' | t }}</option>
+            <option value="price-desc">{{ 'collections.price_desc' | t }}</option>
+            <option value="newest">{{ 'collections.newest' | t }}</option>
+          </select>
+        </label>
+      </div>
+      <ul class="collection__grid" data-filter-grid>
+        {%- assign place = 0 -%}
+        {%- for product in collection.products -%}
+          {%- if product.tags contains 'unlisted' -%}{%- continue -%}{%- endif -%}
+          {%- render 'product-card', product: product, index: place -%}
+          {%- assign place = place | plus: 1 -%}
+        {%- endfor -%}
+      </ul>
+      <p class="collection__empty" data-filter-empty hidden>{{ 'collections.no_match' | t }} <button type="button" class="filters__clear" data-filter-reset>{{ 'collections.clear_all' | t }}</button></p>
+      {% render 'pagination', paginate: paginate %}
+    </div>
+  </div>
+  {%- else %}
+  <ul class="collection__grid">
+    {%- assign place = 0 -%}
+    {%- for product in collection.products -%}
+      {%- if product.tags contains 'unlisted' -%}{%- continue -%}{%- endif -%}
+      {%- render 'product-card', product: product, index: place -%}
+      {%- assign place = place | plus: 1 -%}
+    {%- endfor -%}
+  </ul>
+  {% render 'pagination', paginate: paginate %}
+  {%- endif %}
+  {%- endpaginate %}
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Shop by category"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show tabs, filters and sorting",
+      "default": false,
+      "info": "Always on for All sarees."
+    },
+    {
+      "type": "link_list",
+      "id": "tabs_menu",
+      "label": "Tabs (edits)"
+    },
+    {
+      "type": "link_list",
+      "id": "category_menu",
+      "label": "Categories",
+      "info": "Used for the Craft filter and for tabs such as All Banarasi / Premium silk. A saree appears under a category when it is tagged category:handle."
+    },
+    {
+      "type": "text",
+      "id": "fabrics",
+      "label": "Fabrics always listed in the filter",
+      "default": "Banarasi silk, Silk, Organza, Brocade"
+    },
+    {
+      "type": "header",
+      "content": "All sarees page"
+    },
+    {
+      "type": "text",
+      "id": "all_eyebrow",
+      "label": "Small label",
+      "default": "The collection"
+    },
+    {
+      "type": "text",
+      "id": "all_title",
+      "label": "Heading",
+      "default": "All Sarees"
+    },
+    {
+      "type": "text",
+      "id": "all_intro",
+      "label": "Line",
+      "default": "Every saree in the collection."
+    },
+    {
+      "type": "header",
+      "content": "Empty collection"
+    },
+    {
+      "type": "textarea",
+      "id": "empty_text",
+      "label": "Text",
+      "default": "This collection is being put together. The first pieces will appear here soon."
+    },
+    {
+      "type": "text",
+      "id": "empty_link_text",
+      "label": "Link text",
+      "default": "See all sarees"
+    }
+  ]
+}
+{% endschema %}

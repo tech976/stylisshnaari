@@ -1,0 +1,22 @@
+{%- layout none -%}
+{%- comment -%} Data for the header search (assets/search.js): /collections/all?view=search-index {%- endcomment -%}
+{%- paginate collection.products by 250 -%}
+{"pages":{{ paginate.pages }},"products":[
+{%- for product in collection.products -%}
+{%- liquid
+  assign f = product.metafields.custom
+  assign words = f.name_meaning.value | append: ' · ' | append: f.fabric.value | append: ' · ' | append: f.weave.value | append: ' · ' | append: f.range.value | append: ' · ' | append: f.colourway.value | append: ' · ' | append: f.border.value | append: ' · ' | append: f.motif.value | append: ' · ' | append: f.origin.value | append: ' · ' | append: f.colour_name.value | append: ' · ' | append: f.colour_2_name.value | append: ' · ' | append: f.colour_3_name.value | append: ' · ' | append: f.search_words.value
+  for tag in product.tags
+    assign words = words | append: ' · ' | append: tag | replace: 'category:', '' | replace: 'edit:', ''
+  endfor
+  if f.blouse_piece.value != blank
+    assign words = words | append: ' · blouse piece'
+  endif
+  if f.booti.value != blank
+    assign words = words | append: ' · ' | append: f.booti.value | append: ' booti buti buta'
+  endif
+-%}
+{"s":{{ product.url | json }},"n":{{ product.title | json }},"d":{{ f.descriptor.value | default: '' | json }},"p":{{ product.price | divided_by: 100.0 | json }},"f":{% if product.price_varies %}1{% else %}0{% endif %},"i":{% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 400 | json }}{% else %}""{% endif %},"o":{{ f.layout.value.position | default: '' | json }},"k":{{ words | json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]}
+{%- endpaginate -%}

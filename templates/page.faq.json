@@ -1,0 +1,250 @@
+{
+  "sections": {
+    "main": {
+      "type": "info-page",
+      "settings": {
+        "eyebrow": "Help",
+        "title": "Frequently Asked Questions",
+        "intro": "<p>Answers to the questions we are asked most often. If you can’t find what you need, <a href=\"/pages/contact\">get in touch</a> and we will help.</p>",
+        "updated": "",
+        "help_menu": "help"
+      },
+      "blocks": {
+        "faq_group_1": {
+          "type": "faq_group",
+          "settings": {
+            "title": "Orders & Payments",
+            "anchor": "orders-and-payments",
+            "toc": "Orders & payments"
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I place an order?",
+            "answer": "<p>Open the saree you would like, choose Add to bag, then go to your bag and continue to checkout. You can also use Quick add on the product cards in the collection.</p>"
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>We accept UPI, debit and credit cards (Visa, Mastercard and RuPay) and net banking. All prices are in Indian rupees and include GST.</p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is it safe to pay on the website?",
+            "answer": "<p>Yes. Checkout is secure and encrypted, and payments are handled by our payment partner. We never see or store your full card details.</p>"
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer cash on delivery?",
+            "answer": "<p>No. Every order is prepaid using one of the payment methods above.</p>"
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will I receive an order confirmation?",
+            "answer": "<p>Yes. As soon as you place an order we email a confirmation to the address you used at checkout. If you can’t find it, check your spam or promotions folder.</p>"
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>You can cancel or change your order before it is dispatched. <a href=\"/pages/contact\">Contact us</a> with your order number as soon as possible. See <a href=\"/pages/exchanges#cancellations\">cancellations</a>.</p>"
+          }
+        },
+        "faq_group_8": {
+          "type": "faq_group",
+          "settings": {
+            "title": "Shipping & Delivery",
+            "anchor": "shipping-and-delivery",
+            "toc": "Shipping & delivery"
+          }
+        },
+        "faq_item_9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you charge for shipping?",
+            "answer": "<p>No. Delivery is free on every order shipped within India, with no minimum order value. For orders outside India, we will tell you the shipping charges by email.</p>"
+          }
+        },
+        "faq_item_10": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long will my order take to arrive?",
+            "answer": "<p>Orders are dispatched within 4–12 days, depending on availability, and we confirm the timeline by email. Delivery then takes 6–12 working days. Nothing is dispatched on weekends or public holidays. See <a href=\"/pages/shipping#timelines\">delivery times</a>.</p>"
+          }
+        },
+        "faq_item_11": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where do you deliver?",
+            "answer": "<p>We deliver across India and to other countries. Delivery within India is free; for international orders, we will email you the shipping charges. See <a href=\"/pages/shipping#destinations\">shipping outside India</a>.</p>"
+          }
+        },
+        "faq_item_12": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Once your order has been shipped, we email you a shipment confirmation and your tracking details. Tracking becomes active within 24–48 hours of shipping. See <a href=\"/pages/shipping#tracking\">tracking</a>.</p>"
+          }
+        },
+        "faq_group_13": {
+          "type": "faq_group",
+          "settings": {
+            "title": "Exchanges",
+            "anchor": "exchanges"
+          }
+        },
+        "faq_item_14": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I exchange a saree?",
+            "answer": "<p>Only if it arrives damaged or with a misprint. You can request an exchange within 14 days of receiving it, if the saree is unused and unworn with its tags and labels in place, and you share your unboxing video. Handloom, customised and sale items can’t be exchanged. The full conditions are in our <a href=\"/pages/exchanges\">Exchange policy</a>.</p>"
+          }
+        },
+        "faq_item_15": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do you offer refunds?",
+            "answer": "<p>We don’t accept returns. An approved exchange is settled with a store credit note, which you can use towards any saree straight away or within 15 days. See <a href=\"/pages/exchanges#store-credit\">store credit</a>.</p>"
+          }
+        },
+        "faq_item_16": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why do you ask for an unboxing video?",
+            "answer": "<p>A continuous, unedited video of you opening the sealed parcel lets us settle any damage, missing-item or wrong-item claim quickly and fairly, with our courier partner too. Please record one whenever you open an order.</p>"
+          }
+        },
+        "faq_item_17": {
+          "type": "faq_item",
+          "settings": {
+            "question": "My saree arrived damaged or is not what I ordered. What should I do?",
+            "answer": "<p>Let us know immediately. Email <a href=\"mailto:stylisshnaari3552026@gmail.com\">stylisshnaari3552026@gmail.com</a> with your order number with photographs or videos of the problem and your unboxing video, and we will review it. See <a href=\"/pages/exchanges#damaged\">damaged or incorrect items</a>.</p>"
+          }
+        },
+        "faq_group_18": {
+          "type": "faq_group",
+          "settings": {
+            "title": "Our Sarees",
+            "anchor": "our-sarees",
+            "toc": "Our sarees"
+          }
+        },
+        "faq_item_19": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does the saree come with a blouse piece?",
+            "answer": "<p>Where a blouse piece is included, it is listed in the product details. [Confirm the standard blouse piece policy, e.g. included and unstitched].</p>"
+          }
+        },
+        "faq_item_20": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long is each saree?",
+            "answer": "<p>Our sarees are between 6.3 and 6.5 metres long. The length of each saree is listed in its product details.</p>"
+          }
+        },
+        "faq_item_21": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will the colour look exactly like the photographs?",
+            "answer": "<p>We photograph each saree to show its colour as faithfully as we can, but colours can look slightly different because of studio lighting and your screen settings. A slight difference in shade is not a defect and isn’t grounds for an exchange.</p>"
+          }
+        },
+        "faq_item_22": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Why does my saree have small irregularities?",
+            "answer": "<p>Handwoven and hand-finished sarees carry the marks of the hands that made them: a slightly uneven thread, a small variation in the weave or print. These are part of the craft, not defects, and no two pieces are exactly alike.</p>"
+          }
+        },
+        "faq_group_23": {
+          "type": "faq_group",
+          "settings": {
+            "title": "Saree Care",
+            "anchor": "saree-care",
+            "toc": "Saree care"
+          }
+        },
+        "faq_item_24": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I clean my saree?",
+            "answer": "<p>Always follow the care label that comes with your saree. Most silk and zari sarees should be dry-cleaned. Our <a href=\"/pages/care\">Saree care guide</a> has general advice by fabric.</p>"
+          }
+        },
+        "faq_item_25": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I store silk sarees?",
+            "answer": "<p>Store silk folded in a breathable cotton or muslin cover, away from direct sunlight and damp, and refold it every few months so the creases don’t set. More in the <a href=\"/pages/care#storage\">Saree care guide</a>.</p>"
+          }
+        },
+        "faq_group_26": {
+          "type": "faq_group",
+          "settings": {
+            "title": "Account & Support",
+            "anchor": "account-and-support",
+            "toc": "Account & support"
+          }
+        },
+        "faq_item_27": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I save sarees for later?",
+            "answer": "<p>Tap the heart on any saree in the collection to keep it in your <a href=\"/pages/wishlist\">Wishlist</a>. The wishlist is saved on the device and browser you used.</p>"
+          }
+        },
+        "faq_item_28": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How can I contact you?",
+            "answer": "<p>Email us at <a href=\"mailto:stylisshnaari3552026@gmail.com\">stylisshnaari3552026@gmail.com</a>, call or WhatsApp us on <a href=\"tel:+917304812124\">+91 73048 12124</a>, or use the form on our <a href=\"/pages/contact\">Contact page</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_group_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_group_8",
+        "faq_item_9",
+        "faq_item_10",
+        "faq_item_11",
+        "faq_item_12",
+        "faq_group_13",
+        "faq_item_14",
+        "faq_item_15",
+        "faq_item_16",
+        "faq_item_17",
+        "faq_group_18",
+        "faq_item_19",
+        "faq_item_20",
+        "faq_item_21",
+        "faq_item_22",
+        "faq_group_23",
+        "faq_item_24",
+        "faq_item_25",
+        "faq_group_26",
+        "faq_item_27",
+        "faq_item_28"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

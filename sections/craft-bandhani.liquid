@@ -1,0 +1,157 @@
+<section class="kalamkari craft-chapter craft-chapter--mirror" id="bandhani" aria-labelledby="bandhani-title">
+    <div class="container kalamkari-open">
+      <div class="kalamkari-open__text" data-reveal>
+        <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+        <h2 class="kalamkari-open__title" id="bandhani-title">{{ section.settings.text_2 | escape }} <span>{{ section.settings.text_3 | escape }}</span> <em class="serif">{{ section.settings.text_4 | escape }}</em></h2>
+        <p class="kalamkari-open__intro">{{ section.settings.text_5 | escape }}</p>
+        <p class="kalamkari-open__name">{{ section.settings.text_6 | escape }}</p>
+        <dl class="kalamkari-art__facts">
+          <div><dt>{{ section.settings.text_7 | escape }}</dt><dd>{{ section.settings.text_8 | escape }}</dd></div>
+          <div><dt>{{ section.settings.text_9 | escape }}</dt><dd>{{ section.settings.text_10 | escape }}</dd></div>
+          <div><dt>{{ section.settings.text_11 | escape }}</dt><dd>{{ section.settings.text_12 | escape }}</dd></div>
+        </dl>
+        <a class="link kalamkari-art__link" href="{{ section.settings.link_1 | default: '/collections/bandhani' }}"><span class="link__label">{{ section.settings.text_13 | escape }}</span></a>
+      </div>
+      <div class="kalamkari-open__media">
+        <figure class="kalamkari-open__main" data-reveal>
+          <div class="kalamkari__frame" style="--ar:1006 / 1564"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'jamuni.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_1.width | default: 1006 }}" height="{{ section.settings.image_1.height | default: 1564 }}" alt="{{ section.settings.image_1_alt | escape }}" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+        </figure>
+        <figure class="kalamkari-open__inset" data-reveal>
+          <div class="kalamkari__frame" style="--ar:560 / 560"><img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'craft-bandhani-detail.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_2.width | default: 560 }}" height="{{ section.settings.image_2.height | default: 560 }}" alt="{{ section.settings.image_2_alt | escape }}" loading="lazy" decoding="async"></div>
+          <figcaption class="kalamkari__caption">{{ section.settings.text_14 | escape }}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Craft: Bandhani",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The craft of Gujarat and Rajasthan"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Bandhani —"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading part",
+      "default": "Colour Tied"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading, serif part",
+      "default": "Dot by Dot"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text",
+      "default": "One of India’s oldest resist-dyeing arts, Bandhani is made by pinching the cloth into thousands of tiny points and binding each one tightly with thread before it is dyed. Where the thread holds, the colour cannot reach; when the knots are opened, the pattern appears as dots, squares and waves, often built up over several rounds of dye."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text",
+      "default": "The name comes from bandhan, to tie."
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Fact label",
+      "default": "Technique"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Fact",
+      "default": "Tie-and-dye resist, knotted by hand"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Fact label",
+      "default": "Motifs"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Fact",
+      "default": "Dots, squares, chequered gharchola"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Fact label",
+      "default": "Place"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Fact",
+      "default": "Kutch and Jamnagar in Gujarat; Rajasthan"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_13",
+      "label": "Link text",
+      "default": "Shop Bandhani sarees"
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: Jamuni, a violet Bandhani saree with a w"
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "Jamuni, a violet Bandhani saree with a white floral border, the panelled pallu swept out"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image: Detail of Bindiya: tied dots in clusters"
+    },
+    {
+      "type": "text",
+      "id": "image_2_alt",
+      "label": "Image description (alt text)",
+      "default": "Detail of Bindiya: tied dots in clusters inside gold tissue checks on plum"
+    },
+    {
+      "type": "text",
+      "id": "text_14",
+      "label": "Caption",
+      "default": "Bindiya, tied dots in gold checks"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft: Bandhani"
+    }
+  ]
+}
+{% endschema %}

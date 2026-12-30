@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "Shop by edit",
+        "show_filters": true,
+        "tabs_menu": "edits",
+        "category_menu": "mega-category"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

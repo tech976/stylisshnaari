@@ -1,0 +1,22 @@
+<div class="container">
+  <header class="collection__head"><h1 class="t-h1">{{ 'collections.title' | t }}</h1></header>
+  {%- paginate collections by 48 %}
+  <ul class="regions__row">
+    {%- for item in collections %}
+    {%- assign img = item.featured_image %}
+    <li class="region-tile"><a class="region-tile__link" href="{{ item.url }}">
+      <div class="region-tile__media{% if img == blank %} region-tile__media--empty{% endif %}">{% if img != blank %}<img src="{{ img | image_url: width: 900 }}" alt="{{ item.title | escape }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">{% else %}<span class="region-tile__place">{{ 'general.coming_soon' | t }}</span>{% endif %}</div>
+      <span class="region-tile__name">{{ item.title | escape }}</span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+  {% render 'pagination', paginate: paginate %}
+  {%- endpaginate %}
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": []
+}
+{% endschema %}

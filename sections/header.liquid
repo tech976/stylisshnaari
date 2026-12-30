@@ -1,0 +1,275 @@
+{%- liquid
+  assign has_mega = false
+  for block in section.blocks
+    if block.type == 'column' and block.settings.menu != blank
+      assign has_mega = true
+    endif
+  endfor
+-%}
+<header class="site-header" data-header>
+    <div class="site-header__inner">
+      <nav class="site-nav" aria-label="Primary">
+        <button class="icon-button site-header__menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+        <ul class="site-nav__list">
+          {%- for link in section.settings.menu.links %}
+          <li{% if link.title == section.settings.tablet_hide %} class="hide-tablet"{% endif %}>
+            <a class="site-nav__link" href="{{ link.url }}"{% if forloop.first and has_mega %} aria-expanded="false" aria-controls="mega-shop" data-mega-trigger{% endif %}>{{ link.title | escape }}</a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <a class="site-header__logo" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: shop.name | escape }}"><img class="site-header__logo-img site-header__logo-img--light" src="{% if section.settings.logo_light != blank %}{{ section.settings.logo_light | image_url: width: 450 }}{% else %}{{ 'logo.png' | asset_url }}{% endif %}" width="{{ section.settings.logo_light.width | default: 225 }}" height="{{ section.settings.logo_light.height | default: 300 }}" alt="" decoding="async" fetchpriority="high"><img class="site-header__logo-img site-header__logo-img--dark" src="{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 450 }}{% else %}{{ 'logo-dark.png' | asset_url }}{% endif %}" width="{{ section.settings.logo.width | default: 225 }}" height="{{ section.settings.logo.height | default: 300 }}" alt="" decoding="async"></a>
+      <ul class="site-utilities">
+        <li class="hide-mobile">
+          <button class="site-util site-util--search" type="button" data-search-open aria-controls="site-search" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+            <span>Search</span>
+          </button>
+        </li>
+        <li class="show-mobile">
+          <button class="site-util icon-button" type="button" aria-label="Search" data-search-open aria-controls="site-search" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+          </button>
+        </li>
+        <li class="hide-mobile">
+          <a class="site-util icon-button" href="{{ section.settings.wishlist_link | default: '/pages/wishlist' }}" aria-label="Wishlist" data-wishlist-link>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span class="site-util__badge" data-wishlist-badge hidden></span>
+          </a>
+        </li>
+        <li class="hide-mobile">
+          <a class="site-util icon-button" href="{{ routes.account_url }}" aria-label="Account">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          </a>
+        </li>
+        <li>
+          <button class="site-util icon-button bag-icon" type="button" data-bag-open aria-controls="bag-drawer" aria-label="Bag">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="site-util__badge" data-bag-count data-bag-badge{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+    {%- if has_mega %}
+    <div class="mega" id="mega-shop" data-mega hidden>
+      <div class="container mega__grid">
+        {%- for block in section.blocks %}
+          {%- if block.type == 'column' %}
+        <div class="mega__col" {{ block.shopify_attributes }}>
+          <p class="eyebrow">{{ block.settings.heading | escape }}</p>
+          <ul>
+            {%- for link in block.settings.menu.links %}
+            <li>{% render 'mega-link', link: link, blocks: section.blocks %}</li>
+              {%- for child in link.links %}
+            <li class="mega__sub">{% render 'mega-link', link: child, blocks: section.blocks %}</li>
+              {%- endfor %}
+            {%- endfor %}
+          </ul>
+        </div>
+          {%- endif %}
+        {%- endfor %}
+        <a class="mega__preview" href="{{ section.settings.preview_link | default: routes.all_products_collection_url }}" data-mega-preview aria-live="polite">
+          <div class="mega__preview-media">
+            <img class="mega__preview-img is-shown" data-preview-layer src="{% if section.settings.preview_image != blank %}{{ section.settings.preview_image | image_url: width: 900 }}{% else %}{{ 'panna.jpg' | asset_url }}{% endif %}" alt="" loading="lazy" width="1750" height="3109" style="object-position:{{ section.settings.preview_position | escape }}">
+            <img class="mega__preview-img" data-preview-layer alt="" loading="lazy" width="600" height="800">
+            <span class="mega__preview-empty" data-preview-empty>{{ 'general.coming_soon' | t }}</span>
+          </div>
+          <span class="mega__preview-text">
+            <span class="mega__preview-title" data-preview-title-el>{{ section.settings.preview_title | escape }}</span>
+            <span class="mega__preview-line" data-preview-text-el>{{ section.settings.preview_text | escape }}</span>
+          </span>
+        </a>
+      </div>
+    </div>
+    {%- endif %}
+  </header>
+  <div class="site-search" id="site-search" role="dialog" aria-modal="true" aria-label="Search sarees" data-search data-crafts='[{%- for link in section.settings.search_menu.links -%}{"t":{{ link.title | json | escape }},"h":{{ link.url | json | escape }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]' hidden>
+    <div class="container site-search__inner">
+      <form class="site-search__form" role="search" action="{{ routes.search_url }}" data-search-form>
+        <svg class="icon site-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+        <label class="visually-hidden" for="site-search-input">Search sarees</label>
+        <input class="site-search__input" id="site-search-input" type="search" name="q" placeholder="Search by name, colour, fabric or craft" autocomplete="off" spellcheck="false" data-search-input>
+        <button class="site-search__close" type="button" data-search-close>Close</button>
+      </form>
+      <p class="site-search__status" aria-live="polite" data-search-status></p>
+      <div class="site-search__suggest" data-search-suggest></div>
+      <ul class="site-search__results" data-search-results></ul>
+    </div>
+  </div>
+  <div class="site-search__overlay" data-search-overlay hidden></div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div class="mobile-menu__top">
+      <button class="icon-button" type="button" aria-label="Close menu" data-menu-close>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <span class="wordmark">{{ settings.brand_name | default: shop.name | escape }}</span>
+      <span class="icon-button" aria-hidden="true"></span>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <ul class="mobile-menu__primary">
+        {%- for link in section.settings.mobile_menu.links %}
+        <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+      <ul class="mobile-menu__secondary">
+        <li><a href="{{ section.settings.wishlist_link | default: '/pages/wishlist' }}">{{ 'general.wishlist' | t }}<span data-wishlist-count></span></a></li>
+        <li><a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a></li>
+        {%- for link in section.settings.mobile_menu_secondary.links %}
+        <li><a href="{{ link.url }}"{% if link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.title | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+  
+{% schema %}
+{
+  "name": "Header",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo on the solid header (dark)"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_light",
+      "label": "Logo over the homepage hero (white)"
+    },
+    {
+      "type": "header",
+      "content": "Menus"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu",
+      "info": "The first link opens the large menu built from the columns below."
+    },
+    {
+      "type": "text",
+      "id": "tablet_hide",
+      "label": "Link to hide on tablets",
+      "default": "Craft"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Phone menu"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu_secondary",
+      "label": "Phone menu, small links"
+    },
+    {
+      "type": "link_list",
+      "id": "search_menu",
+      "label": "Crafts suggested in search"
+    },
+    {
+      "type": "url",
+      "id": "wishlist_link",
+      "label": "Wishlist page"
+    },
+    {
+      "type": "header",
+      "content": "Large menu: picture shown first"
+    },
+    {
+      "type": "image_picker",
+      "id": "preview_image",
+      "label": "Photograph"
+    },
+    {
+      "type": "text",
+      "id": "preview_position",
+      "label": "Focal point (left, top)",
+      "default": "50% 80%"
+    },
+    {
+      "type": "text",
+      "id": "preview_title",
+      "label": "Title",
+      "default": "The festive edit"
+    },
+    {
+      "type": "text",
+      "id": "preview_text",
+      "label": "Line",
+      "default": "For evenings, celebrations and everything worth dressing for."
+    },
+    {
+      "type": "url",
+      "id": "preview_link",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Large menu column",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "info": "Links nested one level down are shown indented."
+        }
+      ]
+    },
+    {
+      "type": "preview",
+      "name": "Large menu picture",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu link this belongs to",
+          "info": "Type the link's title exactly as in the menu. Collections without one use their own image and description."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photograph"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Built-in photograph (file name)"
+        },
+        {
+          "type": "text",
+          "id": "position",
+          "label": "Focal point (left, top)",
+          "default": "50% 50%"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Line"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

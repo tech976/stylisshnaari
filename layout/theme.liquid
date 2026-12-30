@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- liquid
+    assign brand = settings.brand_name | default: shop.name
+    assign tab_title = page_title | replace: shop.name, brand
+    assign tab_text = page_description
+    if template.name == 'index'
+      if page_title == blank or page_title == shop.name
+        assign tab_title = settings.home_title | default: brand
+      endif
+      assign tab_text = page_description | default: settings.home_description
+    endif
+  -%}
+  <title>{{ tab_title | escape }}{% if current_page != 1 %} – {{ 'general.page' | t: page: current_page }}{% endif %}</title>
+  {%- if tab_text != blank %}
+  <meta name="description" content="{{ tab_text | escape }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank %}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif %}
+  {%- render 'social-meta', tab_title: tab_title, tab_text: tab_text %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  {{ 'tokens.css' | asset_url | stylesheet_tag }}
+  {{ 'homepage.css' | asset_url | stylesheet_tag }}
+  {{ 'bag.css' | asset_url | stylesheet_tag }}
+  {%- unless template.name == 'index' %}
+  {{ 'pdp.css' | asset_url | stylesheet_tag }}
+  {%- endunless %}
+  {{ 'shop.css' | asset_url | stylesheet_tag }}
+  {%- if template.name == 'index' %}
+  {{ 'hero-carousel.css' | asset_url | stylesheet_tag }}
+  {%- elsif template.name == 'page' or template.name == 'article' or template.name == 'blog' %}
+    {%- if template.suffix == 'craft' %}
+  {{ 'craft.css' | asset_url | stylesheet_tag }}
+    {%- else %}
+  {{ 'info.css' | asset_url | stylesheet_tag }}
+    {%- endif %}
+  {%- endif %}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {%- render 'brand-colours' %}
+  <script>document.documentElement.classList.add('js');{% if request.design_mode %}document.documentElement.classList.add('is-design-mode');{% endif %}</script>
+  {{ content_for_header }}
+</head>
+{%- liquid
+  assign main_class = 'collection'
+  case template.name
+    when 'index'
+      assign main_class = ''
+    when 'product', '404', 'password'
+      assign main_class = 'pdp'
+    when 'cart'
+      assign main_class = 'collection cart-page'
+    when 'page', 'article', 'blog'
+      assign main_class = 'info'
+      if template.suffix == 'craft'
+        assign main_class = 'craft-page'
+      elsif template.suffix == 'wishlist'
+        assign main_class = 'collection wishlist'
+      elsif template.suffix != blank
+        assign main_class = 'info info--' | append: template.suffix
+      endif
+  endcase
+-%}
+<body class="{% if template.name == 'index' %}home{% else %}page--solid-header{% endif %}">
+  <a class="skip-link" href="#main">{{ 'accessibility.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+  {% section 'bag-drawer' %}
+
+  <main id="main"{% if main_class != blank %} class="{{ main_class }}"{% endif %}>
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  <script>
+    window.SNRoutes = {
+      root: {{ routes.root_url | json }},
+      cart: {{ routes.cart_url | json }},
+      cartAdd: {{ routes.cart_add_url | json }},
+      cartChange: {{ routes.cart_change_url | json }},
+      all: {{ routes.all_products_collection_url | json }},
+      search: {{ routes.search_url | json }}
+    };
+    window.SNStrings = {
+      added: {{ 'cart.added' | t | json }},
+      error: {{ 'cart.error' | t | json }},
+      soldOut: {{ 'products.sold_out' | t | json }},
+      unavailable: {{ 'products.unavailable' | t | json }},
+      addToBag: {{ 'products.add_to_bag' | t | json }}
+    };
+  </script>
+  <script src="{{ 'homepage.js' | asset_url }}" defer></script>
+  {%- if template.name == 'index' %}
+  <script src="{{ 'hero-carousel.js' | asset_url }}" defer></script>
+  {%- endif %}
+  <script src="{{ 'bag.js' | asset_url }}" defer></script>
+  {%- if template.suffix == 'wishlist' %}
+  <script src="{{ 'wishlist-page.js' | asset_url }}" defer></script>
+  {%- endif %}
+  <script src="{{ 'shop.js' | asset_url }}" defer></script>
+  <script src="{{ 'search.js' | asset_url }}" defer></script>
+  {%- if template.name == 'product' %}
+  <script src="{{ 'pdp.js' | asset_url }}" defer></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer></script>
+  {%- endif %}
+  {%- if template.suffix == 'contact' %}
+  <script src="{{ 'contact.js' | asset_url }}" defer></script>
+  {%- endif %}
+</body>
+</html>

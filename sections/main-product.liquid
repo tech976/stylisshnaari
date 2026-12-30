@@ -1,0 +1,190 @@
+{%- liquid
+  assign f = product.metafields.custom
+  assign layout = f.layout.value
+  assign current = product.selected_or_first_available_variant
+  assign edit = f.primary_edit.value
+  if edit == blank
+    for c in product.collections
+      if c.template_suffix == 'edit'
+        assign edit = c
+        break
+      endif
+    endfor
+  endif
+-%}
+<div class="pdp-hero container">
+  {% render 'product-gallery', product: product, layout: layout, video_label: section.settings.video_label %}
+
+  <div class="pdp-info" data-pdp-info>
+    {%- if edit != blank %}
+    <p class="eyebrow">{{ edit.title | escape }}</p>
+    {%- endif %}
+    <h1 class="t-h1 pdp-info__name">{{ product.title | escape }}</h1>
+    {%- if f.name_meaning.value != blank %}
+    <p class="pdp-info__meaning"><em class="serif">{{ f.name_meaning.value | escape }}</em></p>
+    {%- endif %}
+    {%- if f.descriptor.value != blank %}
+    <p class="pdp-info__descriptor">{{ f.descriptor.value | escape }}</p>
+    {%- endif %}
+    <p class="pdp-info__price" data-price><span data-variant-price-text>{% render 'price', cents: current.price %}</span><s class="price-was" data-variant-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{% if current.compare_at_price > current.price %}{% render 'price', cents: current.compare_at_price %}{% endif %}</s></p>
+    {%- assign siblings = f.colour_siblings.value %}
+    {%- if siblings.count > 1 %}
+    <div class="pdp-colours">
+      <p class="pdp-colours__label"><span class="pdp-colours__eyebrow">{{ 'products.colour' | t }}</span> <span class="pdp-colours__name">{{ f.colour_name.value | default: product.title | escape }}</span></p>
+      <ul class="pdp-colours__list" aria-label="{{ 'products.other_colours' | t }}">
+        {%- for item in siblings %}
+        {%- assign their = item.metafields.custom.colour_name.value %}
+        <li><a class="pdp-colours__chip" href="{{ item.url }}"{% if item.id == product.id %} aria-current="page"{% endif %} aria-label="{{ item.title | escape }}, {{ their | escape }}" title="{{ item.title | escape }} · {{ their | escape }}" style="--chip:{{ item.metafields.custom.colour_hex.value | default: '#ccc' }}"></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- unless product.has_only_default_variant %}
+    {% render 'variant-picker', product: product, current: current %}
+    {%- endunless %}
+    {%- if product.description != blank %}
+    <div class="pdp-info__description">{{ product.description }}</div>
+    {%- endif %}
+    {%- if f.notice_text.value != blank %}
+    <p class="pdp-info__notice">{% if f.notice_label.value != blank %}<span class="pdp-info__notice-label">{{ f.notice_label.value | escape }}:</span> {% endif %}{{ f.notice_text.value | escape }}</p>
+    {%- endif %}
+    <div class="pdp-info__actions" data-pdp-cta>
+      {%- if section.settings.show_quantity %}
+      <div class="pdp-quantity"><label for="pdp-quantity">{{ 'products.quantity' | t }}</label><input id="pdp-quantity" type="number" min="1" value="1" inputmode="numeric" data-bag-quantity></div>
+      {%- endif %}
+      <button class="button button--filled button--block" type="button" data-add-to-bag="{{ current.id }}" data-product-button data-add-label="{{ 'products.add_to_bag' | t }}"{% unless current.available %} disabled{% endunless %}>{% if current.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</button>
+      {%- if section.settings.show_buy_now %}
+      {%- form 'product', product, id: 'buy-now-form', class: 'pdp-buynow', novalidate: 'novalidate' %}
+        <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+        {{ form | payment_button }}
+      {%- endform %}
+      {%- endif %}
+      <noscript>
+        {%- form 'product', product, id: 'noscript-product-form' %}<input type="hidden" name="id" value="{{ current.id }}"><button type="submit" class="button button--filled button--block">{{ 'products.add_to_bag' | t }}</button>{% endform -%}
+      </noscript>
+    </div>
+    {%- assign fabric = f.fabric.value | downcase %}
+    <div class="pdp-trust">
+      <div class="pdp-trust__secure"><div class="pdp-trust__row">
+        <span class="pdp-trust__label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="1"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>{{ section.settings.secure_label | escape }}</span>
+        {% render 'pay-methods', class: 'pdp-trust__methods' %}
+      </div></div>
+      {%- capture assurances %}
+        {%- for block in section.blocks %}
+          {%- if block.type == 'assurance' %}
+            {%- assign only = block.settings.fabric | downcase | strip %}
+            {%- if only == blank or only == fabric %}<li {{ block.shopify_attributes }}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ block.settings.title | escape }}</li>{% endif %}
+          {%- endif %}
+        {%- endfor %}
+      {%- endcapture %}
+      {%- if assurances != blank %}<ul class="pdp-trust__list">{{ assurances }}</ul>{% endif %}
+    </div>
+    {% render 'product-specs', product: product %}
+    <div class="pdp-acc">
+      {%- for block in section.blocks %}
+        {%- if block.type == 'panel' %}
+      <details class="pdp-acc__item" {{ block.shopify_attributes }}>
+        <summary><span>{{ block.settings.title | escape }}</span><svg class="pdp-acc__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></summary>
+        <div class="pdp-acc__panel">{{ block.settings.body }}</div>
+      </details>
+        {%- endif %}
+      {%- endfor %}
+    </div>
+    {%- liquid
+      assign has_video = false
+      if product.metafields.custom.film_link.value != blank and product.metafields.custom.film_poster.value != blank
+        assign has_video = true
+      endif
+      for m in product.media
+        if m.media_type == 'video'
+          assign has_video = true
+        endif
+      endfor
+    %}
+    {%- unless has_video %}{% render 'saree-swatch', product: product, layout: layout %}{% endunless %}
+  </div>
+</div>
+
+<div class="pdp-buybar" data-buybar aria-hidden="true">
+  {%- if product.featured_image != blank %}
+  <img class="pdp-buybar__thumb" src="{{ product.featured_image | image_url: width: 200 }}" alt="" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}" loading="lazy" decoding="async">
+  {%- endif %}
+  <div class="pdp-buybar__info"><span class="pdp-buybar__name">{{ product.title | escape }}</span><span class="pdp-buybar__price" data-variant-price-text>{% render 'price', cents: current.price %}</span></div>
+  <button class="button button--filled" type="button" data-add-to-bag="{{ current.id }}" data-product-button data-add-label="{{ 'products.add_to_bag' | t }}" tabindex="-1"{% unless current.available %} disabled{% endunless %}>{% if current.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</button>
+</div>
+
+<script type="application/json" data-product-variants>
+  [{%- for v in product.variants -%}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"price":{% capture p %}{% render 'price', cents: v.price %}{% endcapture %}{{ p | strip | json }},"was":{% if v.compare_at_price > v.price %}{% capture p %}{% render 'price', cents: v.compare_at_price %}{% endcapture %}{{ p | strip | json }}{% else %}null{% endif %},"slide":{% if v.featured_media != blank %}{{ v.featured_media.position | minus: 1 }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "secure_label",
+      "label": "Checkout label",
+      "default": "Secure, encrypted checkout"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show a quantity box",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_buy_now",
+      "label": "Show Buy it now",
+      "default": false,
+      "info": "Off on the original site."
+    },
+    {
+      "type": "text",
+      "id": "video_label",
+      "label": "Film description",
+      "default": "the saree in motion"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "assurance",
+      "name": "Assurance",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Text",
+          "default": "Complimentary Shipping Across India"
+        },
+        {
+          "type": "text",
+          "id": "fabric",
+          "label": "Only for this fabric",
+          "info": "Blank = every saree. Otherwise it must match the saree’s Fabric field exactly."
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "name": "Opening panel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shipping & return"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

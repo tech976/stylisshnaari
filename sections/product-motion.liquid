@@ -1,0 +1,74 @@
+{%- comment -%} The saree's film, for products that have a video in Shopify admin. {%- endcomment -%}
+{%- liquid
+  assign f = product.metafields.custom
+  assign layout = f.layout.value
+  assign m = product.media | where: 'media_type', 'video' | first
+  assign film = m.sources | where: 'format', 'mp4' | sort: 'width' | last
+  assign film_url = film.url
+  assign film_w = film.width
+  assign film_h = film.height
+  assign still = m.preview_image
+  if film == blank and f.film_link.value != blank and f.film_poster.value != blank
+    assign film_url = f.film_link.value
+    assign still = f.film_poster.value
+    assign film_w = still.width
+    assign film_h = still.height
+  endif
+  assign text = f.motion_text.value | default: product.description
+-%}
+{%- if film_url != blank -%}
+<section class="motion" aria-labelledby="motion-title" style="--motion-bg:url('{{ still | image_url: width: 1080 }}')">
+  <div class="motion__backdrop" aria-hidden="true"></div>
+  <div class="motion__card" data-reveal>
+    <div class="motion__frame">
+      <figure class="video-card video-card--framed" data-vcard>
+        <video class="video-card__video" data-vcard-video muted loop playsinline preload="none" poster="{{ still | image_url: width: 1080 }}" data-src="{{ film_url }}" width="{{ film_w }}" height="{{ film_h }}" aria-label="{{ product.title | escape }}: the saree in motion"></video>
+        <div class="video-card__shade" aria-hidden="true"></div>
+        <figcaption class="video-card__bar">
+          {%- if layout.silent %}<span></span>{% else %}
+          <button class="video-card__glass video-card__sound" type="button" data-vcard-sound aria-pressed="false">
+            <span data-vcard-icon-off><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg></span>
+            <span data-vcard-icon-on hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span>
+            <span data-vcard-sound-label>{{ 'products.sound_off' | t }}</span>
+          </button>
+          {%- endif %}
+          <span class="video-card__right"><span class="video-card__glass video-card__time" data-vcard-time>0:00</span></span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="motion__text">
+      <h2 class="motion__title" id="motion-title">{{ f.motion_title.value | default: section.settings.heading | escape }}</h2>
+      <span class="motion__motif"><svg viewBox="0 0 48 16" width="48" height="16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 8h17M31 8h17"/><circle cx="24" cy="8" r="4.5"/><circle cx="24" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+      {%- if text != blank %}
+      <p class="motion__body">{{ text | strip_html | strip }}</p>
+      {%- endif %}
+      <a class="motion__cta" href="{{ section.settings.link | default: '/#craft' }}">{{ section.settings.link_text | escape }}</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Saree film",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Drape in Motion"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Explore the craft"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

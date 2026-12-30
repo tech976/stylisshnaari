@@ -1,0 +1,8 @@
+{%- doc -%}
+  Rich text in the help pages' own list and link styles. Words in [Insert …] or [Confirm …] are marked as placeholders.
+  @param {string} html
+{%- enddoc -%}
+{%- assign out = html | replace: '<ul>', '<ul class="info__list">' | replace: '<ol>', '<ol class="info__steps">' | replace: '<a href', '<a class="info__link" href' | replace: '<p><em>', '<p class="info__verify">' | replace: '</em></p>', '</p>' -%}
+{%- assign out = out | replace: '[Insert', '<mark class="placeholder" title="Placeholder: awaiting client confirmation">[Insert' | replace: '[Confirm', '<mark class="placeholder" title="Placeholder: awaiting client confirmation">[Confirm' -%}
+{%- if out contains '<mark' -%}{%- assign out = out | replace: ']', ']</mark>' -%}{%- endif -%}
+{{ out }}

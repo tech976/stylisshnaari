@@ -1,0 +1,14 @@
+{%- doc -%}
+  "More help" links, leaving out the page being read.
+  @param {linklist} menu
+{%- enddoc -%}
+{%- if menu.links.size > 0 -%}
+<aside class="info-more" aria-labelledby="more-help-title">
+  <h2 class="t-h3" id="more-help-title">{{ 'pages.more_help' | t }}</h2>
+  <ul class="info-more__links">
+    {%- for link in menu.links %}{% unless link.current %}
+    <li>{% render 'link', label: link.title, url: link.url %}</li>
+    {%- endunless %}{% endfor %}
+  </ul>
+</aside>
+{%- endif -%}

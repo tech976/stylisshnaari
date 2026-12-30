@@ -1,0 +1,113 @@
+{%- comment -%} The scrolling colour chapter: the colour, the drape, the weave. Needs the Colour name and Colour fields. {%- endcomment -%}
+{%- liquid
+  assign f = product.metafields.custom
+  assign layout = f.layout.value
+  assign hex = f.colour_hex.value
+  assign name = f.colour_name.value
+  assign text = layout.colour_text
+  if text == blank and hex != blank
+    assign light = hex | color_brightness
+    assign text = '#F6F1EA'
+    if light > 128
+      assign text = '#1F1A16'
+    endif
+  endif
+  assign weave = f.border.value
+  if f.motif.value != blank
+    if weave != blank
+      assign weave = weave | append: ' · '
+    endif
+    assign weave = weave | append: f.motif.value
+  endif
+  assign states = layout.chapter
+  assign frames = layout.chapter_images
+  assign count = states.size | default: 3
+-%}
+{%- if hex != blank and name != blank and product.featured_image != blank -%}
+<section class="chapter" aria-labelledby="chapter-title" data-chapter data-colour="{{ hex }}"{% if f.colour_2_hex.value != blank %} data-geo="{{ f.colour_2_hex.value }}"{% endif %}
+  data-states="{% if states != blank %}{{ states | json | escape }}{% else %}[{&quot;img&quot;:0,&quot;s&quot;:2,&quot;ox&quot;:&quot;50%&quot;,&quot;oy&quot;:&quot;70%&quot;,&quot;op&quot;:null},{&quot;img&quot;:0,&quot;s&quot;:1,&quot;ox&quot;:&quot;50%&quot;,&quot;oy&quot;:&quot;50%&quot;,&quot;op&quot;:null},{&quot;img&quot;:0,&quot;s&quot;:2.6,&quot;ox&quot;:&quot;50%&quot;,&quot;oy&quot;:&quot;85%&quot;,&quot;op&quot;:null}]{% endif %}"
+  style="--pc:{{ hex }}; --pc-text:{{ text }}">
+  <div class="chapter__sticky">
+    <div class="chapter__bg" data-chapter-bg aria-hidden="true"></div>
+    <div class="container chapter__inner" data-chapter-inner>
+      <p class="chapter__count" aria-hidden="true"><span data-chapter-index>01</span> / 0{{ count }}</p>
+      <div class="chapter__visual">
+        <span class="chapter__disc" data-chapter-disc aria-hidden="true"></span>
+        <div class="chapter__frame" data-chapter-frame>
+          {%- if frames != blank %}
+            {%- for item in frames %}
+              {%- assign attrs = 'data-chapter-img="' | append: item.img | append: '"' %}
+              {%- assign alt = '' %}{% if forloop.first %}{% assign alt = product.featured_image.alt %}{% endif %}
+              {% render 'product-image', product: product, key: item.key, class: 'chapter__img', attrs: attrs, alt: alt, width: 2000 %}
+            {%- endfor %}
+          {%- else %}
+          <img class="chapter__img" data-chapter-img="0" src="{{ product.featured_image | image_url: width: 2000 }}" alt="{{ product.featured_image.alt | escape }}" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}" loading="lazy" decoding="async">
+          {%- endif %}
+        </div>
+      </div>
+      <div class="chapter__states">
+        <article class="chapter__state is-active" data-chapter-state="0">
+          <p class="eyebrow chapter__eyebrow">{{ section.settings.eyebrow_1 | escape }}</p>
+          <h2 id="chapter-title" class="chapter__title" style="--chars:{{ name.size }}">{{ name | escape }}</h2>
+          {%- if f.colour_line.value != blank %}<p class="chapter__copy">{{ f.colour_line.value | escape }}</p>{% endif %}
+          <ul class="chapter__chips">
+            <li><span class="chapter__chip" style="background:{{ hex }}" aria-hidden="true"></span>{{ name | escape }} <span class="chapter__hex">{{ hex | upcase }}</span></li>
+            {%- if f.colour_2_name.value != blank %}<li><span class="chapter__chip" style="background:{{ f.colour_2_hex.value }}" aria-hidden="true"></span>{{ f.colour_2_name.value | escape }} <span class="chapter__hex">{{ f.colour_2_hex.value | upcase }}</span></li>{% endif %}
+            {%- if f.colour_3_name.value != blank %}<li><span class="chapter__chip" style="background:{{ f.colour_3_hex.value }}" aria-hidden="true"></span>{{ f.colour_3_name.value | escape }} <span class="chapter__hex">{{ f.colour_3_hex.value | upcase }}</span></li>{% endif %}
+          </ul>
+        </article>
+        <article class="chapter__state" data-chapter-state="1">
+          <p class="eyebrow chapter__eyebrow">{{ section.settings.eyebrow_2 | escape }}</p>
+          <h3 class="chapter__title" style="--chars:{{ section.settings.title_2.size }}">{{ section.settings.title_2 | escape }}</h3>
+          {%- if f.descriptor.value != blank %}<p class="chapter__copy">{{ f.descriptor.value | escape }}</p>{% endif %}
+        </article>
+        {%- if count > 2 %}
+        <article class="chapter__state" data-chapter-state="2">
+          <p class="eyebrow chapter__eyebrow">{{ section.settings.eyebrow_3 | escape }}</p>
+          <h3 class="chapter__title" style="--chars:{{ section.settings.title_3.size }}">{{ section.settings.title_3 | escape }}</h3>
+          {%- if weave != blank %}<p class="chapter__copy">{{ weave | escape }}</p>{% endif %}
+        </article>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Colour chapter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow_1",
+      "label": "First label",
+      "default": "The colour"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_2",
+      "label": "Second label",
+      "default": "How it falls"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Second title",
+      "default": "The Drape"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_3",
+      "label": "Third label",
+      "default": "Up close"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Third title",
+      "default": "The Weave"
+    }
+  ]
+}
+{% endschema %}

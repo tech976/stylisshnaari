@@ -1,0 +1,63 @@
+<section class="craft-close" aria-labelledby="craft-close-title">
+    <picture class="craft-close__media">
+      {%- if section.settings.image_1 == blank -%}<source type="image/webp" srcset="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2800 }}{% else %}{{ 'hero-tradition.webp' | asset_url }}{% endif %}" width="2042" height="770">{%- endif -%}
+      <img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'hero-tradition.jpg' | asset_url }}{% endif %}" width="{{ section.settings.image_1.width | default: 2042 }}" height="{{ section.settings.image_1.height | default: 770 }}" loading="lazy" decoding="async"
+           alt="{{ section.settings.image_1_alt | escape }}">
+    </picture>
+    <div class="container craft-close__content" data-reveal>
+      <p class="eyebrow craft-close__eyebrow">{{ section.settings.text_1 | escape }}</p>
+      <h2 class="craft-close__title" id="craft-close-title"><a class="craft-close__link" href="{{ section.settings.link_1 | default: '/collections/all' }}">{{ section.settings.text_2 | escape }}</a></h2>
+      <span class="link link--on-dark" aria-hidden="true"><span class="link__label">{{ section.settings.text_3 | escape }}</span></span>
+    </div>
+  </section>
+
+{% schema %}
+{
+  "name": "Craft: closing banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: A woman in a Kalamkari saree with a must"
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "A woman in a Kalamkari saree with a mustard and red border and gold jhumkas, holding the pallu open as it sweeps across the frame in warm light"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "The collection"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading part",
+      "default": "Explore the Sarees"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Link text",
+      "default": "Shop all sarees"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craft: closing banner"
+    }
+  ]
+}
+{% endschema %}

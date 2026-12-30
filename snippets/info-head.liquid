@@ -1,0 +1,22 @@
+{%- doc -%}
+  Title block of the help and policy pages.
+  @param {object} section
+{%- enddoc -%}
+<header class="info__head">
+  <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+  <h1 class="t-h1" id="page-title">{{ section.settings.title | default: page.title | escape }}</h1>
+  {%- if section.settings.intro != blank %}
+  <div class="info__intro">{% render 'info-html', html: section.settings.intro %}</div>
+  {%- endif %}
+  {%- if section.settings.updated != blank %}
+  <p class="info__updated">{{ 'pages.last_updated' | t }} <time>{{ section.settings.updated | escape }}</time></p>
+  {%- endif %}
+  {%- assign draft = false %}
+  {%- for block in section.blocks %}
+    {%- capture words %}{{ block.settings.body }}{{ block.settings.answer }}{{ block.settings.value }}{{ block.settings.note }}{% endcapture %}
+    {%- if words contains '[Insert' or words contains '[Confirm' %}{% assign draft = true %}{% endif %}
+  {%- endfor %}
+  {%- if draft %}
+  <p class="info__draft">Draft page: details in <mark class="placeholder">[brackets]</mark> are placeholders awaiting confirmation.</p>
+  {%- endif %}
+</header>

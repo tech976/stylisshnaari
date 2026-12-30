@@ -1,0 +1,43 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "about": {
+          "type": "menu",
+          "settings": {
+            "heading": "About",
+            "menu": "footer-about"
+          }
+        },
+        "policies": {
+          "type": "menu",
+          "settings": {
+            "heading": "Policies",
+            "menu": "footer-policies"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "about",
+        "policies"
+      ],
+      "settings": {
+        "legal_menu": "footer-legal"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

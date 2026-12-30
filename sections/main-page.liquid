@@ -1,0 +1,13 @@
+<div class="container">
+  <header class="info__head">
+    <h1 class="t-h1">{{ page.title | escape }}</h1>
+  </header>
+  <div class="info-section rte">{{ page.content }}</div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

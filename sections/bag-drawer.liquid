@@ -1,0 +1,51 @@
+{%- comment -%} The bag. assets/bag.js opens it and refreshes it from Shopify's cart after every change. {%- endcomment -%}
+<div class="bag-overlay" data-bag-overlay hidden></div>
+<aside class="bag-drawer" id="bag-drawer" data-bag-drawer aria-labelledby="bag-title" role="dialog" aria-modal="true" hidden>
+  <div class="bag-drawer__head">
+    <h2 class="t-h3" id="bag-title">{{ 'cart.title' | t }} (<span data-bag-count>{{ cart.item_count }}</span>)</h2>
+    <button class="icon-button" type="button" aria-label="{{ 'cart.close' | t }}" data-bag-close>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="bag-drawer__body" data-bag-items>
+    {%- if cart.item_count == 0 -%}
+    <p class="bag-drawer__empty">{{ 'cart.empty' | t }}</p>
+    {% render 'link', label: section.settings.empty_link_text, url: section.settings.empty_link %}
+    {%- else -%}
+    {% render 'cart-lines' %}
+    {%- endif -%}
+  </div>
+  <div class="bag-drawer__foot" data-bag-foot{% if cart.item_count == 0 %} hidden{% endif %}>
+    <div class="bag-drawer__total"><span>{{ 'cart.subtotal' | t }}</span><span data-bag-subtotal>{% render 'price', cents: cart.total_price %}</span></div>
+    <button class="button button--filled button--block" type="submit" form="bag-checkout" name="checkout" data-bag-checkout aria-describedby="bag-checkout-note">{{ 'cart.checkout' | t }}</button>
+    <p class="bag-drawer__note" id="bag-checkout-note" data-bag-checkout-note aria-live="polite">{{ section.settings.note | escape }}</p>
+    {% render 'pay-methods', class: 'bag-drawer__pay' %}
+  </div>
+</aside>
+<form action="{{ routes.cart_url }}" method="post" id="bag-checkout" hidden></form>
+
+{% schema %}
+{
+  "name": "Bag drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under Checkout",
+      "default": "Shipping is free across India. You’ll pay securely on the next page."
+    },
+    {
+      "type": "text",
+      "id": "empty_link_text",
+      "label": "Empty bag: link text",
+      "default": "Start with the new arrivals"
+    },
+    {
+      "type": "text",
+      "id": "empty_link",
+      "label": "Empty bag: link",
+      "default": "/#new-arrivals"
+    }
+  ]
+}
+{% endschema %}

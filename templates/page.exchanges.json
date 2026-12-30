@@ -1,0 +1,146 @@
+{
+  "sections": {
+    "main": {
+      "type": "info-page",
+      "settings": {
+        "eyebrow": "Policies",
+        "title": "Exchange Policy",
+        "intro": "<p>Every saree is checked before it leaves us. If yours arrives damaged or misprinted, you can request an exchange within 14 days of receiving it. This page explains when an exchange is possible and how it works.</p>",
+        "updated": "16 November 2026",
+        "help_menu": "help"
+      },
+      "blocks": {
+        "glance_1": {
+          "type": "glance",
+          "settings": {
+            "label": "Exchange window",
+            "value": "14 days",
+            "note": "From the day you receive it"
+          }
+        },
+        "glance_2": {
+          "type": "glance",
+          "settings": {
+            "label": "Accepted for",
+            "value": "Damage or misprints",
+            "note": "Not for colour or preference"
+          }
+        },
+        "glance_3": {
+          "type": "glance",
+          "settings": {
+            "label": "Proof",
+            "value": "Unboxing video",
+            "note": "Required with every request"
+          }
+        },
+        "glance_4": {
+          "type": "glance",
+          "settings": {
+            "label": "Settled as",
+            "value": "Store credit",
+            "note": "Use it within 15 days"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "title": "Our Policy in Short",
+            "anchor": "overview",
+            "body": "<p>We do not accept returns. Instead, we offer exchanges in a few unforeseen situations: when a saree arrives damaged or with a misprint. Requests must be made within 14 days of receiving your order.</p><p>An approved exchange is settled with a store credit note, which you can use towards any saree of your choice. See <a href=\"#store-credit\">store credit</a>.</p>",
+            "toc": "Our policy in short"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "title": "What We Can’t Exchange",
+            "anchor": "not-eligible",
+            "body": "<ul><li>Handloom sarees and any customised product: these can be neither returned nor exchanged</li><li>Sarees bought in a sale, and gift cards</li><li>Exchanges requested because of colour preference, or because you don’t like the saree once you receive it</li></ul><p>Colours can look slightly different from our photographs because of studio lighting and screen settings. Handloom sarees may also have small irregularities in the weave or print. These are part of the beauty of a handmade piece, not damage, and are not grounds for an exchange.</p>",
+            "toc": "What we can’t exchange"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "title": "Exchange Eligibility",
+            "anchor": "eligibility",
+            "body": "<p>A saree is eligible for exchange only if:</p><ul><li>it is damaged or has a misprint</li><li>it is unused and unworn</li><li>all its price tags and labels are still in place</li><li>you share a continuous, unedited unboxing video of the parcel with your request</li></ul>",
+            "toc": "Exchange eligibility"
+          }
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "title": "How to Request an Exchange",
+            "anchor": "process",
+            "body": "<ol><li>Email us at <a href=\"mailto:stylisshnaari3552026@gmail.com\">stylisshnaari3552026@gmail.com</a> within 14 days of receiving your order. Include your order number, a description of the problem, photographs or videos of the damage or misprint, and your unboxing video.</li><li>We will review your request. If it is accepted, we will email you with instructions on how and where to send the saree.</li><li>Send the saree only to the address we give you by email, with its price tags and labels in place.</li><li>Once we have received and checked the saree, we will issue your store credit note.</li></ol><p>Please don’t send anything back before you have asked for an exchange and received our reply. Parcels sent to us without a request first will not be accepted.</p>",
+            "toc": "How to request an exchange"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "title": "Damaged, Defective or Incorrect Items",
+            "anchor": "damaged",
+            "body": "<ul><li>Record a video while you open the parcel.</li><li>Inspect your order carefully as soon as you receive it.</li><li>If the saree is defective or damaged, or you have received the wrong item, let us know immediately.</li><li>Share photographs or videos of the problem together with your unboxing video, so we can review it quickly.</li></ul>",
+            "toc": "Damaged, defective or incorrect items"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "title": "Exchange Shipping",
+            "anchor": "shipping-costs",
+            "body": "<p>The cost of shipping a saree back to us for an exchange is paid by the customer.</p>",
+            "toc": "Exchange shipping"
+          }
+        },
+        "section_11": {
+          "type": "section",
+          "settings": {
+            "title": "Store Credit Note",
+            "anchor": "store-credit",
+            "body": "<p>When your exchange is approved, we will send you a store credit note. You can use it to buy any product of your choice, straight away or within 15 days.</p><p>Once the store credit note has expired, the exchange can no longer be honoured.</p>",
+            "toc": "Store credit note"
+          }
+        },
+        "section_12": {
+          "type": "section",
+          "settings": {
+            "title": "Cancellations",
+            "anchor": "cancellations",
+            "body": "<p>You can cancel your order before it is dispatched. <a href=\"/pages/contact\">Contact us</a> with your order number as soon as possible. [Confirm: how a cancelled order is refunded and how long it takes].</p><p>We may cancel an order if a saree is unexpectedly out of stock, if it was listed at an incorrect price, or if we can’t verify the payment. If we do, we will let you know and refund you in full.</p>"
+          }
+        },
+        "section_13": {
+          "type": "section",
+          "settings": {
+            "title": "Need Help?",
+            "anchor": "help",
+            "body": "<p>For anything about an exchange or a damaged item, <a href=\"/pages/contact\">contact us</a> with your order number and we will help.</p>",
+            "toc": "Need help?"
+          }
+        }
+      },
+      "block_order": [
+        "glance_1",
+        "glance_2",
+        "glance_3",
+        "glance_4",
+        "section_5",
+        "section_6",
+        "section_7",
+        "section_8",
+        "section_9",
+        "section_10",
+        "section_11",
+        "section_12",
+        "section_13"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

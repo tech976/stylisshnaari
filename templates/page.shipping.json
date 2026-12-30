@@ -1,0 +1,137 @@
+{
+  "sections": {
+    "main": {
+      "type": "info-page",
+      "settings": {
+        "eyebrow": "Policies",
+        "title": "Shipping Policy",
+        "intro": "<p>Every order ships free across India, with no minimum order value. Here is how your saree is prepared, sent and delivered.</p>",
+        "updated": "16 November 2026",
+        "help_menu": "help"
+      },
+      "blocks": {
+        "glance_1": {
+          "type": "glance",
+          "settings": {
+            "label": "Shipping",
+            "value": "Free across India",
+            "note": "On every order, no minimum"
+          }
+        },
+        "glance_2": {
+          "type": "glance",
+          "settings": {
+            "label": "Dispatch",
+            "value": "4–12 days",
+            "note": "Depending on availability"
+          }
+        },
+        "glance_3": {
+          "type": "glance",
+          "settings": {
+            "label": "Delivery",
+            "value": "6–12 working days",
+            "note": "We email you if it changes"
+          }
+        },
+        "glance_4": {
+          "type": "glance",
+          "settings": {
+            "label": "Tracking",
+            "value": "Within 24–48 hours",
+            "note": "Sent by email once shipped"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "title": "Free Shipping Across India",
+            "anchor": "free-shipping",
+            "body": "<p>Delivery is free on every order shipped to an address in India, whatever its value. There are no shipping charges at checkout.</p><p>All orders are prepaid. We don’t offer cash on delivery.</p>",
+            "toc": "Free shipping across India"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "title": "Order Processing and Dispatch",
+            "anchor": "processing",
+            "body": "<p>Orders are dispatched within 4–12 days, depending on the availability of the saree you have chosen. We will confirm the dispatch timeline for your order by email.</p><p>Orders are dispatched on working days only; nothing is shipped on weekends or public holidays.</p><p>When we receive a high volume of orders, for example during festivals and sales, dispatch may be delayed by a few working days.</p>",
+            "toc": "Order processing and dispatch"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "title": "Delivery Times",
+            "anchor": "timelines",
+            "body": "<p>Delivery takes 6–12 working days. If your order is delayed for any reason beyond our control, we will let you know by email.</p>",
+            "toc": "Delivery times"
+          }
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "title": "Shipment Confirmation and Tracking",
+            "anchor": "tracking",
+            "body": "<p>Once your order has been shipped, we will send you a shipment confirmation email.</p><p>Your tracking details will also be shared by email. Tracking becomes active within 24–48 hours of shipping.</p>",
+            "toc": "Shipment confirmation and tracking"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "title": "Shipping Outside India",
+            "anchor": "destinations",
+            "body": "<p>We also deliver outside India. Shipping charges for international orders depend on the destination; we will tell you the charges for your order by email before it is shipped.</p>",
+            "toc": "Shipping outside India"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "title": "Receiving Your Parcel",
+            "anchor": "receiving",
+            "body": "<ul><li>Record a continuous, unedited video while you open the parcel. It is required for any exchange or damage claim.</li><li>Inspect your order carefully as soon as you receive it.</li><li>If anything is damaged, defective or not what you ordered, let us know immediately. See <a href=\"/pages/exchanges#damaged\">damaged or incorrect items</a>.</li></ul>",
+            "toc": "Receiving your parcel"
+          }
+        },
+        "section_11": {
+          "type": "section",
+          "settings": {
+            "title": "Delayed Shipments",
+            "anchor": "delays",
+            "body": "<p>If your order hasn’t arrived within the delivery time above, or your tracking hasn’t updated, <a href=\"/pages/contact\">contact us</a> with your order number and we will follow it up with our courier partner.</p>",
+            "toc": "Delayed shipments"
+          }
+        },
+        "section_12": {
+          "type": "section",
+          "settings": {
+            "title": "Shipping Address",
+            "anchor": "address",
+            "body": "<p>Please check your shipping address, PIN code and phone number carefully before placing your order. The courier may call the number you give us to complete delivery.</p><p>Need to change something? <a href=\"/pages/contact\">Contact us</a> as soon as possible. Once an order has been dispatched we may not be able to redirect it.</p>",
+            "toc": "Shipping address"
+          }
+        }
+      },
+      "block_order": [
+        "glance_1",
+        "glance_2",
+        "glance_3",
+        "glance_4",
+        "section_5",
+        "section_6",
+        "section_7",
+        "section_8",
+        "section_9",
+        "section_10",
+        "section_11",
+        "section_12"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,10 @@
+{%- doc -%} Brand colours chosen in Theme settings. Blank = the brand default in tokens.css. {%- enddoc -%}
+{%- if settings.color_background != blank or settings.color_text != blank or settings.color_ink != blank %}
+<style>
+  :root {
+    {% if settings.color_background != blank %}--color-ivory: {{ settings.color_background }}; --color-bg: {{ settings.color_background }};{% endif %}
+    {% if settings.color_text != blank %}--color-text: {{ settings.color_text }};{% endif %}
+    {% if settings.color_ink != blank %}--color-ink: {{ settings.color_ink }};{% endif %}
+  }
+</style>
+{%- endif -%}

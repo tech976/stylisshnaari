@@ -1,0 +1,116 @@
+{
+  "sections": {
+    "main": {
+      "type": "info-page",
+      "settings": {
+        "eyebrow": "Help",
+        "title": "Saree Care Guide",
+        "intro": "<p>A well-kept saree lasts for generations. This guide gives general advice for looking after yours. Every saree is different, so always follow the care label that comes with it first.</p>",
+        "updated": "",
+        "help_menu": "help"
+      },
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "title": "Everyday Care",
+            "anchor": "general",
+            "body": "<ul><li>Air your saree for a while after wearing it before you put it away, so perspiration and moisture can dry out.</li><li>Spray perfume and deodorant before you drape your saree, not onto the fabric, and keep it away from oils and make-up where you can.</li><li>Treat any stain as soon as possible and do not rub it. For anything more than a light mark, take it to a professional cleaner.</li></ul>",
+            "toc": "Everyday care"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "title": "Washing and Cleaning",
+            "anchor": "cleaning",
+            "body": "<p>How a saree should be cleaned depends on its fabric, dyes, weave and any zari or embellishment. Some sarees can be hand-washed; many should only be dry-cleaned. If the label says dry-clean only, please don’t wash it at home.</p><p>For your first wash, check for colour bleeding on a hidden corner, and wash deep or bright colours separately.</p>",
+            "toc": "Washing and cleaning"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "title": "Drying and Ironing",
+            "anchor": "drying",
+            "body": "<ul><li>Dry sarees flat or on a padded hanger in the shade. Direct sunlight can fade colours.</li><li>Do not wring or twist a saree to remove water.</li><li>Iron on the reverse at a low to medium setting suited to the fabric, with a pressing cloth between the iron and any zari, embroidery or print.</li><li>Do not iron directly on zari, sequins, stones or embellishment.</li></ul>",
+            "toc": "Drying and ironing"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "title": "Folding and Long-Term Storage",
+            "anchor": "storage",
+            "body": "<ul><li>Store sarees folded in breathable cotton or muslin covers rather than plastic, which traps moisture.</li><li>Keep them somewhere cool and dry, away from direct sunlight and damp walls.</li><li>Refold your sarees every few months along different lines, so the fibres don’t weaken where they are creased.</li><li>Wrap zari and embellished sarees in soft cotton or acid-free tissue to stop the metallic threads tarnishing or catching on other fabrics.</li><li>Use natural repellents such as neem leaves or cedar in your wardrobe, wrapped so they never touch the fabric. Avoid naphthalene balls directly on silk.</li></ul>",
+            "toc": "Folding and long-term storage"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "title": "Care by Fabric",
+            "anchor": "fabric",
+            "body": "<p><em>General guidance, to be verified by Stylissh Naari or a textile expert before publishing. The care label on your saree always comes first.</em></p>",
+            "toc": "Care by fabric",
+            "verify": true
+          }
+        },
+        "fabric_6": {
+          "type": "fabric",
+          "settings": {
+            "title": "Silk and Banarasi Silk",
+            "body": "<ul><li>Dry-cleaning is usually recommended, especially for sarees with zari.</li><li>If the care label allows hand-washing, use cold water and a mild detergent made for silk, and do not soak.</li><li>Iron on the reverse at a low silk setting with a pressing cloth.</li></ul>"
+          }
+        },
+        "fabric_7": {
+          "type": "fabric",
+          "settings": {
+            "title": "Cotton",
+            "body": "<ul><li>Many cotton sarees can be hand-washed separately in cold water with a mild detergent. Check the label first.</li><li>Colours may bleed in the first few washes, so wash on their own.</li><li>Iron while slightly damp at a medium setting. Starch only if the label allows it.</li></ul>"
+          }
+        },
+        "fabric_8": {
+          "type": "fabric",
+          "settings": {
+            "title": "Delicate, Sheer and Embellished Sarees",
+            "body": "<ul><li>Organza, tissue, embroidered and embellished sarees are usually dry-clean only.</li><li>Store them flat or loosely rolled with tissue between the layers, so embroidery and sequins don’t crush or snag.</li><li>Never iron directly on embroidery or embellishment. Use a pressing cloth, or steam gently from a distance.</li></ul>"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "title": "Always Check the Care Label",
+            "anchor": "label",
+            "body": "<p>Each saree comes with care instructions for its own fabric and finish. Where the label and this guide differ, follow the label. [Confirm whether every saree is shipped with a care label or card].</p>",
+            "toc": "Always check the care label"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "title": "Questions About Caring for Your Saree?",
+            "anchor": "questions",
+            "body": "<p>If you’re unsure how to care for a particular saree, <a href=\"/pages/contact\">contact us</a> with the saree’s name or your order number and we will advise you.</p>",
+            "toc": "Questions about caring for your saree?"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5",
+        "fabric_6",
+        "fabric_7",
+        "fabric_8",
+        "section_9",
+        "section_10"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

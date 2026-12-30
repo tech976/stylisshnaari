@@ -1,0 +1,30 @@
+{%- doc -%}
+  Options such as size or colour, for products with variants. Colour options show round chips when the option has
+  swatches in Shopify; everything else shows as words. assets/product-form.js updates the price, stock and photo.
+  @param {product} product
+  @param {variant} current
+{%- enddoc -%}
+<div class="pdp-options" data-product-options>
+  {%- for option in product.options_with_values %}
+  {%- assign place = forloop.index0 %}
+  <fieldset class="pdp-colours pdp-option" data-option="{{ place }}">
+    <legend class="pdp-colours__label"><span class="pdp-colours__eyebrow">{{ option.name | escape }}</span> <span class="pdp-colours__name" data-option-label>{{ option.selected_value | escape }}</span></legend>
+    <div class="pdp-colours__list">
+      {%- for value in option.values %}
+      {%- assign id = 'option-' | append: place | append: '-' | append: forloop.index %}
+      {%- liquid
+        assign paint = ''
+        if value.swatch.color != blank
+          assign paint = value.swatch.color
+        endif
+      %}
+      <span class="pdp-option__item">
+        <input class="visually-hidden" type="radio" id="{{ id }}" name="option-{{ place }}" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}>
+        <label class="{% if paint != blank %}pdp-colours__chip{% else %}pdp-option__pill{% endif %}{% unless value.available %} is-sold-out{% endunless %}" for="{{ id }}" title="{{ value | escape }}"{% if paint != blank %} style="--chip:{{ paint }}"{% endif %}>{% if paint != blank %}<span class="visually-hidden">{{ value | escape }}</span>{% else %}{{ value | escape }}{% endif %}</label>
+      </span>
+      {%- endfor %}
+    </div>
+  </fieldset>
+  {%- endfor %}
+  <p class="pdp-info__note" data-option-note role="status" aria-live="polite" hidden></p>
+</div>

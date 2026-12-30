@@ -1,0 +1,138 @@
+{
+  "sections": {
+    "main": {
+      "type": "info-page",
+      "settings": {
+        "eyebrow": "Policies",
+        "title": "Privacy Policy",
+        "intro": "<p>Your trust matters to us. This policy explains what personal information we collect when you visit or shop with Stylissh Naari, how we use it, and the choices you have.</p>",
+        "updated": "16 November 2026",
+        "help_menu": "help"
+      },
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "title": "About This Policy",
+            "anchor": "about",
+            "body": "<p>This policy applies to this website and to orders, messages and services connected with it (together, our “services”). Stylissh Naari is operated by Stylissh Naari, Brindaban Complex, Majiwada, Thane West, Maharashtra, India (“we”, “us”, “our”).</p><p>By using our services you agree to this policy. We process personal information in line with Indian law, including the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023.</p>",
+            "toc": "About this policy"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "title": "Information We Collect",
+            "anchor": "collect",
+            "body": "<p><strong>Information you give us</strong>, when you place an order, create a wishlist, subscribe to our letters or contact us:</p><ul><li>your name, email address and phone number</li><li>billing and shipping addresses</li><li>order details, such as the sarees you bought, and payment confirmation</li><li>messages, photographs and unboxing videos you send us about an order or an exchange</li></ul><p><strong>Information collected automatically</strong>, through cookies and similar technologies, when you use the website: your device, browser, IP address, approximate location, the pages you visit and how you use them.</p><p><strong>Information from others</strong>: our payment partner confirms whether a payment succeeded, and our courier partners share delivery updates.</p>",
+            "toc": "Information we collect"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "title": "How We Use Your Information",
+            "anchor": "use",
+            "body": "<ul><li>to process, ship and deliver your orders, and to send order, dispatch and delivery updates</li><li>to handle exchanges, cancellations, refunds and any claim about a damaged or incorrect item</li><li>to answer your questions and provide customer support</li><li>to send you our letters, new arrivals and offers, if you have agreed to receive them</li><li>to understand how the website is used and improve it</li><li>to prevent fraud, keep our services secure and meet our legal, tax and accounting obligations</li></ul>",
+            "toc": "How we use your information"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "title": "Cookies",
+            "anchor": "cookies",
+            "body": "<p>Cookies are small files stored on your device. We use them to make the website work (for example, to remember your bag and wishlist), to understand how it is used, and, where you allow it, to show you relevant advertising.</p><p>You can block or delete cookies in your browser settings. Some parts of the website, such as the bag, may not work properly without them.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "title": "How We Share Your Information",
+            "anchor": "sharing",
+            "body": "<p>We never sell your personal information. We share it only as needed to run our services:</p><ul><li>with our payment partner, to process your payment</li><li>with our courier partners, to deliver your order</li><li>with service providers who host the website, send our emails and help us with analytics and customer support, under agreements that require them to protect it</li><li>where the law requires it, or to protect our rights, our customers and our business</li><li>with a buyer or successor if our business is sold or reorganised</li></ul>",
+            "toc": "How we share your information"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "title": "Payments",
+            "anchor": "payments",
+            "body": "<p>Payments are processed securely by our payment partner over an encrypted connection. We never see or store your full card number, CVV, UPI PIN or net-banking password.</p>"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "title": "How Long We Keep It",
+            "anchor": "retention",
+            "body": "<p>We keep your information only as long as we need it for the purposes above: for as long as you shop with us, and afterwards for as long as the law requires us to keep order and tax records, or to resolve a dispute.</p>",
+            "toc": "How long we keep it"
+          }
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "title": "Keeping It Safe",
+            "anchor": "security",
+            "body": "<p>We use reasonable technical and organisational safeguards to protect your information. No method of transmission or storage is completely secure, so we can’t guarantee absolute security, but we work to protect your information and will tell you if a breach affects you, as the law requires.</p>",
+            "toc": "Keeping it safe"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "title": "Your Rights and Choices",
+            "anchor": "rights",
+            "body": "<ul><li>Ask for a summary of the personal information we hold about you</li><li>Ask us to correct, complete or update it</li><li>Ask us to delete it, where we don’t need to keep it by law</li><li>Withdraw your consent at any time, for example to marketing</li><li>Nominate someone to exercise these rights on your behalf</li><li>Raise a complaint with our grievance officer, and then with the Data Protection Board of India</li></ul><p>Every marketing email has an unsubscribe link. To exercise any other right, <a href=\"/pages/contact\">contact us</a>. We may need to confirm your identity before acting on a request.</p>",
+            "toc": "Your rights and choices"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "title": "Children",
+            "anchor": "children",
+            "body": "<p>Our services are intended for people aged 18 and over. We don’t knowingly collect personal information from children. If you believe a child has given us their information, <a href=\"/pages/contact\">contact us</a> and we will delete it.</p>"
+          }
+        },
+        "section_11": {
+          "type": "section",
+          "settings": {
+            "title": "Changes to This Policy",
+            "anchor": "changes",
+            "body": "<p>We may update this policy from time to time to reflect changes to our services or the law. The date at the top of this page shows when it was last updated.</p>",
+            "toc": "Changes to this policy"
+          }
+        },
+        "section_12": {
+          "type": "section",
+          "settings": {
+            "title": "Contact and Grievance Officer",
+            "anchor": "contact",
+            "body": "<p>For any question or complaint about your privacy, <a href=\"/pages/contact\">contact us</a> or write to our grievance officer:</p><ul><li>Email: <a href=\"mailto:stylisshnaari3552026@gmail.com\">stylisshnaari3552026@gmail.com</a></li><li>Phone: <a href=\"tel:+917304812124\">+91 73048 12124</a></li><li>Address: Stylissh Naari, Brindaban Complex, Majiwada, Thane West, Maharashtra, India</li></ul><p>We will acknowledge your complaint within 24 hours and resolve it within 15 days.</p>",
+            "toc": "Contact and grievance officer"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5",
+        "section_6",
+        "section_7",
+        "section_8",
+        "section_9",
+        "section_10",
+        "section_11",
+        "section_12"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

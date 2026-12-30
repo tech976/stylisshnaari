@@ -1,0 +1,46 @@
+{%- comment -%} The visitor's saved sarees, kept in their browser. assets/wishlist-page.js loads one card per saved saree. {%- endcomment -%}
+<div class="container">
+  <header class="collection__head">
+    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1 class="t-h1">{{ page.title | escape }}</h1>
+    <p class="collection__intro" data-wishlist-summary>{{ section.settings.intro | escape }}</p>
+  </header>
+  <ul class="collection__grid is-arranged wishlist__grid" data-wishlist-grid></ul>
+  <div class="wishlist__empty" data-wishlist-empty hidden>
+    <p>{{ section.settings.empty_text | escape }}</p>
+    {% render 'link', label: section.settings.empty_link_text, url: routes.all_products_collection_url %}
+  </div>
+  <noscript><p class="wishlist__empty">The wishlist needs JavaScript to show what you have saved.</p></noscript>
+</div>
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Saved for later"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Line",
+      "default": "The sarees you have saved."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty: text",
+      "default": "Nothing saved yet. Tap the heart on any saree to keep it here."
+    },
+    {
+      "type": "text",
+      "id": "empty_link_text",
+      "label": "Empty: link",
+      "default": "See all sarees"
+    }
+  ]
+}
+{% endschema %}

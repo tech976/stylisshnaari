@@ -1,0 +1,10 @@
+{%- doc -%}
+  One tick box in the collection filters.
+  @param {string} group
+  @param {string} value
+  @param {string} label
+  @param {number} count
+  @param {boolean} [sub]
+  @param {string} [swatch]
+{%- enddoc -%}
+<li{% if sub %} class="filter__sub"{% endif %}><label class="filter__option{% if count == 0 %} is-empty{% endif %}"><input type="checkbox" name="{{ group }}" value="{{ value | escape }}"{% if count == 0 %} disabled{% endif %}>{% if swatch != blank %}<span class="filter__swatch" style="background:{{ swatch }}"></span>{% else %}<span class="filter__box"></span>{% endif %}<span class="filter__name">{{ label | escape }}</span><span class="filter__n">{% if count == 0 %}{{ 'collections.soon' | t }}{% elsif count < 10 %}0{{ count }}{% else %}{{ count }}{% endif %}</span></label></li>

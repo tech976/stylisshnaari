@@ -1,0 +1,62 @@
+{%- comment -%}
+  Three more sarees from the same edit. With no edit, Shopify's collection of all sarees.
+{%- endcomment -%}
+{%- liquid
+  assign edit = product.metafields.custom.primary_edit.value
+  if edit == blank
+    for c in product.collections
+      if c.template_suffix == 'edit'
+        assign edit = c
+        break
+      endif
+    endfor
+  endif
+  assign source = edit | default: collections.all
+  assign shown = 0
+-%}
+{%- capture cards %}
+  {%- for item in source.products limit: 24 -%}
+    {%- if item.id == product.id or item.tags contains 'unlisted' -%}{%- continue -%}{%- endif -%}
+    {%- render 'product-card', product: item, index: shown, wishlist: false -%}
+    {%- assign shown = shown | plus: 1 -%}
+    {%- if shown == 3 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture %}
+{%- if shown > 0 %}
+<section class="section related" aria-labelledby="related-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <h2 class="t-h2" id="related-title">{% if edit != blank %}{% assign start = edit.title | slice: 0, 4 %}From {% if start == 'The ' %}the {{ edit.title | remove_first: 'The ' | escape }}{% else %}{{ edit.title | escape }}{% endif %}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
+      {% if edit != blank %}{% render 'link', label: section.settings.edit_link_text, url: edit.url %}{% else %}{% render 'link', label: section.settings.link_text, url: routes.all_products_collection_url %}{% endif %}
+    </header>
+    <ul class="product-row" data-product-row>{{ cards }}</ul>
+    <div class="row-progress" aria-hidden="true"><span data-row-progress></span></div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "More sarees",
+  "settings": [
+    {
+      "type": "text",
+      "id": "edit_link_text",
+      "label": "Link text, with an edit",
+      "default": "Shop the edit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading, without an edit",
+      "default": "Complete the Story"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text, without an edit",
+      "default": "View all"
+    }
+  ]
+}
+{% endschema %}

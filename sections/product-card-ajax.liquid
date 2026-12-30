@@ -1,0 +1,6 @@
+{%- comment -%} One card on its own, fetched by the wishlist page (?section_id=product-card-ajax). {%- endcomment -%}
+{%- if product != blank -%}{% render 'product-card', product: product %}{%- endif -%}
+
+{% schema %}
+{ "name": "Saree card", "settings": [] }
+{% endschema %}

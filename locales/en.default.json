@@ -1,0 +1,115 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "page": "Page {{ page }}",
+    "featured": "Featured",
+    "choose_slide": "Choose a slide",
+    "coming_soon": "Coming soon",
+    "wishlist": "Wishlist",
+    "account": "Account",
+    "instagram_label": "{{ shop }} on Instagram (opens in a new tab)",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "password": "Password",
+    "enter": "Enter"
+  },
+  "cart": {
+    "title": "Bag",
+    "close": "Close bag",
+    "empty": "Your bag is empty.",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "added": "Added",
+    "error": "Your bag couldn’t be updated. Please try again.",
+    "decrease": "Decrease quantity of {{ name }}",
+    "increase": "Increase quantity of {{ name }}",
+    "ways_to_pay": "Ways to pay",
+    "net_banking": "Net banking"
+  },
+  "products": {
+    "add_to_bag": "Add to bag",
+    "quick_add": "Quick add",
+    "quick_add_name": "Quick add {{ name }} to your bag",
+    "save": "Save {{ name }} to your wishlist",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "from": "From",
+    "colour": "Colour",
+    "other_colours": "Also in other colours",
+    "quantity": "Quantity",
+    "caption_actual": "Actual product photograph",
+    "images_of": "{{ name }} images",
+    "image_of": "Image {{ index }} of {{ total }}",
+    "video_of": "Video, {{ index }} of {{ total }}",
+    "show_image": "Show image {{ index }} of {{ total }}",
+    "play_video": "Play the video",
+    "previous_image": "Previous image",
+    "next_image": "Next image",
+    "sound_off": "Sound off"
+  },
+  "collections": {
+    "title": "Collections",
+    "edits": "Edits",
+    "all_of": "All {{ name }}",
+    "filter": "Filter",
+    "clear_all": "Clear all",
+    "close_filters": "Close filters",
+    "craft": "Craft",
+    "colour": "Colour",
+    "fabric": "Fabric",
+    "edit": "Edit",
+    "price": "Price",
+    "soon": "Soon",
+    "count": {
+      "one": "{{ count }} saree",
+      "other": "{{ count }} sarees"
+    },
+    "show_count": {
+      "one": "Show {{ count }} saree",
+      "other": "Show {{ count }} sarees"
+    },
+    "sort_by": "Sort by",
+    "featured": "Featured",
+    "price_asc": "Price: low to high",
+    "price_desc": "Price: high to low",
+    "newest": "Newest",
+    "no_match": "No sarees match these filters."
+  },
+  "search": {
+    "title": "Search",
+    "heading": "Search Sarees",
+    "label": "Search sarees",
+    "placeholder": "Search by name, colour, fabric or craft",
+    "none": "No sarees match. Try a colour, a fabric or a craft.",
+    "results": {
+      "one": "{{ count }} saree",
+      "other": "{{ count }} sarees"
+    }
+  },
+  "newsletter": {
+    "email": "Email address",
+    "subscribe": "Subscribe",
+    "success": "Thank you for subscribing.",
+    "failed": "We couldn’t subscribe you just now. Please try again."
+  },
+  "contact": {
+    "sent_title": "Thank you, your message has been sent.",
+    "sent_text": "We will reply as soon as we can.",
+    "failed_title": "Your message could not be sent.",
+    "failed_text": "Please try again in a moment, or email us directly."
+  },
+  "pages": {
+    "last_updated": "Last updated",
+    "more_help": "More Help",
+    "on_this_page": "On this page",
+    "at_a_glance": "At a glance"
+  },
+  "gift_card": {
+    "title": "{{ shop }} gift card",
+    "qr": "QR code: scan to use this gift card"
+  }
+}

@@ -1,0 +1,209 @@
+<section class="section edits" id="edits" aria-labelledby="edits-title">
+      <div class="container edits__layout">
+        <div class="edits__intro" data-reveal>
+          <p class="eyebrow">{{ section.settings.text_1 | escape }}</p>
+          <h2 class="t-h2" id="edits-title">{{ section.settings.text_2 | escape }}</h2>
+          <p class="edits__copy">{{ section.settings.text_3 | escape }}</p>
+          <a class="button button--outline" href="{{ section.settings.link_1 | default: '/collections/all' }}">{{ section.settings.text_4 | escape }}</a>
+        </div>
+        <ul class="edits__row" data-reveal>
+          <li>
+            <a class="edit-tile" href="{{ section.settings.link_2 | default: '/collections/edit-jewel' }}">
+              <div class="media edit-tile__media"><img class="crop" src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 2400 }}{% else %}{{ 'phalsa.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_1_alt | escape }}" loading="lazy" style="--s:1.2; --ox:45%; --oy:78%" width="{{ section.settings.image_1.width | default: 1836 }}" height="{{ section.settings.image_1.height | default: 2755 }}"></div>
+              <span class="edit-tile__label">{{ section.settings.text_5 | escape }}</span>
+            </a>
+          </li>          <li>
+            <a class="edit-tile" href="{{ section.settings.link_3 | default: '/collections/edit-contrast' }}">
+              <div class="media edit-tile__media"><img class="crop" src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2400 }}{% else %}{{ 'kajal.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_2_alt | escape }}" loading="lazy" style="--s:1.3; --ox:56%; --oy:74%" width="{{ section.settings.image_2.width | default: 1594 }}" height="{{ section.settings.image_2.height | default: 2392 }}"></div>
+              <span class="edit-tile__label">{{ section.settings.text_6 | escape }}</span>
+            </a>
+          </li>          <li>
+            <a class="edit-tile" href="{{ section.settings.link_4 | default: '/collections/edit-bright' }}">
+              <div class="media edit-tile__media"><img class="crop" src="{% if section.settings.image_3 != blank %}{{ section.settings.image_3 | image_url: width: 2400 }}{% else %}{{ 'moonga.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_3_alt | escape }}" loading="lazy" style="--s:1.3; --ox:58%; --oy:52%" width="{{ section.settings.image_3.width | default: 1465 }}" height="{{ section.settings.image_3.height | default: 2603 }}"></div>
+              <span class="edit-tile__label">{{ section.settings.text_7 | escape }}</span>
+            </a>
+          </li>          <li>
+            <a class="edit-tile" href="{{ section.settings.link_5 | default: '/collections/edit-soft' }}">
+              <div class="media edit-tile__media"><img class="crop" src="{% if section.settings.image_4 != blank %}{{ section.settings.image_4 | image_url: width: 2400 }}{% else %}{{ 'kamal.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_4_alt | escape }}" loading="lazy" style="--s:1.15; --ox:55%; --oy:72%" width="{{ section.settings.image_4.width | default: 1747 }}" height="{{ section.settings.image_4.height | default: 2182 }}"></div>
+              <span class="edit-tile__label">{{ section.settings.text_8 | escape }}</span>
+            </a>
+          </li>          <li>
+            <a class="edit-tile" href="{{ section.settings.link_6 | default: '/collections/edit-festive' }}">
+              <div class="media edit-tile__media"><img class="crop" src="{% if section.settings.image_5 != blank %}{{ section.settings.image_5 | image_url: width: 2400 }}{% else %}{{ 'panna.jpg' | asset_url }}{% endif %}" alt="{{ section.settings.image_5_alt | escape }}" loading="lazy" style="--s:1.15; --ox:50%; --oy:76%; object-position:50% 78%" width="{{ section.settings.image_5.width | default: 1750 }}" height="{{ section.settings.image_5.height | default: 3109 }}"></div>
+              <span class="edit-tile__label">{{ section.settings.text_9 | escape }}</span>
+            </a>
+          </li>        </ul>
+      </div>
+    </section>
+
+{% schema %}
+{
+  "name": "Shop by edit",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Small label",
+      "default": "Shop by"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading",
+      "default": "Edit"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text",
+      "default": "The collection, grouped by mood: deep colour, bold borders, daylight brights, soft pastels and festive evenings."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Explore"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link 2"
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image: A plum silk saree with gold elephant mot"
+    },
+    {
+      "type": "text",
+      "id": "image_1_alt",
+      "label": "Image description (alt text)",
+      "default": "A plum silk saree with gold elephant motifs, worn seated"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Text",
+      "default": "The Jewel Edit"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link 3"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image: A black silk saree with a gold and silve"
+    },
+    {
+      "type": "text",
+      "id": "image_2_alt",
+      "label": "Image description (alt text)",
+      "default": "A black silk saree with a gold and silver floral border"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text",
+      "default": "The Contrast Edit"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link 4"
+    },
+    {
+      "type": "header",
+      "content": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image: A coral silk saree with a botanical pall"
+    },
+    {
+      "type": "text",
+      "id": "image_3_alt",
+      "label": "Image description (alt text)",
+      "default": "A coral silk saree with a botanical pallu, worn in profile"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Text",
+      "default": "The Bright Edit"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link 5"
+    },
+    {
+      "type": "header",
+      "content": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image: A sheer pink saree with white embroidery"
+    },
+    {
+      "type": "text",
+      "id": "image_4_alt",
+      "label": "Image description (alt text)",
+      "default": "A sheer pink saree with white embroidery"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Text",
+      "default": "The Soft Edit"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link 6"
+    },
+    {
+      "type": "header",
+      "content": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image: An emerald silk saree with a paisley pal"
+    },
+    {
+      "type": "text",
+      "id": "image_5_alt",
+      "label": "Image description (alt text)",
+      "default": "An emerald silk saree with a paisley pallu on a candlelit staircase"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Text",
+      "default": "The Festive Edit"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by edit"
+    }
+  ]
+}
+{% endschema %}

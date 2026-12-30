@@ -1,0 +1,954 @@
+/* Stylissh Naari — product detail page.
+   Extends homepage.css and tokens.css; introduces no new fonts or base colours.
+   The only new colour input is --pc, the product's own colour, read from products.json.
+   Approved exceptions to the guidelines (see brand-guidelines.md §8b): one full-bleed colour moment per PDP,
+   at most two geometric shapes, and an uppercase colour name. */
+
+.page--solid-header .pdp { padding-top: var(--header-height); }
+
+/* ─── 01 Hero: gallery + sticky information ───────────── */
+.pdp-hero {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--grid-gutter);
+  align-items: start;
+}
+
+.pdp-gallery { grid-column: 1 / 8; grid-row: 1; margin-left: calc(-1 * var(--bleed)); position: relative; outline: none; }
+.pdp-gallery__stage {
+  position: relative;
+  aspect-ratio: var(--ratio, 3 / 4);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.pdp-gallery__slide {
+  position: absolute; inset: 0; margin: 0;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+.pdp-gallery__slide.is-active { opacity: 1; }
+.pdp-gallery__slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+
+/* Thumbnail rail on the left, the image beside it, a round arrow on each side of the image */
+.pdp-gallery--many { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: var(--spacing-4); align-items: start; }
+.pdp-gallery__main { position: relative; min-width: 0; }
+.pdp-gallery__thumbs { display: grid; row-gap: var(--spacing-3); margin: 0; padding: 0; list-style: none; }
+.pdp-gallery__thumb {
+  display: block; width: 100%; aspect-ratio: 2 / 3; padding: 0; overflow: hidden;
+  background: var(--color-surface);
+  opacity: 0.6;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+.pdp-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pdp-gallery__thumb:hover { opacity: 1; }
+.pdp-gallery__thumb.is-active { opacity: 1; outline: 1px solid var(--color-text); outline-offset: 2px; }
+
+/* Image caption: a quiet line under the photograph, outside it ("Styled imagery for representation" on model
+   portraits, "Actual product photograph" on folded shots; render/pdp.mjs → imageKind, pdp.js swaps it with the photo).
+   Its line is always reserved, so photos without a caption (close-ups, the film) never move the layout, and the
+   arrows stay centred on the photograph (--pdp-caption-h). */
+.pdp-gallery { --pdp-caption-h: 0px; }
+.pdp-gallery.has-captions { --pdp-caption-h: calc(var(--space-xs) + 1.45 * var(--font-size-eyebrow)); }
+.pdp-gallery__caption {
+  margin-top: var(--space-xs); min-height: 1.45em;
+  font-family: var(--font-body); font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-eyebrow); line-height: 1.45; color: var(--color-text-muted); text-align: left;
+}
+.pdp-gallery__btn {
+  position: absolute; top: calc(50% - var(--pdp-caption-h) / 2); transform: translateY(-50%);
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border: 1px solid var(--color-text); border-radius: 50%;
+  background: rgba(246, 241, 234, 0.72); color: var(--color-text);
+  transition: background var(--duration-slow) var(--ease-out);
+}
+.pdp-gallery__btn--prev { left: var(--spacing-4); }
+.pdp-gallery__btn--next { right: var(--spacing-4); }
+.pdp-gallery__btn:hover { background: rgba(246, 241, 234, 0.96); }
+
+.pdp-info {
+  grid-column: 9 / 13; grid-row: 1;
+  position: sticky; top: calc(var(--header-height) + var(--spacing-6));
+  padding: var(--spacing-9) 0 var(--spacing-8);
+}
+.pdp-info__name { margin-top: var(--spacing-1); }
+.pdp-info__meaning { margin-top: var(--spacing-2); font-size: 22px; line-height: 1.2; color: var(--color-text-muted); }
+.pdp-info__descriptor { margin-top: var(--spacing-6); color: var(--color-text-secondary); }
+.pdp-info__price {
+  margin-top: var(--spacing-1);
+  font-family: var(--font-display); font-size: 20px; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.pdp-info__description { margin-top: var(--spacing-6); color: var(--color-text-secondary); max-width: 30em; }
+.pdp-info__actions { margin-top: var(--spacing-7); }
+.pdp-info__note { margin-top: var(--spacing-3); font-size: var(--font-size-caption); color: var(--color-text-muted); }
+.pdp-info__meta {
+  margin: var(--spacing-7) 0 0;
+  padding-top: var(--spacing-5);
+  border-top: 1px solid var(--color-border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4) var(--spacing-5);
+}
+.pdp-info__meta dt {
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.pdp-info__meta dd { margin: var(--spacing-1) 0 0; font-size: 14px; }
+.pdp-info__shipping { margin-top: var(--spacing-5); font-size: var(--font-size-caption); color: var(--color-text-muted); }
+
+/* ─── 02 The Saree Swatch — a small textile specimen inside the product panel ─
+   A close-up of the saree's own fabric beside a band in its colour: the same colour and uppercase
+   voice the colour chapter later uses at full-screen scale. */
+.saree-swatch {
+  display: grid; grid-template-columns: 104px 1fr;
+  margin: var(--spacing-6) 0 0;
+  max-width: 380px;
+  --mx: 0; --my: 0; /* pointer position, -1…1, set by pdp.js */
+}
+.saree-swatch__fabric { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--pc); }
+.saree-swatch__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  /* a couple of pixels of drift toward the pointer, plus the shared hover zoom */
+  transform: translate3d(calc(var(--mx) * -1.5%), calc(var(--my) * -1.5%), 0) scale(calc(var(--s) * var(--z)));
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+@media (hover: hover) {
+  .saree-swatch:hover .saree-swatch__img { --z: 1.06; }
+}
+.saree-swatch__label {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--pc); color: var(--pc-text);
+}
+/* a two-colour saree gets a narrow strip of its second colour, like a paired thread on a shade card */
+.saree-swatch__label--pair { padding-right: calc(var(--spacing-4) + 8px); }
+.saree-swatch__label--pair::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 8px; background: var(--pc2); }
+.saree-swatch__row {
+  display: flex; justify-content: space-between; gap: var(--spacing-2);
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: 0.12em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.saree-swatch__hex { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.saree-swatch__name {
+  margin-top: auto; padding-top: var(--spacing-3);
+  font-family: var(--font-display); font-weight: var(--font-weight-regular);
+  font-size: 22px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase;
+}
+.saree-swatch__pair { display: inline; margin-left: var(--spacing-1); font-size: 0.72em; text-transform: none; letter-spacing: 0; }
+.saree-swatch__meta { margin-top: var(--spacing-2); font-size: var(--font-size-caption); line-height: 1.35; }
+/* ─── 02b In detail — circular features ────────────────────
+   Circles are an approved PDP exception to the 0-radius rule (brand-guidelines.md §8b): no card,
+   border or shadow, just the crop, an uppercase heading and one line of product data. */
+.features__head { margin-bottom: var(--section-header-gap); }
+.features__grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-8) var(--grid-gutter);
+  align-items: start;
+}
+.features__grid--3 { grid-template-columns: repeat(3, 1fr); max-width: 75%; }
+.features__grid--2 { grid-template-columns: repeat(2, 1fr); max-width: 50%; }
+.feature { text-align: center; }
+.feature__media {
+  width: min(100%, 280px); aspect-ratio: 1 / 1;
+  margin: 0 auto var(--spacing-5);
+  border-radius: 50%;
+}
+@media (hover: hover) { .feature:hover .crop { --z: var(--hover-zoom); } }
+.feature__title {
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+  line-height: 1.2;
+}
+.feature__text { margin: var(--spacing-2) auto 0; max-width: 20em; color: var(--color-text-secondary); line-height: 1.5; }
+
+/* ─── 03 The drape study (fall · pallu · border) ───────── */
+.drape__head { margin-bottom: var(--section-header-gap); }
+.drape__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: var(--grid-gutter);
+  align-items: start;
+}
+.drape__item { margin: 0; position: relative; z-index: 1; }
+.drape__item figcaption { margin-top: var(--spacing-3); font-size: var(--font-size-caption); color: var(--color-text-muted); letter-spacing: 0.01em; }
+.drape__item figcaption span { color: var(--color-text); font-variant-numeric: tabular-nums; }
+.drape__media { background: var(--color-surface); }
+.drape__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.drape__item--fall { grid-column: 1 / 7; grid-row: 1 / 3; }
+.drape__item--fall .drape__media { aspect-ratio: 4 / 5; }
+.drape__item--pallu { grid-column: 8 / 12; grid-row: 1; margin-top: var(--spacing-10); }
+.drape__item--pallu .drape__media { aspect-ratio: 1 / 1; }
+/* The border overlaps the fall's lower edge: the one deliberate overlap on the page */
+.drape__item--border { grid-column: 5 / 10; grid-row: 2; align-self: end; margin-bottom: calc(-1 * var(--spacing-11)); z-index: 2; }
+.drape__item--border .drape__media { aspect-ratio: 16 / 10; box-shadow: 0 0 0 var(--spacing-3) var(--color-bg); }
+
+/* Geometric plane: one rectangle in the product colour, offset behind the fall */
+.drape__item--fall::before {
+  content: ""; position: absolute; z-index: -1;
+  top: var(--spacing-9); bottom: var(--spacing-10);
+  left: 35%; right: calc(-1 * (var(--grid-gutter) + 8.33%));
+  background: var(--pc);
+}
+.drape { padding-bottom: calc(var(--spacing-11) + var(--spacing-6)); }
+/* ─── 04 Colour chapter — pinned, scroll-driven ───────────
+   The section is tall; .chapter__sticky pins for its length. pdp.js maps scroll position to inline
+   styles on the elements themselves: the background's colour and circular clip, the text colour,
+   the disc, and transforms on the frame, images and state text. The --ch-* values below are only
+   the starting state, before the script's first frame. Nothing intercepts scrolling. */
+.chapter { position: relative; margin-top: var(--spacing-9); }
+/* the chapter leaves still filled with colour, so the photograph below follows it with no gap */
+.chapter + .unfolded { margin-top: 0; }
+.chapter__sticky { position: relative; min-height: 100svh; overflow: hidden; contain: layout paint; }
+.chapter__bg {
+  position: absolute; inset: 0;
+  background: var(--ch-bg, var(--pc));
+  clip-path: circle(var(--ch-r, 71%) at 50% 50%); /* 71% of the reference box reaches the corners */
+}
+.chapter__inner {
+  position: relative; z-index: 1;
+  min-height: 100svh;
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--grid-gutter);
+  align-items: center;
+  padding-top: var(--header-height); padding-bottom: var(--spacing-8);
+  color: var(--ch-text, var(--pc-text));
+  --col-w: calc((min(100vw, var(--container-width) + 2 * var(--page-margin)) - 2 * var(--page-margin)) * 0.5);
+}
+.chapter :focus-visible { outline-color: currentColor; }
+.chapter__count {
+  grid-column: 1 / 7; grid-row: 1; align-self: start;
+  margin-top: var(--spacing-8);
+  font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: 13px;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+}
+
+.chapter__visual {
+  grid-column: 7 / 13; grid-row: 1;
+  position: relative;
+  height: min(76svh, 860px);
+  display: flex; align-items: center; justify-content: center;
+}
+.chapter__frame {
+  position: relative; height: 100%; aspect-ratio: 4 / 5;
+  overflow: hidden;
+  clip-path: var(--ch-clip, inset(0 0 0 0 round 0));
+  background: color-mix(in srgb, var(--ch-bg, var(--pc)) 80%, #000);
+}
+.chapter__img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  will-change: transform, opacity;
+}
+.chapter__img + .chapter__img { opacity: 0; }
+/* The one dominant geometric shape: a disc in the product's second colour, or a tone of its first */
+.chapter__disc {
+  position: absolute; right: -4%; top: 2%;
+  width: 66%; aspect-ratio: 1 / 1; border-radius: 50%;
+  background: var(--ch-geo, color-mix(in srgb, var(--pc) 72%, #000));
+  will-change: transform;
+}
+
+.chapter__states { grid-column: 1 / 7; grid-row: 1; align-self: end; position: relative; height: 62%; }
+.chapter__state { position: absolute; left: 0; right: 0; bottom: 0; }
+.js .chapter__state:not(.is-active) { opacity: 0; }
+.chapter__eyebrow { color: inherit; opacity: 0.82; }
+.chapter__title {
+  margin: 0 0 var(--spacing-5) -0.04em;
+  font-family: var(--font-display); font-weight: var(--font-weight-regular);
+  text-transform: uppercase; white-space: nowrap;
+  line-height: 0.84; letter-spacing: -0.045em;
+  font-size: min(11rem, calc(var(--col-w) / (var(--chars) * 0.6)));
+}
+.chapter__copy {
+  font-family: var(--font-display); font-size: var(--font-size-h3); line-height: 1.3;
+  letter-spacing: -0.01em; max-width: 24em;
+}
+.chapter__chips { margin-top: var(--spacing-6); display: flex; flex-wrap: wrap; gap: var(--spacing-3) var(--spacing-6); font-size: 13px; }
+.chapter__chips li { display: flex; align-items: center; gap: var(--spacing-2); }
+.chapter__chip { width: 18px; height: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+.chapter__hex { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: var(--font-size-caption); letter-spacing: 0.04em; opacity: 0.85; }
+
+/* Scroll length: only applied when JS is running, so without JS it is a normal colour section */
+.js .chapter { height: 440vh; --ch-r: 0%; } /* starts closed; pdp.js then sets the clip on .chapter__bg itself */
+.js .chapter__sticky { position: sticky; top: 0; height: 100svh; }
+.js .chapter__inner { opacity: 0; }
+/* ─── 06 Product details ───────────────────────────────── */
+/* "The Saree, Unfolded": the saree's own photograph edge to edge, the heading top-left and the
+   product data as annotations lower-right. Two corner scrims carry the text; the diagonal between
+   them is left untouched so the cloth reads at full colour. The photograph shifts a few percent
+   with the scroll (pdp.js sets --shift; off under reduced motion). */
+.unfolded {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-top: var(--section-spacing);
+  background: var(--pc); color: var(--color-ivory);
+  text-shadow: 0 0 28px rgba(31, 26, 22, 0.45); /* a soft halo, for pale silk under the type */
+}
+.unfolded :focus-visible { outline-color: var(--color-ivory); }
+.unfolded__media {
+  position: absolute; inset: -7% 0; z-index: -2;
+  translate: 0 calc(var(--shift, 0) * 6%);
+  will-change: translate;
+}
+.unfolded__media picture { display: block; width: 100%; height: 100%; }
+.unfolded__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.unfolded__scrim {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 62% 78% at 0% 0%, rgba(31, 26, 22, 0.88) 0%, rgba(31, 26, 22, 0.66) 46%, rgba(31, 26, 22, 0) 100%),
+    radial-gradient(ellipse 70% 96% at 100% 100%, rgba(31, 26, 22, 0.92) 0%, rgba(31, 26, 22, 0.74) 50%, rgba(31, 26, 22, 0) 100%);
+}
+.unfolded__inner {
+  min-height: min(94svh, 880px);
+  display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr auto;
+  column-gap: var(--grid-gutter);
+  padding-top: var(--spacing-10); padding-bottom: var(--spacing-9);
+}
+.unfolded__head { grid-column: 1 / 8; grid-row: 1; }
+.unfolded__eyebrow { color: inherit; opacity: 0.85; margin-bottom: var(--spacing-4); }
+.unfolded__title {
+  max-width: 6em; margin-left: -0.04em;
+  font-family: var(--font-display); font-weight: var(--font-weight-regular);
+  font-size: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
+  line-height: 0.94; letter-spacing: -0.035em;
+}
+.unfolded__body { grid-column: 8 / 13; grid-row: 3; align-self: end; }
+
+.spec { margin: 0; }
+.spec__row {
+  display: grid; grid-template-columns: 9.5em 1fr; column-gap: var(--spacing-4); align-items: baseline;
+  padding: var(--spacing-3) 0;
+  border-top: 1px solid rgba(246, 241, 234, 0.42);
+}
+.spec__row dt {
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+}
+.spec__row dt span { display: inline-block; width: 2.4em; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.spec__row dd {
+  margin: 0;
+  font-family: var(--font-display); font-size: var(--font-size-h3); line-height: 1.25; letter-spacing: -0.01em;
+}
+
+/* The accordion sits under the annotations, on the photograph, in the same hairlines */
+.unfolded .accordion { margin-top: 0; }
+.unfolded .accordion__item,
+.unfolded .accordion__item:last-child { border-color: rgba(246, 241, 234, 0.42); }
+.unfolded .accordion__summary {
+  min-height: 52px;
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+}
+.unfolded .accordion__summary::after { font-size: 16px; letter-spacing: 0; }
+.unfolded .accordion__panel { color: inherit; }
+
+.accordion { margin-top: var(--spacing-8); }
+.accordion__item { border-top: 1px solid var(--color-border); }
+.accordion__item:last-child { border-bottom: 1px solid var(--color-border); }
+.accordion__summary {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 56px; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: 15px;
+}
+.accordion__summary::-webkit-details-marker { display: none; }
+.accordion__summary::after { content: "+"; font-size: 18px; font-weight: 400; }
+.accordion__item[open] .accordion__summary::after { content: "–"; }
+.accordion__panel { padding-bottom: var(--spacing-5); color: var(--color-text-secondary); max-width: 36em; }
+
+/* ─── 07 Style it ──────────────────────────────────────── */
+.style-it__grid { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: var(--grid-gutter); }
+.style-it__grid--1 { grid-auto-columns: minmax(0, 50%); }
+.style-it__look { margin: 0; }
+.style-it__look figcaption {
+  margin-top: var(--spacing-3);
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+}
+
+/* ─── 08 Related ───────────────────────────────────────── */
+.related { padding-bottom: var(--spacing-6); }
+
+/* ─── Buy bar: once the main Add to bag button scrolls out of view (and until the footer), a slim bar along the
+   bottom keeps the saree's photo, name, price and Add to bag in reach. Every screen size. ─ */
+.pdp-buybar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-xs) var(--page-margin) calc(var(--space-xs) + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  box-shadow: 0 -1px 0 var(--color-border);
+  transform: translateY(100%);
+  transition: transform var(--duration-base) var(--ease-in-out);
+}
+.pdp-buybar.is-visible { transform: none; }
+.pdp-buybar__thumb { flex: none; width: 40px; aspect-ratio: 3 / 4; height: auto; object-fit: cover; }
+.pdp-buybar__info { display: grid; min-width: 0; margin-right: auto; }
+.pdp-buybar__name { font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-product); }
+.pdp-buybar__price { font-size: var(--font-size-caption); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.pdp-buybar .button { min-width: 150px; }
+/* No room is reserved under the page for the bar: it hides as soon as the footer comes into view (pdp.js), so the
+   footer always sits flush with the bottom of the page. */
+@media (min-width: 1024px) {
+  .pdp-buybar { gap: var(--space-md); }
+  .pdp-buybar__thumb { width: 48px; }
+  .pdp-buybar .button { min-width: 220px; }
+}
+@media (prefers-reduced-motion: reduce) { .pdp-buybar { transition: none; } }
+
+/* ─── 404 ──────────────────────────────────────────────── */
+.pdp-404 { padding: var(--spacing-12) var(--page-margin) var(--spacing-11); }
+.pdp-404 .link { margin-top: var(--spacing-5); }
+
+/* ─── Laptop ≤1279 ─────────────────────────────────────── */
+@media (max-width: 1279px) {
+  .pdp-info { grid-column: 8 / 13; padding-left: var(--spacing-5); }
+}
+
+/* ─── Tablet ≤1023 ─────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .drape__grid { grid-template-columns: repeat(8, 1fr); }
+  .drape__item--fall { grid-column: 1 / 6; }
+  .drape__item--pallu { grid-column: 6 / 9; margin-top: var(--spacing-9); }
+  .drape__item--border { grid-column: 3 / 8; margin-bottom: calc(-1 * var(--spacing-10)); }
+  .pdp-hero { grid-template-columns: minmax(0, 1fr); }
+  .pdp-gallery { grid-column: 1; grid-row: auto; margin: 0 calc(-1 * var(--page-margin)); }
+  .pdp-gallery__stage { aspect-ratio: auto; }
+
+  /* swipe gallery */
+  .pdp-gallery__stage {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .pdp-gallery__stage::-webkit-scrollbar { display: none; }
+  .pdp-gallery__slide { position: relative; inset: auto; flex: 0 0 100%; aspect-ratio: var(--ratio, 3 / 4); opacity: 1; scroll-snap-align: start; }
+  .pdp-gallery__btn { display: none; }
+  @media (max-width: 767px) { .pdp-gallery__caption { padding-inline: var(--page-margin); } } /* phone: the photos run edge to edge; the caption keeps the page margin (tablet: it starts at the photo) */
+  /* the rail becomes a row of thumbnails under the swipe gallery */
+  /* stretch: the desktop rule's align-items: start would shrink the photo to its content (half width with two photos) */
+  .pdp-gallery--many { display: flex; flex-direction: column; align-items: stretch; }
+  /* the strip scrolls sideways when the thumbnails outgrow a small phone, instead of widening the page */
+  .pdp-gallery__thumbs { order: 2; display: flex; gap: var(--spacing-3); padding: var(--spacing-4) var(--page-margin) 0; overflow-x: auto; scrollbar-width: none; max-width: 100%; min-width: 0; }
+  .pdp-gallery__thumbs::-webkit-scrollbar { display: none; }
+  .pdp-gallery__thumbs li { flex: 0 0 56px; }
+
+  .pdp-info { grid-column: 1; grid-row: auto; position: static; padding: var(--spacing-7) 0 0; }
+  .pdp-info__meta { grid-template-columns: repeat(4, auto); justify-content: start; column-gap: var(--spacing-7); }
+
+
+
+  /* Chapter: image on top, text below; shorter scroll, gentler movement (set in pdp.js) */
+  .js .chapter { height: 360svh; }
+  .chapter__inner {
+    grid-template-columns: 1fr; grid-template-rows: auto 1fr auto;
+    align-items: start; row-gap: var(--spacing-5);
+    padding-top: calc(var(--header-height) + var(--spacing-4)); padding-bottom: calc(72px + var(--spacing-5));
+    --col-w: calc(100vw - 2 * var(--page-margin));
+  }
+  .chapter__count { grid-column: 1; grid-row: 1; margin-top: 0; }
+  .chapter__visual { grid-column: 1; grid-row: 2; height: 100%; max-height: 52svh; align-self: stretch; }
+  .chapter__states { grid-column: 1; grid-row: 3; height: 30svh; min-height: 200px; align-self: end; }
+  .chapter__title { font-size: min(8rem, calc(var(--col-w) / (var(--chars) * 0.6))); margin-bottom: var(--spacing-3); }
+
+
+  .unfolded__head { grid-column: 1 / -1; }
+  .unfolded__body { grid-column: 5 / 13; }
+  /* narrower screens: the lower scrim reaches further across, under the whole annotation block */
+  .unfolded__scrim {
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 0%, rgba(31, 26, 22, 0.88) 0%, rgba(31, 26, 22, 0.66) 46%, rgba(31, 26, 22, 0) 100%),
+      radial-gradient(ellipse 120% 78% at 100% 100%, rgba(31, 26, 22, 0.92) 0%, rgba(31, 26, 22, 0.78) 52%, rgba(31, 26, 22, 0) 100%);
+  }
+
+  .style-it__grid { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: var(--spacing-6); }
+
+}
+
+/* ─── Mobile ≤767 ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* Drape: the fall full-bleed, then the pallu and border as a staggered pair */
+  .drape__grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; row-gap: var(--spacing-7); }
+  .drape__item--fall::before { display: none; }
+  .drape__item--fall { grid-column: 1 / -1; grid-row: auto; margin: 0 calc(-1 * var(--page-margin)); }
+  .drape__item--fall figcaption { padding: 0 var(--page-margin); }
+  .drape__item--pallu { grid-column: 1; grid-row: auto; margin-top: 0; }
+  .drape__item--border { grid-column: 2; grid-row: auto; margin: var(--spacing-9) 0 0; align-self: auto; }
+  .drape__item--border .drape__media { aspect-ratio: 1 / 1; box-shadow: none; }
+  .drape { padding-bottom: 0; }
+  .pdp-info__meta { grid-template-columns: 1fr 1fr; }
+
+  .chapter__copy { font-size: var(--font-size-body-lg); }
+  .chapter__chips { margin-top: var(--spacing-4); }
+  .chapter__disc { width: 74%; right: -10%; }
+
+  /* Unfolded on a phone: the photograph fills the screen, heading at the top, annotations at the bottom */
+  .unfolded__inner { display: flex; flex-direction: column; min-height: 118svh; padding-top: var(--spacing-9); padding-bottom: var(--spacing-8); }
+  .unfolded__body { margin-top: auto; align-self: stretch; }
+  .unfolded__media img { object-position: var(--pos-m, var(--pos, 50% 50%)); }
+  .unfolded__scrim {
+    background:
+      linear-gradient(to bottom, rgba(31, 26, 22, 0.74) 0%, rgba(31, 26, 22, 0.42) 20%, rgba(31, 26, 22, 0) 36%),
+      linear-gradient(to top, rgba(31, 26, 22, 0.88) 0%, rgba(31, 26, 22, 0.66) 30%, rgba(31, 26, 22, 0) 54%);
+  }
+  .spec__row { grid-template-columns: 8.5em 1fr; }
+  .spec__row dd { font-size: 17px; }
+
+}
+
+/* ═══ Compact product photography ══════════════════════════════
+   The gallery is a fixed 4:5 frame, about 40% of the page, cropped onto the saree (images[].focus).
+   The "on the body" images are a small staggered row instead of a full-width spread. */
+.pdp-gallery__slide img { object-position: 50% 50%; }
+@media (min-width: 1024px) {
+  .pdp-hero { padding-top: var(--spacing-7); }
+  .pdp-gallery { grid-column: 1 / 8; margin-left: 0; }
+  .pdp-gallery:not(.pdp-gallery--many) { grid-column: 2 / 8; }
+  /* The image fills the whole column beside the rail and nearly the full screen height */
+  /* A 3:4 portrait frame the full width of the column: tall enough to show the whole figure, head to hem */
+  .pdp-gallery__stage { aspect-ratio: 3 / 4; height: auto; }
+  .pdp-gallery__thumb { aspect-ratio: 3 / 4; }
+  .pdp-info { padding-top: var(--spacing-5); }
+
+  .drape__grid { grid-template-rows: auto; }
+  .drape__item--fall { grid-column: 2 / 6; grid-row: 1; }
+  .drape__item--pallu { grid-column: 7 / 10; grid-row: 1; margin-top: var(--spacing-9); }
+  .drape__item--border { grid-column: 10 / 13; grid-row: 1; align-self: start; margin: var(--spacing-11) 0 0; }
+  .drape__item--border .drape__media { aspect-ratio: 1 / 1; box-shadow: none; }
+  .drape__item--fall::before { top: var(--spacing-8); bottom: var(--spacing-8); left: 45%; right: -12%; }
+  .drape { padding-bottom: 0; }
+}
+
+/* ─── In detail: two circles per row on tablet and phone ─── */
+@media (max-width: 1023px) {
+  .features__grid, .features__grid--3, .features__grid--2 { grid-template-columns: 1fr 1fr; max-width: none; row-gap: var(--spacing-7); }
+  .feature__media { width: min(100%, 240px); margin-bottom: var(--spacing-4); }
+}
+@media (max-width: 767px) {
+  .features__grid, .features__grid--3, .features__grid--2 { row-gap: var(--spacing-6); }
+  .feature__text { font-size: var(--font-size-body); }
+}
+
+@media (prefers-reduced-motion: reduce) { .unfolded__media { inset: 0; translate: none; } }
+
+/* ═══ "A closer look" — campaign treatment ══════════════════════
+   Overrides the earlier "Saree, Unfolded" layout: a smaller heading, the attributes as a borderless
+   2 × 2 grid in the lower right, shipping as an inline accordion, and lighter scrims so the cloth leads.
+   Hierarchy comes from type, space and alignment only: no rules, numbers, cards or icons. */
+.unfolded { text-shadow: 0 0 24px rgba(31, 26, 22, 0.5); }
+.unfolded__scrim {
+  background:
+    radial-gradient(ellipse 52% 60% at 0% 0%, rgba(31, 26, 22, 0.7) 0%, rgba(31, 26, 22, 0.4) 48%, rgba(31, 26, 22, 0) 100%),
+    radial-gradient(ellipse 60% 72% at 100% 100%, rgba(31, 26, 22, 0.8) 0%, rgba(31, 26, 22, 0.52) 50%, rgba(31, 26, 22, 0) 100%);
+}
+.unfolded__inner { min-height: min(92svh, 860px); padding-top: var(--spacing-9); padding-bottom: var(--spacing-9); }
+.unfolded__head { grid-column: 1 / 7; }
+.unfolded__eyebrow { opacity: 0.8; margin-bottom: var(--spacing-3); }
+.unfolded__title {
+  max-width: 9em; margin-left: -0.03em;
+  font-size: clamp(1.9rem, 1.15rem + 3.1vw, 4.1rem); /* about 35% smaller than before */
+  line-height: 1; letter-spacing: -0.03em;
+}
+.unfolded__body { grid-column: 8 / 13; }
+
+.closer {
+  margin: 0;
+  display: grid; grid-template-columns: 1fr 1fr;
+  column-gap: var(--spacing-8); row-gap: var(--spacing-8);
+  align-items: start;
+}
+.closer__item dt {
+  margin-bottom: var(--spacing-2);
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+  line-height: 1.2; opacity: 0.72;
+}
+.closer__item dd {
+  margin: 0;
+  font-family: var(--font-display); font-size: var(--font-size-h3); line-height: 1.3; letter-spacing: -0.01em;
+}
+/* Shipping: a real disclosure, in the same type as the other values */
+.closer__more summary {
+  display: inline-flex; align-items: baseline; gap: 0.4em;
+  list-style: none; cursor: pointer;
+  /* a tall hit area without moving the baseline off the grid */
+  padding: 12px 0; margin: -12px 0;
+}
+.closer__more summary::-webkit-details-marker { display: none; }
+.closer__more summary::after { content: "+"; }
+.closer__more[open] summary::after { content: "–"; }
+.closer__more summary:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.closer__panel { margin-top: var(--spacing-3); font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: 0; }
+.closer__panel p + p { margin-top: var(--spacing-2); }
+.closer__panel span { opacity: 0.72; }
+
+@media (max-width: 1023px) {
+  .unfolded__body { grid-column: 4 / 13; }
+  .closer { column-gap: var(--spacing-7); row-gap: var(--spacing-7); }
+}
+@media (max-width: 767px) {
+  /* Heading at the top, details at the bottom: the middle of the photograph stays clear */
+  .unfolded__inner { min-height: 100svh; padding-top: var(--spacing-8); padding-bottom: var(--spacing-8); }
+  .unfolded__scrim {
+    background:
+      linear-gradient(to bottom, rgba(31, 26, 22, 0.66) 0%, rgba(31, 26, 22, 0) 30%),
+      linear-gradient(to top, rgba(31, 26, 22, 0.84) 0%, rgba(31, 26, 22, 0.5) 30%, rgba(31, 26, 22, 0) 52%);
+  }
+  .closer { column-gap: var(--spacing-5); row-gap: var(--spacing-6); }
+  .closer__item dd { font-size: 16px; }
+}
+
+/* ═══ Chapter → "A closer look": no empty page between them ═════
+   The photo section is pulled up under the chapter's last screen, and pdp.js holds it at the top of the
+   screen while the chapter is pinned. The closing circle then uncovers the photograph itself, and
+   scrolling back up the circle opens over it. Only applied when pdp.js is running the chapter. */
+.has-chapter-reveal .chapter { z-index: 2; }
+.has-chapter-reveal .chapter + .unfolded { position: relative; z-index: 1; margin-top: -100svh; will-change: transform; }
+.has-chapter-reveal .chapter + .unfolded .unfolded__inner { min-height: 100svh; }
+
+/* ═══ Saree video — in the gallery and in the product panel ═══════════════════
+   Gallery: the reel is the last item in the vertical strip (a thumbnail with a play badge); choosing it
+   plays the video in the main frame, muted, with a sound toggle. Panel: a film card takes the Saree
+   Swatch's place. Both only appear when the saree has its own video. */
+.pdp-gallery__slide--video { background: var(--color-ink); }
+.pdp-gallery__video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pdp-gallery__sound {
+  position: absolute; right: var(--spacing-4); bottom: var(--spacing-4);
+  min-height: 36px; padding: 0 var(--spacing-4); border-radius: var(--radius-full);
+  background: rgba(31, 26, 22, 0.55); color: var(--color-ivory);
+  font-family: var(--font-display); font-weight: var(--font-weight-medium); font-size: 12px; letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+}
+.pdp-gallery__sound[aria-pressed="true"] { background: var(--color-ivory); color: var(--color-ink); }
+.pdp-gallery__thumb--video { position: relative; }
+.pdp-gallery__thumb-play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(246, 241, 234, 0.92); color: var(--color-ink);
+  box-shadow: 0 0 0 4px rgba(246, 241, 234, 0.28);
+}
+.pdp-gallery__thumb--video.is-active .pdp-gallery__thumb-play { opacity: 0; }
+
+/* Video card — 9:16, rounded, controls only on hover (or tap) */
+.video-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: var(--spacing-7) 0 0; width: 100%; max-width: 320px; aspect-ratio: 9 / 16;
+  border-radius: 16px; background: var(--color-ink);
+}
+.video-card__video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+.video-card__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 38%, transparent 62%);
+  opacity: 0; transition: opacity 300ms var(--ease-out);
+}
+.video-card__bar {
+  position: absolute; left: 14px; right: 14px; bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+.video-card__right { display: flex; align-items: center; gap: 6px; }
+.video-card__glass {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 30px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: #fff; font-family: var(--font-body); font-size: var(--font-size-caption); font-weight: var(--font-weight-regular); line-height: 1; letter-spacing: 0.02em;
+}
+.video-card__time { font-variant-numeric: tabular-nums; }
+.video-card__full { padding: 0; width: 30px; justify-content: center; }
+button.video-card__glass { cursor: pointer; transition: background-color 200ms var(--ease-out); }
+button.video-card__glass:hover { background: rgba(255, 255, 255, 0.28); }
+/* revealed on hover, on keyboard focus, and after a tap on touch screens */
+.video-card:hover .video-card__video, .video-card.is-revealed .video-card__video { transform: scale(1.05); }
+.video-card:hover .video-card__shade, .video-card:focus-within .video-card__shade, .video-card.is-revealed .video-card__shade { opacity: 1; }
+.video-card:hover .video-card__bar, .video-card:focus-within .video-card__bar, .video-card.is-revealed .video-card__bar { opacity: 1; transform: none; }
+.video-card:focus-within :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.video-card:fullscreen { max-width: none; border-radius: 0; }
+.video-card:fullscreen .video-card__video { object-fit: contain; transform: none; }
+@media (max-width: 1023px) { .video-card { max-width: 360px; } }
+@media (prefers-reduced-motion: reduce) { .video-card__video, .video-card__bar { transition: none; } .video-card:hover .video-card__video { transform: none; } }
+
+/* colour chips beside the Colour value */
+.pdp-info__chips { display: flex; gap: 6px; margin-top: 8px; }
+.pdp-info__chip { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+
+.pdp-reel-dialog {
+  padding: 0; border: 0; background: transparent; overflow: visible;
+  width: min(92vw, calc(88svh * 9 / 16)); max-width: none; max-height: none;
+}
+.pdp-reel-dialog::backdrop { background: rgba(31, 26, 22, 0.82); }
+.pdp-reel-dialog__video { display: block; width: 100%; height: auto; max-height: 88svh; background: var(--color-ink); border-radius: var(--radius-sm); }
+.pdp-reel-dialog__close {
+  position: absolute; top: 0; right: -52px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--color-bg); color: var(--color-text); font-size: 20px;
+}
+@media (max-width: 767px) {
+  .pdp-reel-dialog__close { right: 8px; top: 8px; }
+}
+
+/* ═══ The drape in motion — full-width editorial feature ═════════════════════
+   The saree's own frame, blurred and vignetted, behind a two-panel card: the reel in a white frame,
+   an editorial note on ivory. (The card's shadow and rounded corners are a deliberate exception to the
+   no-shadow rule in the guidelines, as requested.) */
+.motion {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: var(--spacing-10) 0; padding: var(--spacing-11) var(--page-margin);
+  background: var(--color-ink);
+}
+.motion__backdrop {
+  position: absolute; inset: -40px; z-index: -1;
+  background: var(--motion-bg) center / cover no-repeat;
+  filter: blur(28px) saturate(0.9) brightness(0.62);
+  transform: scale(1.08);
+}
+.motion__backdrop::after { /* light vignette */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(23, 23, 23, 0.1) 0%, rgba(23, 23, 23, 0.55) 100%);
+}
+.motion__card {
+  display: grid; grid-template-columns: 1fr 1fr;
+  max-width: 56rem; margin: 0 auto;
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+}
+.motion__frame { display: flex; align-items: center; justify-content: center; padding: 16px; background: #fff; }
+.video-card--framed { margin: 0; max-width: none; width: 100%; border-radius: 8px; }
+.motion__text {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  gap: var(--spacing-5);
+  padding: clamp(32px, 2rem + 3vw, 64px);
+  background: #FAF8F5; color: var(--color-text);
+}
+.motion__title {
+  font-family: var(--font-accent); font-style: normal; font-weight: 400;
+  font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem); line-height: 1.1;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.motion__motif { color: var(--color-text-muted); line-height: 0; }
+.motion__body {
+  max-width: 24em; margin: 0;
+  font-family: var(--font-accent); font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem); line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+.motion__cta {
+  margin-top: var(--spacing-2); min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - 10px) / 0 1px;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+.motion__cta span { display: inline-block; transition: transform var(--duration-base) var(--ease-out); }
+.motion__cta:hover { background-size: 100% 1px; }
+.motion__cta:hover span { transform: translateX(4px); }
+
+@media (max-width: 767px) {
+  .motion { padding: var(--spacing-9) var(--page-margin); margin: var(--spacing-8) 0; }
+  .motion__card { grid-template-columns: 1fr; }
+  .motion__frame { padding: 12px; }
+  .video-card--framed { max-width: 360px; margin: 0 auto; }
+}
+
+/* Drape in motion — compact: the video is sized by height so the whole card fits on one screen */
+.motion { padding: var(--spacing-9) var(--page-margin); margin: var(--spacing-9) 0; }
+.motion__card { --mh: min(70svh, 560px); grid-template-columns: auto 1fr; max-width: 52rem; }
+.motion__frame { padding: 12px; }
+.motion .video-card--framed { height: var(--mh); width: auto; aspect-ratio: 9 / 16; }
+.motion__text { gap: var(--spacing-4); padding: clamp(28px, 1.5rem + 2.5vw, 56px); }
+.motion__title { font-size: clamp(1.4rem, 1rem + 1.1vw, 2rem); }
+.motion__body { font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); }
+@media (max-width: 767px) {
+  .motion__card { grid-template-columns: 1fr; }
+  .motion .video-card--framed { height: min(62svh, 520px); }
+}
+
+/* ─── Product page density ─────────────────────────────────
+   The default section rhythm (up to 160px) left long empty stretches between sections here.
+   Product pages now run at the homepage's tighter rhythm; scoped to .pdp so nothing else moves. */
+/* (product pages use the site-wide --section-spacing in tokens.css) */
+/* the film panel already ends with its own margin, so the detail circles start straight after it */
+.motion + .features { padding-top: 0; }
+
+/* ═══ "A closer look" holds still while it is read ═══════════════
+   The section is taller than the screen and its content is pinned inside it: once it fills the screen it
+   stays put for about another screen of scrolling (--hold), then the page carries on. Scrolling is never
+   intercepted; the hold is just extra scroll distance. Applied only when the script runs. */
+.unfolded__pin { position: relative; isolation: isolate; overflow: hidden; }
+.js .unfolded { --hold: 110svh; overflow: visible; height: calc(100svh + var(--hold)); }
+.js .unfolded__pin { position: sticky; top: 0; height: 100svh; }
+.js .unfolded .unfolded__inner { min-height: 100svh; height: 100svh; padding-top: calc(var(--header-height) + var(--spacing-7)); } /* clear of the pinned header */
+@media (max-width: 767px) { .js .unfolded { --hold: 80svh; } }
+
+/* ═══ Whole photographs: never cropped ═══════════════════════
+   The frame takes the main photograph's own proportions (--ratio, set by render/pdp.mjs), and the
+   portraits and laid-flat shots are fitted inside it whole, at their full resolution. A second portrait of
+   a different shape sits whole inside the same frame on the Stone background. Only the close-up views (the
+   border, the fabric) are deliberate crops. */
+.pdp-gallery__stage { aspect-ratio: var(--ratio, 3 / 4); }
+.pdp-gallery__slide--whole img { object-fit: contain; object-position: 50% 50%; transform: none; }
+/* Model photos with a frame (render/pdp.mjs): the photo is placed so its 3:4 window fills the slide, cropping away
+   backdrop around the model and the saree. --fw is the photo's width, --fx / --fy its offset, as shares of the slide. */
+.pdp-gallery__slide--framed img.crop {
+  position: absolute; left: var(--fx); top: var(--fy); width: var(--fw); height: auto; max-width: none;
+  object-fit: fill; transform: none;
+}
+/* each slide clips its own image, so a zoomed close-up can't spill over its neighbour in the phone swipe row */
+.pdp-gallery__slide { overflow: hidden; }
+
+/* ═══ Colour choice: one print in several colours ═════════════
+   Under the price. An eyebrow label with the chosen colour's name, then one square swatch per colour: 2px corners
+   (buttons, §12.11), a hairline edge so pale colours read on Ivory, and an Ink outline on the chosen one.
+   Each chip is a 44px target around a 32px swatch. */
+.pdp-colours { margin-top: var(--spacing-5); }
+.pdp-colours__label { display: flex; align-items: baseline; gap: var(--spacing-3); }
+.pdp-colours__eyebrow {
+  font-family: var(--font-display); font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.pdp-colours__name { font-size: var(--font-size-body); color: var(--color-text); }
+.pdp-colours__list { display: flex; flex-wrap: wrap; gap: var(--spacing-1); margin: var(--spacing-2) 0 0 -6px; padding: 0; list-style: none; }
+.pdp-colours__chip {
+  position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.pdp-colours__chip::before {
+  content: ""; position: absolute; inset: 6px; border-radius: var(--radius-sm);
+  background: var(--chip); box-shadow: inset 0 0 0 1px rgba(31, 26, 22, 0.14);
+}
+.pdp-colours__chip::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 3px;
+  box-shadow: 0 0 0 1px transparent; transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+.pdp-colours__chip:hover::after { box-shadow: 0 0 0 1px var(--color-border-strong); }
+.pdp-colours__chip[aria-checked="true"]::after,
+.pdp-colours__chip[aria-current="page"]::after { box-shadow: 0 0 0 1px var(--color-ink); }
+a.pdp-colours__chip { display: block; } /* colour siblings: each chip links to that saree's own page */
+/* Tighter under the price (client, 20 Nov 2026: too much space): the chips' 44px targets already pad the swatches. */
+.pdp-info .pdp-colours { margin-top: var(--space-sm); }
+.pdp-info .pdp-colours__list { margin-top: 0; }
+.pdp-info .pdp-colours + .pdp-info__description { margin-top: var(--space-xs); }
+.pdp-colours__chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.pdp-colours__note { margin-top: var(--spacing-1); font-size: var(--font-size-caption); line-height: var(--line-height-caption); color: var(--color-text-muted); }
+@media (prefers-reduced-motion: reduce) { .pdp-colours__chip::after { transition: none; } }
+
+/* ═══ PDP layout: thumbnail rail + main image, sticky details ════════
+   Desktop (≥1024), after houseofmasaba.com's product page: a narrow vertical rail of every view (model shots,
+   close-ups, the border, the folded or laid-flat shot, the film) on the left, ONE main photograph beside it (--pdp-photo-w,
+   up to 660px; arrows and thumbnails change it) and the details (up to 560px), centred together as one group. Model
+   photos are cropped to 3:4 around the model and the saree (images[].frame). Both columns are sticky: whichever is
+   shorter (usually the photograph) holds still beside the other while the page scrolls, and because both live in
+   .pdp-hero it stops where the row ends. Past the main Add to bag button, the buy bar keeps the photo, name, price and
+   Add to bag pinned to the bottom of the screen. Tablet (768–1023): the same rail + photograph side by side, the
+   photograph no taller than about three-quarters of the screen, details below. Phone (≤767): full-width swipe
+   gallery with a horizontal thumbnail strip under it, details below. Spacing uses the scale in tokens.css. */
+.pdp { --pdp-sticky-top: calc(var(--header-height) + var(--space-md)); }
+@media (min-width: 1024px) {
+  /* Main photograph width (--pdp-photo-w): the larger of "fits the screen height" and 36% of the window, never over
+     660px, so it stays generous on short laptop screens. --pdp-stage-h is the height that gives (from the frame shape).
+     The gallery and the details are one centred group, so the space is shared evenly on both sides. */
+  .pdp {
+    --pdp-photo-h: clamp(440px, calc(100svh - var(--announcement-height) - var(--header-height) - var(--space-md) - var(--space-lg)), 880px);
+    --pdp-rail-w: clamp(64px, 5.5vw, 88px);
+    /* ...and never so wide that the details drop below 360px (window − gutters − rail − gaps − scrollbar) */
+    --pdp-photo-w: min(660px, max(calc(var(--pdp-photo-h) * var(--ratio-n, 0.75)), 36vw),
+      calc(100vw - 2 * var(--page-margin) - var(--pdp-rail-w) - var(--space-md) - var(--space-3xl) - 360px - 20px));
+  }
+  .pdp-gallery { --pdp-stage-h: calc(var(--pdp-photo-w) / var(--ratio-n, 0.75)); }
+  .pdp-hero {
+    grid-template-columns: auto minmax(360px, 560px);
+    justify-content: center;
+    column-gap: var(--space-3xl);
+    padding-top: var(--space-md);
+    align-items: start;
+  }
+  /* Both columns are sticky; in a shared row only the shorter one moves. The details are usually longer, so the
+     photograph holds still beside them while they are read. If the photograph is taller than the screen, it sticks by
+     its bottom edge (a negative top), so the whole picture has been seen before it holds. */
+  .pdp-gallery, .pdp-gallery:not(.pdp-gallery--many) {
+    grid-column: 1; grid-row: 1; margin: 0;
+    position: sticky; top: min(var(--pdp-sticky-top), calc(100svh - var(--pdp-stage-h) - var(--pdp-caption-h) - var(--space-md))); align-self: start;
+  }
+  .pdp-gallery--many {
+    display: grid; grid-template-columns: var(--pdp-rail-w) var(--pdp-photo-w);
+    column-gap: var(--space-md); align-items: start;
+  }
+  .pdp-gallery__thumbs {
+    position: sticky; top: var(--pdp-sticky-top); align-self: start;
+    display: flex; flex-direction: column; gap: var(--space-xs);
+    max-height: calc(100svh - var(--pdp-sticky-top) - var(--space-md));
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    padding: 3px; margin: -3px; /* room for the chosen thumbnail's outline inside the scroll box */
+  }
+  .pdp-gallery__thumbs::-webkit-scrollbar { display: none; }
+  .pdp-gallery__thumbs li { flex: none; }
+  .pdp-gallery__thumb { aspect-ratio: 3 / 4; }
+  .pdp-gallery__main { width: var(--pdp-photo-w); }
+  .pdp-gallery__thumbs { position: static; max-height: var(--pdp-stage-h); } /* the rail moves with the photograph */
+  .pdp-gallery__stage { width: 100%; height: auto; max-height: none; aspect-ratio: var(--ratio, 3 / 4); }
+
+  .pdp-info {
+    grid-column: 2; grid-row: 1;
+    position: sticky; top: var(--pdp-sticky-top); align-self: start;
+    padding: var(--space-xs) 0 var(--space-xl);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pdp-hero { padding-top: var(--space-md); }
+  .pdp-gallery { margin: 0; }
+  .pdp-gallery--many {
+    display: grid; grid-template-columns: 64px minmax(0, calc(76svh * var(--ratio-n, 0.75)));
+    column-gap: var(--space-sm); justify-content: center; align-items: start;
+  }
+  .pdp-gallery:not(.pdp-gallery--many) .pdp-gallery__main { width: min(100%, calc(76svh * var(--ratio-n, 0.75))); margin-inline: auto; }
+  .pdp-gallery__thumbs {
+    order: 0; position: relative; flex-direction: column; gap: var(--space-xs);
+    padding: 3px; margin: -3px; max-width: none; max-height: 76svh; overflow-x: hidden; overflow-y: auto;
+  }
+  .pdp-gallery__thumbs li { flex: none; }
+  .pdp-gallery__thumb { aspect-ratio: 3 / 4; }
+  .pdp-gallery__stage { display: block; overflow: hidden; scroll-snap-type: none; aspect-ratio: var(--ratio, 3 / 4); }
+  .pdp-gallery__slide { position: absolute; inset: 0; flex: none; opacity: 0; scroll-snap-align: none; aspect-ratio: auto; }
+  .pdp-gallery__slide.is-active { opacity: 1; }
+  .pdp-gallery__btn { display: grid; width: 44px; height: 44px; }
+  .pdp-info { padding-top: var(--space-xl); }
+}
+
+/* ═══ Details panel rhythm ══════════════════════════════════════
+   One spacing scale through the panel (tokens.css), tighter than before so more of it sits beside the photograph:
+   tight steps inside a group (name → meaning, descriptor → price), --space-md between groups, --space-lg before
+   the call to action and the details list. Nothing is removed or restyled. The assurance rows are text, not
+   controls, so they no longer need a 44px touch height. */
+.pdp-info__name { margin-top: var(--space-2xs); }
+.pdp-info__meaning { margin-top: var(--space-2xs); }
+.pdp-info__descriptor { margin-top: var(--space-md); }
+.pdp-info__price { margin-top: var(--space-2xs); }
+.pdp-colours { margin-top: var(--space-md); }
+.pdp-info__description { margin-top: var(--space-md); }
+/* products.json → notes[]: a short notice under the description (Airavat's custom colour option, client 23 Dec 2026).
+   Label Inter Tight 500 in ink over Inter 400 secondary: weight and colour make the hierarchy, never size. */
+.pdp-info__notice { margin-top: var(--space-sm); max-width: 30em; font-size: var(--font-size-body); line-height: var(--line-height-body, 1.6); color: var(--color-text-secondary); }
+.pdp-info__notice-label { font-family: var(--font-display); font-weight: var(--font-weight-medium, 500); color: var(--color-text); }
+.pdp-info__actions { margin-top: var(--space-lg); }
+.pdp-trust { margin-top: var(--space-md); }
+.pdp-trust__list { margin-top: var(--space-sm); }
+.pdp-trust__list li { min-height: 0; padding-block: var(--space-xs); }
+.pdp-info__meta { margin-top: var(--space-lg); padding-top: var(--space-md); gap: var(--space-sm) var(--space-md); }
+.saree-swatch { margin-top: var(--space-lg); }
+@media (min-width: 1024px) { .pdp-info { padding-bottom: var(--space-md); } }
+
+/* Shipping & return / Disclaimer accordions under the buy box */
+.pdp-acc { margin-top: var(--space-lg); border-top: 1px solid var(--color-border); }
+.pdp-acc__item { border-bottom: 1px solid var(--color-border); }
+.pdp-acc__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 500; font-size: var(--font-size-eyebrow); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase; }
+.pdp-acc__item summary::-webkit-details-marker { display: none; }
+.pdp-acc__chevron { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.pdp-acc__item[open] .pdp-acc__chevron { transform: rotate(180deg); }
+.pdp-acc__panel { padding-bottom: var(--space-md); font-family: var(--font-body); font-size: var(--font-size-body); line-height: 1.6; color: var(--color-text-muted, var(--color-text)); max-width: 36em; }
+.pdp-acc__panel p { margin: 0; }
+/* Sub-headings inside the policy panels: the same size as the body text, set apart only by weight (Inter Tight 500 vs Inter 400) and ink colour (client, 20 Nov 2026) */
+.pdp-acc__panel h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--font-size-body); line-height: 1.5; letter-spacing: 0; color: var(--color-ink); margin: var(--space-lg) 0 var(--space-xs); }
+.pdp-acc__panel h3:first-child { margin-top: 0; }
+.pdp-acc__panel ul { padding-left: 1.2em; list-style: disc; display: grid; gap: var(--space-sm); }
+.pdp-acc__item summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

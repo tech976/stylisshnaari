@@ -1,0 +1,38 @@
+{%- doc -%}
+  One photograph of a saree, found by its file name among the product's media and its "Extra images" metafield.
+  Prints nothing when the file isn't there (for example after it was deleted in Shopify admin).
+  @param {product} product
+  @param {string} key - file name without extension
+  @param {string} [style]
+  @param {string} [class]
+  @param {string} [alt]
+  @param {number} [width] - largest width to ask for
+  @param {string} [attrs] - extra attributes, printed as they are
+{%- enddoc -%}
+{%- liquid
+  assign found = nil
+  assign a = '/' | append: key | append: '.'
+  assign b = '/' | append: key | append: '_'
+  for m in product.media
+    if m.media_type == 'image'
+      assign file = m.preview_image | image_url
+      if file contains a or file contains b
+        assign found = m
+        break
+      endif
+    endif
+  endfor
+  if found == blank
+    for m in product.metafields.custom.extra_images.value
+      assign file = m.preview_image | image_url
+      if file contains a or file contains b
+        assign found = m
+        break
+      endif
+    endfor
+  endif
+  assign max = width | default: 1800
+-%}
+{%- if found != blank -%}
+<img class="{{ class | default: 'crop' }}" src="{{ found.preview_image | image_url: width: max }}" alt="{{ alt | default: '' | escape }}" width="{{ found.preview_image.width }}" height="{{ found.preview_image.height }}" loading="lazy" decoding="async"{% if style != blank %} style="{{ style | escape }}"{% endif %}{% if attrs != blank %} {{ attrs }}{% endif %}>
+{%- endif -%}

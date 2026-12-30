@@ -1,0 +1,25 @@
+<section class="pdp-404 container">
+  <p class="eyebrow">404</p>
+  <h1 class="t-h1">{{ section.settings.heading | escape }}</h1>
+  {% render 'link', label: section.settings.link_text, url: routes.all_products_collection_url %}
+</section>
+
+{% schema %}
+{
+  "name": "Not found",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "This Page Has Unravelled."
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Back to the collection"
+    }
+  ]
+}
+{% endschema %}

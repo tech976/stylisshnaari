@@ -1,0 +1,262 @@
+{%- comment -%} Help and policy pages: key terms, an "On this page" list, and sections or questions as blocks. {%- endcomment -%}
+{%- liquid
+  assign glance = section.blocks | where: 'type', 'glance'
+  assign faqs = section.blocks | where: 'type', 'faq_group'
+-%}
+<div class="container">
+  {% render 'info-head', section: section %}
+  {%- if glance.size > 0 %}
+  <dl class="info-glance" aria-label="{{ 'pages.at_a_glance' | t }}">
+    {%- for block in glance %}
+    <div class="info-glance__item" {{ block.shopify_attributes }}>
+      <dt class="eyebrow">{{ block.settings.label | escape }}</dt>
+      <dd class="info-glance__value">{{ block.settings.value | escape }}</dd>
+      {%- if block.settings.note != blank %}
+      <dd class="info-glance__note">{{ block.settings.note | escape }}</dd>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </dl>
+  {%- endif %}
+  <div class="info__layout">
+    <nav class="info__toc" aria-label="{{ 'pages.on_this_page' | t }}">
+      <p class="eyebrow">{{ 'pages.on_this_page' | t }}</p>
+      <ul>
+        {%- for block in section.blocks %}{% if block.type == 'section' or block.type == 'faq_group' %}
+        <li><a href="#{{ block.settings.anchor | default: block.id }}">{{ block.settings.toc | default: block.settings.title | escape }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </nav>
+    <div class="info__body">
+      {%- for block in section.blocks %}
+        {%- liquid
+          assign id = block.settings.anchor | default: block.id
+          assign next = section.blocks[forloop.index]
+          assign prev_index = forloop.index0 | minus: 1
+          assign prev = nil
+          if forloop.index0 > 0
+            assign prev = section.blocks[prev_index]
+          endif
+        %}
+        {%- case block.type %}
+        {%- when 'section' %}
+      <section class="info-section" id="{{ id }}" aria-labelledby="{{ id }}-title" {{ block.shopify_attributes }}>
+        <h2 class="info-section__title" id="{{ id }}-title">{{ block.settings.title | escape }}{% if block.settings.verify %} <span class="info__badge">To Be Verified</span>{% endif %}</h2>
+        {% render 'info-html', html: block.settings.body %}
+          {%- unless next.type == 'fabric' %}
+      </section>
+          {%- endunless %}
+        {%- when 'fabric' %}
+          {%- unless prev.type == 'fabric' %}
+        <div class="info-fabrics">
+          {%- endunless %}
+          <div class="info-fabric" {{ block.shopify_attributes }}>
+            <h3 class="info-fabric__title">{{ block.settings.title | escape }}</h3>
+            {% render 'info-html', html: block.settings.body %}
+          </div>
+          {%- unless next.type == 'fabric' %}
+        </div>
+      </section>
+          {%- endunless %}
+        {%- when 'faq_group' %}
+      <section class="info-section faq-group" id="{{ id }}" aria-labelledby="{{ id }}-title" {{ block.shopify_attributes }}>
+        <h2 class="info-section__title" id="{{ id }}-title">{{ block.settings.title | escape }}</h2>
+        <div class="accordion faq">
+          {%- unless next.type == 'faq_item' %}</div></section>{% endunless %}
+        {%- when 'faq_item' %}
+          <details class="accordion__item" {{ block.shopify_attributes }}>
+            <summary class="accordion__summary">{{ block.settings.question | escape }}</summary>
+            <div class="accordion__panel">{% render 'info-html', html: block.settings.answer %}</div>
+          </details>
+          {%- unless next.type == 'faq_item' %}
+        </div>
+      </section>
+          {%- endunless %}
+        {%- endcase %}
+      {%- endfor %}
+      {%- if faqs.size > 0 %}
+      <section class="info-section info-cta" aria-labelledby="faq-contact-title">
+        <h2 class="info-section__title" id="faq-contact-title">{{ section.settings.cta_title | escape }}</h2>
+        <p>{{ section.settings.cta_text | escape }}</p>
+        <a class="button button--outline" href="{{ section.settings.cta_link | default: '/pages/contact' }}">{{ section.settings.cta_button | escape }}</a>
+      </section>
+      {%- endif %}
+    </div>
+  </div>
+  {% render 'info-more', menu: section.settings.help_menu %}
+</div>
+
+{% schema %}
+{
+  "name": "Help page",
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Help page"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Help"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading (blank = page title)"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "updated",
+      "label": "Last updated"
+    },
+    {
+      "type": "link_list",
+      "id": "help_menu",
+      "label": "More help menu"
+    },
+    {
+      "type": "header",
+      "content": "Under the questions"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "Heading",
+      "default": "Still Have a Question?"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Text",
+      "default": "We’re happy to help with anything about your order or our sarees."
+    },
+    {
+      "type": "text",
+      "id": "cta_button",
+      "label": "Button",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "glance",
+      "name": "Key term",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "name": "Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "toc",
+          "label": "Name in \"On this page\" (blank = heading)"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Page anchor"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "verify",
+          "label": "Mark \"To be verified\"",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "fabric",
+      "name": "Fabric tips",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Fabric"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Tips"
+        }
+      ]
+    },
+    {
+      "type": "faq_group",
+      "name": "Question group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "toc",
+          "label": "Name in \"On this page\" (blank = heading)"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Page anchor"
+        }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
